@@ -1,26 +1,76 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+
+const homeLogos = Object.entries(
+  import.meta.glob<string>(
+    "../assets/Logos home/*.{png,jpg,jpeg,webp,avif,svg}",
+    { eager: true, import: "default" },
+  ),
+)
+  .sort(([left], [right]) => left.localeCompare(right))
+  .map(([, image]) => image);
 
 export function Hero() {
-  const glowRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      if (!glowRef.current) return;
-      glowRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, oklch(0.65 0.22 295 / 0.15), transparent 40%)`;
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
+  const reduceMotion = useReducedMotion();
 
   return (
     <section id="top" className="relative min-h-screen flex items-center overflow-hidden pt-32 pb-12">
-      <div className="absolute inset-0 grid-bg" />
-      <div ref={glowRef} className="absolute inset-0 pointer-events-none" />
-      <div className="absolute top-1/3 -left-40 h-96 w-96 rounded-full bg-violet/30 blur-[120px] animate-glow" />
-      <div className="absolute bottom-1/4 -right-32 h-96 w-96 rounded-full bg-cyan/20 blur-[120px] animate-glow" style={{ animationDelay: "2s" }} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        style={{ perspective: "1200px" }}
+      >
+        {homeLogos.map((logo, index) => {
+          const row = Math.floor(index / 2);
+          const rowCount = Math.ceil(homeLogos.length / 2);
+          const left = index % 2 === 0 ? 8 : 92;
+          const top =
+            rowCount === 1 ? 30 : 20 + (row / (rowCount - 1)) * 18;
 
-      <div className="relative mx-auto max-w-7xl px-6">
+          return (
+            <motion.div
+              key={logo}
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                transformStyle: "preserve-3d",
+              }}
+              initial={false}
+              animate={
+                reduceMotion
+                  ? { opacity: 0.35 }
+                  : {
+                      opacity: [0.25, 0.5, 0.25],
+                      y: [0, index % 2 === 0 ? -12 : 12, 0],
+                      rotateX: [index % 2 === 0 ? -12 : 12, 12, index % 2 === 0 ? -12 : 12],
+                      rotateY: [18, -18, 18],
+                      rotateZ: [-4, 4, -4],
+                      scale: [1, 1.04, 1],
+                    }
+              }
+              transition={{
+                duration: 7 + (index % 4),
+                delay: index * 0.35,
+                repeat: reduceMotion ? 0 : Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <div className="flex h-12 w-16 items-center justify-center sm:h-14 sm:w-20 md:h-16 md:w-24">
+                <img
+                  src={logo}
+                  alt=""
+                  loading="eager"
+                  className="max-h-full max-w-full object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+                />
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="text-center">
           <motion.h1
             initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
@@ -49,32 +99,32 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.55 }}
             className="mx-auto mt-10 flex flex-wrap justify-center items-center gap-3"
           >
-            <a
-              href="#projects"
+            <Link
+              to="/proyectos"
               className="group inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 rounded-full text-sm font-medium hover:scale-[1.02] transition-transform"
             >
               Ver proyectos
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-            <a
-              href="#clients"
+            </Link>
+            <Link
+              to="/clientes"
               className="group inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 rounded-full text-sm font-medium hover:scale-[1.02] transition-transform"
             >
               Clientes satisfechos
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-            <a
-              href="https://lrg-store-shop.vercel.app/web-design/productos"
+            </Link>
+            <Link
+              to="/comprar"
               className="group inline-flex items-center justify-center rounded-full bg-linear-to-r from-gold via-amber-400 to-orange-400 px-6 py-3.5 text-sm font-semibold text-background shadow-lg shadow-gold/30 transition hover:-translate-y-0.5 hover:shadow-[0_18px_60px_-20px_rgba(245,158,11,0.65)]"
             >
               Comprar
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              to="/contacto"
               className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-black shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
             >
               Contactar
-            </a>
+            </Link>
           </motion.div>
 
         </div>

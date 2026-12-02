@@ -458,6 +458,16 @@ export function Projects() {
             "Cada tienda ofrece navegación por productos, herramientas para explorar el catálogo y acceso a los detalles de cada artículo. Los productos se pueden agregar al carrito para organizar la compra.",
         },
         {
+          label: "Panel del cliente",
+          content:
+            "Cada cliente puede acceder a su cuenta para consultar sus compras y guardar productos favoritos.",
+        },
+        {
+          label: "Panel de administración",
+          content:
+            "El administrador puede gestionar ventas, productos, proveedores y clientes, además de acceder a la papelera y administrar copias de seguridad.",
+        },
+        {
           label: "Reseñas",
           content:
             "La portada presenta opiniones de clientes y accesos para consultar o dejar reseñas en Trustpilot.",

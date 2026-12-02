@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import {
   Check,
   Crown,
@@ -462,30 +463,31 @@ export function Pricing() {
           </div>
 
           {/* Custom card */}
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7 }}
-            className="mt-6 group block glass-strong rounded-3xl p-8 md:p-10 relative overflow-hidden hover:border-accent/40 transition-all"
-          >
-            <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-violet/15 blur-[100px]" />
-            <div className="relative grid md:grid-cols-[auto_1fr_auto] gap-6 items-center">
-              <div className="w-14 h-14 rounded-2xl glass flex items-center justify-center text-accent">
-                <Settings2 className="w-6 h-6" />
+          <Link to="/contacto" className="mt-6 block">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7 }}
+              className="group block glass-strong rounded-3xl p-8 md:p-10 relative overflow-hidden hover:border-accent/40 transition-all"
+            >
+              <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-violet/15 blur-[100px]" />
+              <div className="relative grid md:grid-cols-[auto_1fr_auto] gap-6 items-center">
+                <div className="w-14 h-14 rounded-2xl glass flex items-center justify-center text-accent">
+                  <Settings2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-accent">100% personalizada</div>
+                  <h4 className="font-display text-xl md:text-2xl font-semibold mt-1.5">Podemos diseñar tu negocio a tu gusto — tu web, tus reglas</h4>
+                  <p className="text-sm text-muted-foreground mt-2 max-w-2xl">Si tu proyecto necesita algo distinto, lo construimos a medida según tus necesidades específicas.</p>
+                </div>
+                <div className="text-left md:text-right">
+                  <div className="font-display text-2xl font-bold text-gradient">Desde $100.000</div>
+                  <div className="text-[11px] text-muted-foreground font-mono mt-1 group-hover:text-foreground transition-colors">Cotizá tu proyecto →</div>
+                </div>
               </div>
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-accent">100% personalizada</div>
-                <h4 className="font-display text-xl md:text-2xl font-semibold mt-1.5">Podemos diseñar tu negocio a tu gusto — tu web, tus reglas</h4>
-                <p className="text-sm text-muted-foreground mt-2 max-w-2xl">Si tu proyecto necesita algo distinto, lo construimos a medida según tus necesidades específicas.</p>
-              </div>
-              <div className="text-left md:text-right">
-                <div className="font-display text-2xl font-bold text-gradient">Desde $100.000</div>
-                <div className="text-[11px] text-muted-foreground font-mono mt-1 group-hover:text-foreground transition-colors">Cotizá tu proyecto →</div>
-              </div>
-            </div>
-          </motion.a>
+            </motion.div>
+          </Link>
 
           <p className="text-center text-sm md:text-base text-muted-foreground mt-8 max-w-2xl mx-auto flex items-center justify-center gap-3 font-medium">
             <Info className="w-4 h-4 text-yellow-400" />

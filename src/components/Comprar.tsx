@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { ShoppingBag } from "lucide-react";
+import type { CartSummary } from "@/types";
 
 const pageOptions = [
   { label: "Landing page - $100000", value: 100000 },
@@ -20,7 +21,7 @@ const maintenanceOptions = [
 const impulsePrice = 25000;
 const professionalPrice = 60000;
 
-export function Comprar({ onAddToCart }: { onAddToCart: (summary: import('../App').CartSummary) => void }) {
+export function Comprar({ onAddToCart }: { onAddToCart: (summary: CartSummary) => void }) {
   const [name, setName] = useState("");
   const [siteName, setSiteName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
@@ -72,7 +73,7 @@ export function Comprar({ onAddToCart }: { onAddToCart: (summary: import('../App
   };
 
   return (
-    <section id="comprar" className="relative py-20 px-6 bg-background/80">
+    <section id="comprar" className="relative py-20 px-6">
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
@@ -84,6 +85,14 @@ export function Comprar({ onAddToCart }: { onAddToCart: (summary: import('../App
           <p className="text-muted-foreground mt-5 max-w-2xl mx-auto">
             Completa el formulario para definir tu sitio, tus pagos y el mantenimiento.
           </p>
+          <a
+            href="https://lrg-store-shop.vercel.app/web-design/productos"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-4 inline-flex text-sm text-accent underline-offset-4 hover:underline"
+          >
+            Explorar productos en LRG Store Shop
+          </a>
         </div>
 
         <motion.form

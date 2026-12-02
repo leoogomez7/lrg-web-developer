@@ -1,18 +1,19 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
 
 const links = [
-  { href: "#projects", label: "Proyectos" },
-  { href: "#clients", label: "Clientes" },
-  { href: "https://lrg-store-shop.vercel.app/web-design/productos", label: "Comprar" },
-  { href: "#pricing", label: "Presupuestos" },
-  { href: "#proposals", label: "Propuestas" },
-  { href: "#about", label: "¿Quién soy?" },
-  { href: "#social", label: "Mis redes" },
-  { href: "#contact", label: "Contactar" },
-];
+  { to: "/proyectos", label: "Proyectos" },
+  { to: "/clientes", label: "Clientes" },
+  { to: "/comprar", label: "Comprar" },
+  { to: "/presupuestos", label: "Presupuestos" },
+  { to: "/propuestas", label: "Propuestas" },
+  { to: "/sobre-mi", label: "¿Quién soy?" },
+  { to: "/redes", label: "Mis redes" },
+  { to: "/contacto", label: "Contactar" },
+] as const;
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,13 +43,13 @@ export function Nav() {
           : "bg-black/40 backdrop-blur-md"
       }`}>
         <div className="flex items-center gap-2 shrink-0">
-          <a href="#top" aria-label="Ir al inicio">
+        <Link to="/" aria-label="Ir al inicio">
             <img
               src={logo}
               alt="LRG Web Developer"
               className="w-8 h-8 rounded-full object-cover border border-white/20"
             />
-          </a>
+        </Link>
           <a
             href="https://lrg-web-developer.vercel.app"
             target="_blank"
@@ -61,13 +62,13 @@ export function Nav() {
 
         {/* Menú PC (Centrado en PC) */}
         <nav className="hidden lg:flex items-center gap-1">
-          <a href="#top" className="text-[12px] text-white font-medium px-4 py-2 rounded-full hover:bg-white/10">
+          <Link to="/" className="text-[12px] text-white font-medium px-4 py-2 rounded-full hover:bg-white/10">
             Inicio
-          </a>
+          </Link>
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap">
+            <Link key={l.to} to={l.to} className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -92,22 +93,22 @@ export function Nav() {
             exit={{ opacity: 0, y: -8 }}
             className="lg:hidden w-full bg-black/95 backdrop-blur-2xl rounded-4xl p-2 flex flex-col items-start border border-white/10 shadow-2xl overflow-hidden"
           >
-            <a
-              href="#top"
+            <Link
+              to="/"
               onClick={() => setOpen(false)}
               className="text-sm text-white font-medium px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
             >
               Inicio
-            </a>
+            </Link>
             {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
+              <Link
+                key={l.to}
+                to={l.to}
                 onClick={() => setOpen(false)}
                 className="text-sm text-white/70 hover:text-white px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </motion.div>
         )}
