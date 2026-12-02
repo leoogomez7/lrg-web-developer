@@ -328,7 +328,7 @@ export default function Clients() {
               >
                 {/* Contenedor de Imagen con transición automática */}
                 <div className="relative aspect-video overflow-hidden w-full bg-black/20">
-                  <div className={`absolute inset-0 bg-gradient-to-br ${client.accent} opacity-50 group-hover:opacity-30 transition-opacity z-10 mix-blend-overlay`} />
+                  <div className={`absolute inset-0 bg-linear-to-br ${client.accent} opacity-50 group-hover:opacity-30 transition-opacity z-10 mix-blend-overlay`} />
                   
                   {/* AGREGADO: AnimatePresence ejecuta el fundido suave al cambiar la imagen */}
                   <AnimatePresence mode="wait">
@@ -348,21 +348,21 @@ export default function Clients() {
                 
                 {/* Cuerpo del Proyecto */}
                 <div className="p-6 flex flex-col flex-1 relative z-10">
-                  <h3 className="min-h-[3.5rem] text-xl font-bold text-foreground mb-2 transition-colors">
+                  <h3 className="min-h-14 text-xl font-bold text-foreground mb-2 transition-colors">
                     {client.name}
                   </h3>
                   
-                  <p className="min-h-[5rem] text-muted-foreground text-sm mb-4 flex-1 leading-relaxed">
+                  <p className="min-h-20 text-muted-foreground text-sm mb-4 flex-1 leading-relaxed">
                     {client.description}
                   </p>
 
                   {/* Tipo de proyecto */}
-                  <span className="min-h-[2.5rem] text-xs text-accent font-mono uppercase tracking-wider block">
+                  <span className="min-h-10 text-xs text-accent font-mono uppercase tracking-wider block">
                     {client.type}
                   </span>
 
                   {/* Bloque de Tecnologías */}
-                  <div className="min-h-[3.5rem] flex flex-wrap content-start gap-1.5 mt-4">
+                  <div className="min-h-14 flex flex-wrap content-start gap-1.5 mt-4">
                     {client.tech.map((technology) => (
                       <span
                         key={technology}
@@ -380,7 +380,7 @@ export default function Clients() {
                       target="_blank"
                       rel="noreferrer noopener"
                       onClick={(event) => event.stopPropagation()}
-                      className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                      className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                     >
                       Ver página web
                     </a>
@@ -392,7 +392,7 @@ export default function Clients() {
                           setImagePreviewOpen(false);
                           setModalImageIndex(0);
                       }}
-                      className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                      className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                     >
                       Más información
                     </button>
@@ -408,7 +408,7 @@ export default function Clients() {
           <button
             type="button"
             onClick={() => setShowAllClients((prev) => !prev)}
-            className="inline-flex min-w-[12rem] rounded-3xl border border-white/10 bg-white/5 px-8 py-4 items-center justify-center whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10"
+            className="inline-flex min-w-48 rounded-3xl border border-white/10 bg-white/5 px-8 py-4 items-center justify-center whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10"
           >
             {showAllClients ? "Cerrar listado" : "Mostrar listado"}
           </button>
@@ -598,7 +598,7 @@ export default function Clients() {
                     href={activeClient.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
                     Ver proyecto
                   </a>
@@ -606,7 +606,7 @@ export default function Clients() {
                     href={activeClient.budgetUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
                     Ver presupuesto
                   </a>
@@ -654,7 +654,7 @@ export default function Clients() {
                 <div
                   key={s.name}
                   // Cambiado a flex-col en celular y flex-row en escritorio
-                  className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 md:px-8 py-5 hover:bg-white/[0.03] transition-colors"
+                  className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 md:px-8 py-5 hover:bg-white/3 transition-colors"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="font-medium truncate text-base md:text-lg">{s.name}</div>
@@ -669,7 +669,7 @@ export default function Clients() {
                       href={s.reviewImageUrl}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/[0.08] hover:border-accent/40 transition-all"
+                      className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/8 hover:border-accent/40 transition-all"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Ver opinion
@@ -681,7 +681,7 @@ export default function Clients() {
                     href={s.budgetUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/[0.08] hover:border-accent/40 transition-all"
+                    className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/8 hover:border-accent/40 transition-all"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Ver presupuesto
@@ -692,7 +692,7 @@ export default function Clients() {
                     href={s.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/[0.08] hover:border-accent/40 transition-all"
+                    className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/8 hover:border-accent/40 transition-all"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Ver página web

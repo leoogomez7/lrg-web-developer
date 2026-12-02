@@ -512,9 +512,9 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative glass rounded-3xl overflow-hidden hover:border-accent/30 transition-all flex flex-col h-full min-h-[26rem] cursor-pointer"
+              className="group relative glass rounded-3xl overflow-hidden hover:border-accent/30 transition-all flex flex-col h-full min-h-104 cursor-pointer"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-16/10 overflow-hidden">
                 <img
                   src={p.image}
                   alt={p.name}
@@ -529,18 +529,18 @@ export function Projects() {
 
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex flex-1 flex-col gap-3">
-                  <h3 className="min-h-[3.5rem] font-display text-xl font-semibold tracking-tight">
+                  <h3 className="min-h-14 font-display text-xl font-semibold tracking-tight">
                     {p.name}
                   </h3>
-                  <p className="min-h-[5rem] flex-1 text-sm text-muted-foreground leading-relaxed">
+                  <p className="min-h-20 flex-1 text-sm text-muted-foreground leading-relaxed">
                     {p.description}
                   </p>
-                  <span className="min-h-[2.5rem] text-xs text-accent font-mono uppercase tracking-wider">
+                  <span className="min-h-10 text-xs text-accent font-mono uppercase tracking-wider">
                     {p.type}
                   </span>
                 </div>
 
-                <div className="min-h-[3.5rem] flex flex-wrap content-start gap-1.5 mt-4">
+                <div className="min-h-14 flex flex-wrap content-start gap-1.5 mt-4">
                   {p.tech.map((t) => (
                     <span
                       key={t}
@@ -557,7 +557,7 @@ export function Projects() {
                     target="_blank"
                     rel="noreferrer noopener"
                     onClick={(e) => e.stopPropagation()}
-                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
                     Ver página web
                   </a>
@@ -567,7 +567,7 @@ export function Projects() {
                       setActiveProject(p);
                       setImagePreviewOpen(false);
                     }}
-                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
                     Más información
                   </button>
@@ -581,7 +581,7 @@ export function Projects() {
           <button
             type="button"
             onClick={() => setShowAllProjects((prev) => !prev)}
-            className="inline-flex min-w-[12rem] rounded-3xl border border-white/10 bg-white/5 px-8 py-4 items-center justify-center whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10"
+            className="inline-flex min-w-48 rounded-3xl border border-white/10 bg-white/5 px-8 py-4 items-center justify-center whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10"
           >
             {showAllProjects ? "Cerrar listado" : "Mostrar listado"}
           </button>
@@ -723,7 +723,7 @@ export function Projects() {
                   href={activeProject.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-gradient-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                  className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                 >
                   VER PROYECTO
                 </a>
@@ -769,7 +769,7 @@ export function Projects() {
                 {allSites.map((s) => (
                   <div
                     key={s.name}
-                    className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/[0.03] md:px-8"
+                    className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/3 md:px-8"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-medium">{s.name}</div>
@@ -778,7 +778,7 @@ export function Projects() {
                       href={s.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-medium transition-all hover:border-accent/40 hover:bg-white/[0.08]"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-medium transition-all hover:border-accent/40 hover:bg-white/8"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Ver Página Web
