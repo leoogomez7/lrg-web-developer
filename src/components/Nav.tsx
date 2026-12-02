@@ -42,13 +42,23 @@ export function Nav({ cartCount, cartSummary }: { cartCount: number; cartSummary
           ? "bg-black/80 backdrop-blur-xl shadow-2xl"
           : "bg-black/40 backdrop-blur-md"
       }`}>
-        <a href="#top" className="flex items-center gap-2 shrink-0">
-          <img
-            src={logo}
-            alt="LRG Web Developer"
-            className="w-8 h-8 rounded-full object-cover border border-white/20"
-          />
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <a href="#top" aria-label="Ir al inicio">
+            <img
+              src={logo}
+              alt="LRG Web Developer"
+              className="w-8 h-8 rounded-full object-cover border border-white/20"
+            />
+          </a>
+          <a
+            href="https://lrg-web-developer.vercel.app"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="max-w-28 text-[9px] leading-tight text-white/70 hover:text-white sm:max-w-none sm:text-[10px]"
+          >
+            Web diseñada por LRG Web Developer
+          </a>
+        </div>
 
         {/* Menú PC (Centrado en PC) */}
         <nav className="hidden lg:flex items-center gap-1">

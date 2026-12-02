@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lrg-web-developer.vercel.app/sitemap.xml
