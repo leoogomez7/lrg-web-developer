@@ -31,34 +31,36 @@ export default function Clients() {
   const clientsList: ClientData[] = [
     {
       name: "D&N Estudio Jurídico",
-      type: "Sitio web profesional - Corporativo de servicios",
+      type: "Sitio institucional para un estudio jurídico.",
       url: "https://dyn-estudio-juridico.vercel.app",
       image: dyn_web, 
-      description: "Plataforma web corporativa con sistema de asesoramiento, presentation de áreas de práctica especializada y un canal directo de contacto para resolver consultas legales.",
-      tech: ["React", "Tailwind CSS", "Vite", "Vercel"],
+      description:
+        "Presenta las áreas de práctica de D&N y facilita el contacto para consultas legales.",
+      tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
       accent: "from-amber-500/20 via-amber-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1exN4b1llXtnUtzMrR_0J9J80ddBIoqLr/view?usp=drivesdk",
       reviewImageUrl: dyn_opinion
     },
     {
       name: "Wilson Arquitectura",
-      type: "Sitio web institucional - Catálogo de obras",
+      type: "Sitio institucional y portafolio de arquitectura.",
       url: "https://wilsonarquitectura.com.ar",
       image: wilson_web,
-      description: "Sitio web institucional para el estudio de arquitectura con enfoque en proyectos residenciales y comerciales. Diseño moderno, enlaces directos a portafolio y contacto optimizado.",
-      tech: ["React", "Tailwind CSS", "Vite", "Vercel"],
+      description:
+        "Muestra los servicios y obras del estudio, con galerías de proyectos y contacto directo.",
+      tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
       accent: "from-sky-500/20 via-sky-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1UJtskcJ5IwhUZ1ss2Y6DipnEZ-zEiYzM/view?usp=sharing",
       reviewImageUrl: wilson_opinion
     },
     {
       name: "MA Arquitecta",
-      type: "Sitio web institucional - Arquitectura e interiorismo",
+      type: "Sitio institucional de arquitectura e interiorismo.",
       url: "https://ma-arquitecta.vercel.app",
       image: ma_arq_web,
       description:
-        "Sitio web institucional para MA Arquitecta, enfocado en arquitectura, interiorismo y la presentación de proyectos residenciales, refacciones y ampliaciones.",
-      tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+        "Presenta los servicios del estudio y sus proyectos de viviendas, interiorismo y refacciones.",
+      tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
       accent: "from-stone-500/20 via-amber-600/5 to-transparent",
       budgetUrl:
         "https://drive.google.com/file/d/1_JFMH53w8fXqU55ISWFTyZ3_cDbPXuSl/view?usp=sharing",

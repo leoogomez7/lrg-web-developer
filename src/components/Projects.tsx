@@ -7,6 +7,7 @@ import miTurnoYa from "@/assets/Proyecto-Mi-Turno-Ya.jpg";
 import mandaRemito from "@/assets/Proyecto-Manda-Remito.jpg";
 import revendedorDigital from "@/assets/Proyecto-Revendedor-Digital.jpg";
 import laBandaGaming from "@/assets/Proyecto-La-Banda-Gaming.jpg";
+import eaArquitectura from "@/assets/Proyecto-EA-Arquitectura.webp";
 
 type Project = {
   name: string;
@@ -23,73 +24,85 @@ type Project = {
 const projects: Project[] = [
   {
     name: "Digital Commerce Hub",
-    type: "Plataforma SaaS - Sistema de gestión (ERP ligero)",
+    type: "Panel web para gestionar un negocio digital.",
     url: "https://digital-commerce-hub-main.vercel.app",
     image: digitalCommerceHub,
     description:
-      "Sistema completo para la gestión de ventas de productos y servicios digitales. Control total de clientes, gastos y ganancias automáticas.",
-    tech: ["Next.js", "Tailwind", "React", "Vercel"],
+      "Centraliza la gestión de productos, clientes, ventas, gastos y ganancias en un mismo sistema.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     accent: "from-violet/40 to-cyan/20",
     available: true,
     stack: "dashboard",
   },
   {
     name: "Bodegón Delicia",
-    type: "Sitio web comercial - Gastronómico",
+    type: "Sitio web gastronómico con menú digital.",
     url: "https://bodegon-delicia-web.vercel.app",
     image: bodegonDelicia,
     description:
-      "Página web gastronómica moderna diseñada para potenciar la presencia digital del restaurante.",
-    tech: ["Next.js", "Tailwind", "React", "Vercel"],
+      "Presenta el menú y la propuesta del restaurante, además de información para visitar o reservar.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     accent: "from-gold/40 to-orange-500/20",
     available: true,
     stack: "",
   },
   {
     name: "Mi Turno Ya Reservado",
-    type: "Aplicación web de reservas - Sistema de turnos",
+    type: "Plataforma web para gestionar turnos y reservas.",
     url: "https://mi-turno-ya-reservado.vercel.app",
     image: miTurnoYa,
     description:
-      "Plataforma de gestión de turnos online. Permite reservar, modificar y cancelar citas con profesionales en pocos clics.",
-    tech: ["Next.js", "Tailwind", "React", "Vercel"],
+      "Permite a los clientes reservar y administrar turnos con profesionales de manera online.",
+    tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-cyan/40 to-violet/20",
     available: true,
     stack: "",
   },
   {
     name: "Manda Remito",
-    type: "Aplicación web operativa - Herramienta B2B",
+    type: "Aplicación web para generar remitos digitales.",
     url: "https://manda-remito.vercel.app",
     image: mandaRemito,
     description:
-      "Generador simple de remitos con logos e información de la empresa. Exportable y listo para enviar al cliente.",
-    tech: ["Next.js", "Tailwind", "React", "Vercel"],
+      "Facilita completar datos comerciales y exportar remitos listos para compartir.",
+    tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-gold/40 to-amber-500/20",
     available: true,
     stack: "",
   },
   {
     name: "Revendedor Digital",
-    type: "Exhibidor digital de productos - Catálogo para revendedores",
+    type: "Catálogo web de productos físicos y digitales.",
     url: "https://web-products-store.vercel.app",
     image: revendedorDigital,
     description:
-      "Plataforma e-commerce multi-proveedor donde los usuarios pueden registrarse, publicar y vender sus propios productos y servicios.",
-    tech: ["Next.js", "Tailwind", "React", "Vercel"],
+      "Presenta productos en una vitrina digital con información clara para potenciales compradores.",
+    tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-emerald-500/30 to-cyan/20",
     available: true,
     stack: "",
   },
   {
     name: "La Banda Gaming",
-    type: "Aplicación web - Simulación de torneos gaming",
+    type: "Plataforma web para organizar torneos de videojuegos.",
     url: "https://la-banda-gaming.vercel.app",
     image: laBandaGaming,
     description:
-      "Simulador de torneos gaming entre amigos para PlayStation y competencias. Ligas, grupos, llaves y resultados en tiempo real.",
-    tech: ["Next.js", "Tailwind", "React", "Vercel"],
+      "Permite organizar ligas y competencias, y consultar grupos, llaves y resultados.",
+    tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-violet/40 to-pink-500/20",
+    available: true,
+    stack: "",
+  },
+  {
+    name: "EA Arquitectura",
+    type: "Sitio institucional para un estudio de arquitectura.",
+    url: "https://ea-arquitectura.vercel.app",
+    image: eaArquitectura,
+    description:
+      "Presenta servicios de diseño, proyecto y dirección de obra junto a un portafolio conceptual de viviendas, comercios y reformas.",
+    tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
+    accent: "from-stone-500/30 to-amber-500/20",
     available: true,
     stack: "",
   },
@@ -146,6 +159,9 @@ export function Projects() {
 
   const getProjectIntro = (project: Project | null) => {
     if (!project) return "";
+    if (project.name === "EA Arquitectura") {
+      return "EA Arquitectura presenta la visión, los servicios y una selección conceptual de proyectos del estudio.";
+    }
     if (project.name === "Digital Commerce Hub") {
       return (
         `**Digital Commerce Hub** es una plataforma web moderna e integral diseñada para centralizar la gestión, exhibición y operaciones de comercio digital. El proyecto combina un diseño limpio y profesional con una experiencia de usuario (UX) ágil, orientada a la conversión de clientes y la optimización de ventas en línea.`
@@ -186,6 +202,30 @@ export function Projects() {
 
   const getProjectModalSections = (project: Project | null) => {
     if (!project) return modalSections;
+    if (project.name === "EA Arquitectura") {
+      return [
+        {
+          label: "¿De qué se trata la página?",
+          content:
+            "Es el sitio institucional de EA Arquitectura, un estudio enfocado en diseño, proyecto y dirección de obra.",
+        },
+        {
+          label: "¿Qué muestra el portafolio?",
+          content:
+            "Presenta propuestas conceptuales de viviendas, espacios comerciales, intervenciones y reformas. Las imágenes se identifican como conceptuales y no representan obras ejecutadas.",
+        },
+        {
+          label: "¿Qué servicios presenta?",
+          content:
+            "Proyecto arquitectónico, dirección de obra, construcción, interiorismo y consultoría.",
+        },
+        {
+          label: "Stack Tecnológico",
+          content:
+            "React, TypeScript, TanStack Start, Vite y Tailwind CSS.",
+        },
+      ];
+    }
     if (project.name === "Digital Commerce Hub") {
       return [
         {
