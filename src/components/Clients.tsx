@@ -20,6 +20,10 @@ interface ClientData {
   reviewImageUrl: string;
 }
 
+type ClientListItem = Pick<ClientData, "name" | "url" | "budgetUrl"> & {
+  reviewImageUrl?: string;
+};
+
 export default function Clients() {
   // Corregido: Variable en minúscula para seguir las convenciones de desarrollo
   const clientsList: ClientData[] = [
@@ -45,6 +49,15 @@ export default function Clients() {
       budgetUrl: "https://drive.google.com/file/d/1UJtskcJ5IwhUZ1ss2Y6DipnEZ-zEiYzM/view?usp=sharing",
       reviewImageUrl: wilson_opinion
     }
+  ];
+  const allClients: ClientListItem[] = [
+    ...clientsList,
+    {
+      name: "MA Arquitecta",
+      url: "https://ma-arquitecta.vercel.app",
+      budgetUrl:
+        "https://drive.google.com/file/d/1_JFMH53w8fXqU55ISWFTyZ3_cDbPXuSl/view?usp=sharing",
+    },
   ];
 
   // AGREGADO: Estado para controlar qué imagen se muestra (0 = Web, 1 = Reseña)
@@ -503,7 +516,7 @@ export default function Clients() {
             </h3>
           </div>
           <div className="divide-y divide-border">
-            {clientsList.map((s) => (
+            {allClients.map((s) => (
                 <div
                   key={s.name}
                   // Cambiado a flex-col en celular y flex-row en escritorio
@@ -517,15 +530,17 @@ export default function Clients() {
 
                                   
                   {/* Botón 1: Ver Opinion */}
-                  <a
-                    href={s.reviewImageUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/[0.08] hover:border-accent/40 transition-all"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    Ver opinion
-                  </a>
+                  {s.reviewImageUrl && (
+                    <a
+                      href={s.reviewImageUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/[0.08] hover:border-accent/40 transition-all"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      Ver opinion
+                    </a>
+                  )}
 
                   {/* Botón 2: Ver Presupuesto */}
                   <a

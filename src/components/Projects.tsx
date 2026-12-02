@@ -23,7 +23,7 @@ type Project = {
 const projects: Project[] = [
   {
     name: "Digital Commerce Hub",
-    type: "Dashboard",
+    type: "Plataforma SaaS - Sistema de gestión (ERP ligero)",
     url: "https://digital-commerce-hub-main.vercel.app",
     image: digitalCommerceHub,
     description:
@@ -35,7 +35,7 @@ const projects: Project[] = [
   },
   {
     name: "Bodegón Delicia",
-    type: "Web Gastronómica",
+    type: "Sitio web comercial - Gastronómico",
     url: "https://bodegon-delicia-web.vercel.app",
     image: bodegonDelicia,
     description:
@@ -46,8 +46,8 @@ const projects: Project[] = [
     stack: "",
   },
   {
-    name: "Mi Turno Ya",
-    type: "Reservación de turnos",
+    name: "Mi Turno Ya Reservado",
+    type: "Aplicación web de reservas - Sistema de turnos",
     url: "https://mi-turno-ya-reservado.vercel.app",
     image: miTurnoYa,
     description:
@@ -59,7 +59,7 @@ const projects: Project[] = [
   },
   {
     name: "Manda Remito",
-    type: "Generador de Remitos",
+    type: "Aplicación web operativa - Herramienta B2B",
     url: "https://manda-remito.vercel.app",
     image: mandaRemito,
     description:
@@ -71,8 +71,8 @@ const projects: Project[] = [
   },
   {
     name: "Revendedor Digital",
-    type: "Tienda Ecommerce",
-    url: "https://web-products-amber.vercel.app",
+    type: "Exhibidor digital de productos - Catálogo para revendedores",
+    url: "https://web-products-store.vercel.app",
     image: revendedorDigital,
     description:
       "Plataforma e-commerce multi-proveedor donde los usuarios pueden registrarse, publicar y vender sus propios productos y servicios.",
@@ -83,7 +83,7 @@ const projects: Project[] = [
   },
   {
     name: "La Banda Gaming",
-    type: "Simulador de Torneos Gaming",
+    type: "Aplicación web interactiva - Comunidad de torneos de videojuegos",
     url: "https://la-banda-gaming.vercel.app",
     image: laBandaGaming,
     description:
@@ -98,10 +98,11 @@ const projects: Project[] = [
 const allSites = [
   { name: "Bodegón Delicia", url: "https://bodegon-delicia-web.vercel.app"},
   { name: "Digital Commerce", url: "https://digital-commerce-hub-main.vercel.app"},
-  { name: "Mi Turno Ya", url: "https://mi-turno-ya-reservado.vercel.app"},
+  { name: "Mi Turno Ya Reservado", url: "https://mi-turno-ya-reservado.vercel.app"},
   { name: "Manda Remito", url: "https://manda-remito.vercel.app"},
-  { name: "Revendedor Digital", url: "https://web-products-amber.vercel.app"},
+  { name: "Revendedor Digital", url: "https://web-products-store.vercel.app"},
   { name: "La Banda Gaming", url: "https://la-banda-gaming.vercel.app"},
+  { name: "EA Arquitectura", url: "https://ea-arquitectura.vercel.app"},
 ];
 
 export function Projects() {
@@ -156,7 +157,7 @@ export function Projects() {
       );
     }
 
-    if (project.name === "Mi Turno Ya") {
+    if (project.name === "Mi Turno Ya Reservado") {
       return (
         `**Mi Turno Ya - Reservado** es una plataforma web moderna e interactiva diseñada para simplificar el proceso de reserva, consulta y gestión de turnos online. La aplicación permite a los usuarios agendar citas de manera ágil, seleccionar fechas y horarios disponibles y confirmar sus turnos sin complicaciones.`
       );
