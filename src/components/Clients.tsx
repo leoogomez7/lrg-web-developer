@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MousePointerClick , ExternalLink, Github, Users} from 'lucide-react';
+import { MousePointerClick , ExternalLink, Users} from 'lucide-react';
 import dyn_web from "@/assets/web1-dyn.jpg";
 import dyn_opinion from "@/assets/web1-dyn-opinion.jpg";
 import wilson_web from "@/assets/web2-wilson.jpg";
@@ -19,12 +19,11 @@ interface ClientData {
   accent: string;
   budgetUrl: string; 
   reviewImageUrl?: string;
-  repositoryUrl?: string;
 }
 
 type ClientListItem = Pick<
   ClientData,
-  "name" | "url" | "budgetUrl" | "reviewImageUrl" | "repositoryUrl"
+  "name" | "url" | "budgetUrl" | "reviewImageUrl"
 >;
 
 export default function Clients() {
@@ -56,7 +55,6 @@ export default function Clients() {
       name: "MA Arquitecta",
       type: "Sitio web institucional - Arquitectura e interiorismo",
       url: "https://ma-arquitecta.vercel.app",
-      repositoryUrl: "https://github.com/leoogomez7/ma-arquitecta",
       image: ma_arq_web,
       description:
         "Sitio web institucional para MA Arquitecta, enfocado en arquitectura, interiorismo y la presentación de proyectos residenciales, refacciones y ampliaciones.",
@@ -544,17 +542,6 @@ export default function Clients() {
                   >
                     Ver presupuesto
                   </a>
-                  {activeClient.repositoryUrl && (
-                    <a
-                      href={activeClient.repositoryUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="flex w-full items-center justify-center gap-2 rounded-3xl border border-white/10 bg-white/5 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-all hover:border-white/20 hover:bg-white/10"
-                    >
-                      <Github className="h-4 w-4" />
-                      Ver repositorio
-                    </a>
-                  )}
                 </div>
               </div>
             </div>

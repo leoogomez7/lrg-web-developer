@@ -83,7 +83,7 @@ const projects: Project[] = [
   },
   {
     name: "La Banda Gaming",
-    type: "Aplicación web interactiva - Comunidad de torneos de videojuegos",
+    type: "Aplicación web - Simulación de torneos gaming",
     url: "https://la-banda-gaming.vercel.app",
     image: laBandaGaming,
     description:
