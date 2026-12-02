@@ -316,7 +316,7 @@ export function Pricing() {
 
                 <div className="relative">
                   <details className="group">
-                    <summary className="flex w-fit max-w-full cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex w-fit max-w-full cursor-pointer list-none items-center gap-3 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
                       <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl glass ${isGold ? "text-gold" : "text-accent"}`}>
                         <p.icon className="h-5 w-5" />
                       </span>
@@ -336,7 +336,7 @@ export function Pricing() {
                         </span>
                       </span>
                     </summary>
-                    <p className="mt-3 max-w-prose rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-relaxed text-muted-foreground group-hover:block">
+                    <p className="mt-3 max-w-prose rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-relaxed text-muted-foreground">
                       {p.description}
                     </p>
                   </details>
@@ -349,22 +349,28 @@ export function Pricing() {
 
                   <ul className="mt-8 space-y-3">
                     {p.features.map((f) => (
-                      <li key={f.title} className="text-sm text-muted-foreground">
-                        <div className="flex items-start gap-3">
-                          <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isGold ? "text-gold" : "text-accent"}`} />
-                          <span className="min-w-0 flex-1">{f.title}</span>
-                          <details className="group shrink-0">
-                            <summary
-                              aria-label={`Más información: ${f.title}`}
-                              className="flex h-6 w-6 cursor-pointer list-none items-center justify-center rounded-full border border-white/15 text-xs font-bold text-accent transition hover:border-accent/50 hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
+                      <li
+                        key={f.title}
+                        className="grid grid-cols-[1rem_minmax(0,1fr)] items-start gap-3 text-sm text-muted-foreground"
+                      >
+                        <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isGold ? "text-gold" : "text-accent"}`} />
+                        <details className="group min-w-0">
+                          <summary
+                            aria-label={`Más información: ${f.title}`}
+                            className="flex cursor-pointer list-none items-start gap-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden"
+                          >
+                            <span className="min-w-0 flex-1 leading-relaxed">{f.title}</span>
+                            <span
+                              aria-hidden="true"
+                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs font-bold text-accent transition hover:border-accent/50 hover:bg-accent/10"
                             >
                               ?
-                            </summary>
-                            <div className="mt-2 rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-relaxed text-muted-foreground group-hover:block">
-                              {f.description}
-                            </div>
-                          </details>
-                        </div>
+                            </span>
+                          </summary>
+                          <p className="mt-2 rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-relaxed text-muted-foreground">
+                            {f.description}
+                          </p>
+                        </details>
                       </li>
                     ))}
                   </ul>

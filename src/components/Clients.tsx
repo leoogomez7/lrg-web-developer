@@ -3,24 +3,27 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  MousePointerClick,
   Users,
   X,
 } from 'lucide-react';
-import dyn_web from "@/assets/web1-dyn.jpg";
-import dyn_opinion from "@/assets/web1-dyn-opinion.jpg";
-import wilson_web from "@/assets/web2-wilson.jpg";
-import wilson_opinion from "@/assets/web2-wilson-opinion.jpg";
-import ma_arq_web from "@/assets/ma-arquitecta.jpg";
+import { getAssetGalleryImages, type GalleryImages } from "@/lib/asset-gallery";
+import ImageGallery from "./ImageGallery";
 import { motion, AnimatePresence } from "framer-motion";
 
+const clientAssets = import.meta.glob<string>(
+  "../assets/Clientes/**/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true, import: "default" },
+);
+
+const getClientImages = (folderName: string) =>
+  getAssetGalleryImages(clientAssets, `/Clientes/${folderName}/`);
 
 // Corregido: Nombre de interfaz en singular para evitar conflictos
 interface ClientData {
   name: string;
   type: string;
   url: string;
-  image: string;
+  images: GalleryImages;
   description: string;
   tech: string[];
   accent: string;
@@ -33,38 +36,47 @@ type ClientListItem = Pick<
   "name" | "url" | "budgetUrl" | "reviewImageUrl"
 >;
 
+type ClientModalSection = {
+  label: string;
+  content: string;
+  items?: string[];
+};
+
 export default function Clients() {
   // Corregido: Variable en minúscula para seguir las convenciones de desarrollo
+  const dynImages = getClientImages("Dyn");
+  const wilsonImages = getClientImages("Wilson Arquitectura");
+  const maImages = getClientImages("MA Arquitecta");
   const clientsList: ClientData[] = [
     {
       name: "D&N Estudio Jurídico",
       type: "Sitio institucional para un estudio jurídico.",
       url: "https://dyn-estudio-juridico.vercel.app",
-      image: dyn_web, 
+      images: dynImages,
       description:
         "Presenta las áreas de práctica de D&N y facilita el contacto para consultas legales.",
       tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
       accent: "from-amber-500/20 via-amber-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1exN4b1llXtnUtzMrR_0J9J80ddBIoqLr/view?usp=drivesdk",
-      reviewImageUrl: dyn_opinion
+      reviewImageUrl: dynImages[1],
     },
     {
       name: "Wilson Arquitectura",
       type: "Sitio institucional y portafolio de arquitectura.",
       url: "https://wilsonarquitectura.com.ar",
-      image: wilson_web,
+      images: wilsonImages,
       description:
         "Muestra los servicios y obras del estudio, con galerías de proyectos y contacto directo.",
       tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
       accent: "from-sky-500/20 via-sky-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1UJtskcJ5IwhUZ1ss2Y6DipnEZ-zEiYzM/view?usp=sharing",
-      reviewImageUrl: wilson_opinion
+      reviewImageUrl: wilsonImages[1],
     },
     {
       name: "MA Arquitecta",
       type: "Sitio institucional de arquitectura e interiorismo.",
       url: "https://ma-arquitecta.vercel.app",
-      image: ma_arq_web,
+      images: maImages,
       description:
         "Presenta los servicios del estudio y sus proyectos de viviendas, interiorismo y refacciones.",
       tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
@@ -75,69 +87,55 @@ export default function Clients() {
   ];
   const allClients: ClientListItem[] = clientsList;
 
-  // AGREGADO: Estado para controlar qué imagen se muestra (0 = Web, 1 = Reseña)
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeClient, setActiveClient] = useState<ClientData | null>(null);
-  const [imagePreviewOpen, setImagePreviewOpen] = useState(false);
-  const [modalImageIndex, setModalImageIndex] = useState<number>(0);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [showAllClients, setShowAllClients] = useState(false);
 
   const clientModalSections = [
     {
-      label: "¿De qué se trata la página?",
+      label: "Información del sitio",
       content:
-        "Texto de prueba: describe el propósito principal de la página y el valor que entrega al usuario.",
-    },
-    {
-      label: "¿Para qué sirve?",
-      content:
-        "Texto de prueba: explica el objetivo funcional de la web y qué resuelve para el cliente final.",
-    },
-    {
-      label: "¿Por qué es rápida e interactiva?",
-      content:
-        "Texto de prueba: menciona el rendimiento, la fluidez de la interfaz y la experiencia de usuario instantánea.",
-    },
-    {
-      label: "¿Cómo se ve en celulares y tablets?",
-      content:
-        "Texto de prueba: indica que el diseño es responsive y se adapta bien a móviles, tablets y pantallas grandes.",
-    },
-    {
-      label: "Caracteristicas",
-      content:
-        "Texto de prueba: destaca las características clave del sitio, como navegación clara, formularios y portafolio.",
-    },
-    {
-      label: "Stack Tecnológico",
-      content: "React, Tailwind CSS, Vite, Vercel",
+        "Consultá el propósito, el contenido y las tecnologías utilizadas en este sitio.",
     },
   ];
 
-  const getClientModalSections = (client: ClientData | null) => {
+  const getClientModalSections = (
+    client: ClientData | null,
+  ): ClientModalSection[] => {
     if (!client) return clientModalSections;
 
     if (client.name === "MA Arquitecta") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "El estudio",
           content:
-            "Es el sitio web institucional de MA Arquitecta, dedicado a presentar sus servicios de arquitectura e interiorismo y mostrar proyectos residenciales.",
+            "MA Arquitecta presenta su trabajo en arquitectura e interiorismo, con una mirada contemporánea que combina creatividad y funcionalidad.",
         },
         {
-          label: "¿Qué proyectos presenta?",
+          label: "Viviendas",
           content:
-            "Incluye viviendas, refacciones y ampliaciones, con imágenes y detalles de proyectos como Lote 610 y Lote 629.",
+            "La sección de viviendas muestra proyectos residenciales del estudio.",
+          items: ["Lote 610", "Lote 629"],
         },
         {
-          label: "¿Cómo se contactan los visitantes?",
+          label: "Refacciones y ampliaciones",
           content:
-            "La web incluye un formulario de consulta para describir el proyecto y accesos rápidos a WhatsApp, Instagram y email.",
+            "Presenta intervenciones para transformar espacios existentes y adaptarlos a nuevas necesidades.",
         },
         {
-          label: "Stack Tecnológico",
-          content: "React, TypeScript, Vite y Tailwind CSS.",
+          label: "Interiorismo",
+          content:
+            "Incluye imágenes de ambientes y detalles que comunican el enfoque de diseño interior del estudio.",
+        },
+        {
+          label: "Contacto",
+          content:
+            "El formulario permite describir una idea de proyecto y completar datos como ubicación y superficie. Al enviarlo, prepara la consulta para continuar por WhatsApp.",
+        },
+        {
+          label: "Tecnologías",
+          content: client.tech.join(", "),
         },
       ];
     }
@@ -145,34 +143,42 @@ export default function Clients() {
     if (client.name === "Wilson Arquitectura") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "El estudio",
           content:
-            "Es el portal web oficial de Wilson Arquitectura, un estudio dedicado al diseño de viviendas, proyectos comerciales, remodelaciones y dirección de obras. Sirve para que futuros clientes puedan ver fotos e información de sus proyectos construidos y ponerse en contacto directamente para cotizar su obra.",
+            "Wilson Arquitectura es un estudio de Pilar, Buenos Aires, que integra diseño, planificación y gestión para transformar ideas en espacios funcionales.",
         },
         {
-          label: "¿Qué busca esta web?",
+          label: "Servicios",
           content:
-            "Que cualquier persona interesada en construir o remodelar su casa pueda explorar de forma visual, rápida y elegante los servicios, la metodología de trabajo y la visión de arquitectura sostenible del estudio.",
+            "El sitio presenta el acompañamiento del estudio a lo largo del desarrollo de una obra.",
+          items: [
+            "Proyecto arquitectónico.",
+            "Dirección de obra.",
+            "Ejecución de obra.",
+          ],
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Casas y proyectos",
           content:
-            "Utiliza tecnología de última generación que carga la página casi al instante, permitiendo ver las galerías de imágenes y detalles de las casas sin esperar a que la pantalla se vuelva a recargar a cada rato.",
+            "El portafolio reúne trabajos residenciales y comerciales con imágenes, nombre del proyecto, año y ubicación.",
+          items: [
+            "Viviendas unifamiliares como Casa Scott, Casa Coffee y Casa Inti.",
+            "Proyectos comerciales como Proyecto Carla y Proyecto Salem.",
+          ],
         },
         {
-          label: "¿Cómo se ve en celulares?",
+          label: "Concepto de diseño",
           content:
-            "Está construida bajo una filosofía Mobile-First, lo que significa que la experiencia visual para solicitar presupuestos o ver galerías está optimizada al 100% para teléfonos móviles y tablets.",
+            "La propuesta combina diseño, funcionalidad y calidad, con espacios pensados para responder al estilo y las necesidades de cada cliente.",
         },
         {
-          label: "Caracteristicas",
+          label: "Contacto y asesoramiento",
           content:
-            "- Showcase de Proyectos: Presentación clara y estética de obras residenciales, comerciales e interiorismo con renderizado ágil de fotos de alta resolución.\n- Transmisión de Servicios: Exposición detallada de los procesos de trabajo (diseño conceptual, proyecto ejecutivo, cómputo y presupuesto, gestión integral de obra).\n- Rendimiento UI Excepcional: Transiciones fluidas y tiempos de respuesta inmediatos para la visualización de obras.\n- Infraestructura Edge: Servido en redes globales que optimizan la entrega de imágenes y assets para que la web cargue velozmente en cualquier parte del mundo.",
+            "Los accesos del sitio permiten explorar los proyectos o solicitar asesoramiento al estudio.",
         },
         {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto está construido sobre una infraestructura moderna, modular y de tipado seguro para facilitar un mantenimiento ágil y una entrega de imágenes fluida.\n\nFrontend & UI:\n- React.js & TypeScript: Lógica de cliente robusta, escalable y libre de errores en tiempo de compilación.\n- Vite.js: Servidor de desarrollo instantáneo y empaquetado optimizado para producción.\n- Tailwind CSS: Framework CSS enfocado en la velocidad y el diseño Mobile-First.\n- shadcn/ui & Lucide Icons: Sistema de componentes e iconografía consistente para el catálogo visual.\n\nEntorno de Ejecución & Dependencias:\n- Bun: Gestor de paquetes ultrarrápido utilizado para acelerar la instalación y compilación.\n- Node.js & NPM: Ecosistema base para la gestión de dependencias y scripts de construcción.\n\nCalidad de Código:\n- ESLint: Reglas de análisis estático del código para mantener estándares limpios.\n- Prettier: Formateador automatizado del código.\n\nInfraestructura & Cloud:\n- Vercel Edge Network: Alojamiento global para distribución con compresión de imágenes y entrega de contenido a baja latencia.",
+          label: "Tecnologías",
+          content: client.tech.join(", "),
         },
       ];
     }
@@ -184,34 +190,33 @@ export default function Clients() {
     ) {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "El estudio",
           content:
-            "Es el portal web oficial del estudio de abogados D&N Estudio Jurídico. Sirve como su carta de presentación institucional en internet.",
+            "D&N Estudio Jurídico Integral es un estudio de abogados con atención en Merlo, Buenos Aires. El sitio funciona como su presentación institucional y punto de partida para conocer sus servicios.",
         },
         {
-          label: "¿Para qué sirve?",
+          label: "Áreas de práctica",
           content:
-            "Permite a personas o empresas que necesitan asesoramiento legal conocer las especialidades del estudio (derecho laboral, civil, comercial, etc.), consultar la trayectoria de los profesionales y coordinar una cita o consulta directa.",
+            "La web organiza la información legal del estudio para que cada visitante pueda identificar el área relacionada con su consulta.",
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "A quién está dirigido",
           content:
-            "Utiliza tecnología web avanzada que carga las secciones, formularios e información de contacto al instante, sin hacerte esperar a que la página vuelva a recargar.",
+            "A personas y organizaciones que buscan orientación jurídica y quieren conocer el estudio antes de comunicarse.",
         },
         {
-          label: "¿Cómo se ve en celulares y tablets?",
+          label: "Contacto",
           content:
-            "Está totalmente optimizada para teléfonos móviles y tablets. Puedes consultar información o enviar un mensaje al estudio cómodamente desde la pantalla de tu celular.",
+            "El sitio facilita el acceso a los canales de consulta del estudio para que los visitantes puedan solicitar información o coordinar el siguiente paso.",
         },
         {
-          label: "Caracteristicas",
+          label: "Recorrido del visitante",
           content:
-            "- Catálogo de Servicios Legales: Presentación clara y dividida por áreas de práctica profesional (asesoramiento, litigios, contratos, etc.).\n- Canal de Contacto Directo: Formularios y accesos rápidos a mensajería para solicitar consultas legales sin intermediarios.\n- Navegación e Interfaz Limpia: Transiciones fluidas y diseño sobrio que transmite confianza y profesionalismo.\n- Diseño Responsive & Mobile-First: Adaptabilidad perfecta a cualquier dispositivo para garantizar una lectura cómoda tanto en móviles como en computadoras.\n- Infraestructura Edge: Despliegue en redes globales perimetrales para asegurar mínima latencia y máxima disponibilidad en todo momento.",
+            "La información se presenta de forma institucional: conocer el estudio, revisar sus servicios y acceder a las vías de contacto.",
         },
         {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto está desarrollado sobre una arquitectura frontend moderna, modular y de tipado seguro para garantizar escalabilidad, rendimiento y un mantenimiento libre de errores.\n\nFrontend & UI:\n- React.js & TypeScript: Lógica de cliente robusta, escalable y con tipado estático seguro.\n- Vite.js: Servidor de desarrollo instantáneo y compilación optimizada para producción.\n- Tailwind CSS: Framework de utilidades CSS para un diseño sobrio, moderno y adaptativo.\n- shadcn/ui & Lucide Icons: Sistema de componentes e iconografía clara orientada a plataformas profesionales.\n\nEntorno de Ejecución & Dependencias:\n- Bun: Gestor de paquetes ultrarrápido y ejecutor de entornos de JavaScript.\n- Node.js & NPM: Base estándar del ecosistema para la ejecución de scripts.\n\nCalidad de Código:\n- ESLint: Reglas avanzadas de validación y análisis estático del código.\n- Prettier: Formateador automático para mantener un estándar visual ordenado y limpio.\n\nInfraestructura & Cloud:\n- Vercel Edge Network: Alojamiento global perimetral para distribución ultrarrápida del sitio.",
+          label: "Tecnologías",
+          content: client.tech.join(", "),
         },
       ];
     }
@@ -220,33 +225,13 @@ export default function Clients() {
   };
 
   const getClientIntro = (client: ClientData | null) => {
-    if (!client) return "";
-    if (client.name === "MA Arquitecta") {
-      return "MA Arquitecta es una plataforma web para presentar servicios de arquitectura e interiorismo y compartir proyectos residenciales, refacciones y ampliaciones.";
-    }
-    if (client.name === "Wilson Arquitectura") {
-      return (
-        "Wilson Arquitectura es una plataforma web moderna desarrollada para presentar el portafolio digital, proyectos residenciales/comerciales y la metodología de trabajo del estudio de arquitectura Wilson Arquitectura (Pilar, Buenos Aires)."
-      );
-    }
-
-    if (
-      client.name === "D&N Estudio Jurídico" ||
-      client.name.toLowerCase().includes("dyn") ||
-      client.url?.includes("dyn-estudio")
-    ) {
-      return (
-        "D&N Estudio Jurídico es una plataforma web moderna desarrollada para presentar los servicios legales, áreas de práctica, equipo profesional y vías de contacto del estudio jurídico D&N. El proyecto ofrece un canal institucional digital claro, serio e interactivo para clientes y consultas legales."
-      );
-    }
-
-    return "";
+    return client?.description ?? "";
   };
 
-  // AGREGADO: Temporizador cíclico de 2 segundos
+  // Rota las imágenes de las tarjetas cada dos segundos.
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex === 0 ? 1 : 0));
+      setCurrentImageIndex((prevIndex) => prevIndex + 1);
     }, 2000);
 
     return () => clearInterval(interval);
@@ -271,8 +256,6 @@ export default function Clients() {
     const nextIndex =
       (currentIndex + direction + clientsList.length) % clientsList.length;
     setActiveClient(clientsList[nextIndex]);
-    setImagePreviewOpen(false);
-    setModalImageIndex(0);
     setExpandedSection(null);
   };
 
@@ -299,11 +282,6 @@ export default function Clients() {
         {/* Grilla de Clientes */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {clientsList.map((client, index) => {
-            // Creamos una lista interna local para mapear el índice del carrusel
-            const imagesList = client.reviewImageUrl
-              ? [client.image, client.reviewImageUrl]
-              : [client.image];
-
             return (
               <motion.div
                 key={client.name}
@@ -311,13 +289,10 @@ export default function Clients() {
                 tabIndex={0}
                 onClick={() => {
                   setActiveClient(client);
-                  setImagePreviewOpen(false);
-                  setModalImageIndex(0);
                 }}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     setActiveClient(client);
-                    setImagePreviewOpen(false);
                   }
                 }}
                 initial={{ opacity: 0, y: 40 }}
@@ -333,8 +308,8 @@ export default function Clients() {
                   {/* AGREGADO: AnimatePresence ejecuta el fundido suave al cambiar la imagen */}
                   <AnimatePresence mode="wait">
                     <motion.img
-                      key={currentImageIndex}
-                      src={imagesList[currentImageIndex % imagesList.length]}
+                      key={currentImageIndex % client.images.length}
+                      src={client.images[currentImageIndex % client.images.length]}
                       alt={client.name}
                       loading="lazy"
                       initial={{ opacity: 0 }}
@@ -388,9 +363,7 @@ export default function Clients() {
                       type="button"
                       onClick={(event) => {
                         event.stopPropagation();
-                          setActiveClient(client);
-                          setImagePreviewOpen(false);
-                          setModalImageIndex(0);
+                        setActiveClient(client);
                       }}
                       className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                     >
@@ -424,7 +397,7 @@ export default function Clients() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="client-modal-title"
-              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+              className="scrollbar-brand relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950/95 px-3 py-3 backdrop-blur-xl">
@@ -463,7 +436,7 @@ export default function Clients() {
                   </button>
                 </div>
               </div>
-              <div className="mb-4 text-xs uppercase tracking-[0.22em] text-accent font-mono">
+              <div className="mt-8 mb-4 text-xs leading-relaxed uppercase tracking-[0.22em] text-accent font-mono">
                 Información detallada
               </div>
               <h3
@@ -475,96 +448,11 @@ export default function Clients() {
               <div className="mt-2 text-sm text-muted-foreground">
                 {activeClient.type}
               </div>
-              <button
-                type="button"
-                onClick={() => setImagePreviewOpen(true)}
-                className="group relative mt-6 overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition-all hover:border-white/20"
-                aria-label="Ver imagen completa"
-                onKeyDown={(e) => e.stopPropagation()}
-              >
-                <div className="w-full h-64 sm:h-80 md:h-96 overflow-hidden">
-                  <img
-                    src={
-                      modalImageIndex === 1 && activeClient.reviewImageUrl
-                        ? activeClient.reviewImageUrl
-                        : activeClient.image
-                    }
-                    alt={activeClient.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="rounded-full bg-white/10 px-4 py-2 text-xs text-white backdrop-blur">
-                    Ver imagen
-                  </span>
-                </div>
-              </button>
-
-              <div
-                className={`mt-3 grid gap-3 ${
-                  activeClient.reviewImageUrl ? "grid-cols-2" : "grid-cols-1"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setModalImageIndex(0);
-                  }}
-                  className={`w-full rounded-2xl border px-3 py-2 text-xs font-medium transition-all ${
-                    modalImageIndex === 0
-                      ? "bg-amber-500/20 border-amber-400 text-amber-200"
-                      : "bg-white/5 border-white/10 text-muted-foreground"
-                  }`}
-                >
-                  Imagen previa de la web
-                </button>
-                {activeClient.reviewImageUrl && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setModalImageIndex(1);
-                    }}
-                    className={`w-full rounded-2xl border px-3 py-2 text-xs font-medium transition-all ${
-                      modalImageIndex === 1
-                        ? "bg-amber-500/20 border-amber-400 text-amber-200"
-                        : "bg-white/5 border-white/10 text-muted-foreground"
-                    }`}
-                  >
-                    Opinión del cliente
-                  </button>
-                )}
-              </div>
-
-              {imagePreviewOpen && (
-                <div
-                  className="absolute inset-0 z-50 flex flex-col bg-black/95 p-6"
-                  onClick={() => setImagePreviewOpen(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setImagePreviewOpen(false);
-                    }}
-                    className="self-end rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-muted-foreground transition-all hover:bg-white/10"
-                  >
-                    Cerrar imagen
-                  </button>
-                  <div className="mt-4 flex-1 overflow-auto" onClick={(event) => event.stopPropagation()}>
-                    <img
-                      src={
-                        modalImageIndex === 1 && activeClient.reviewImageUrl
-                          ? activeClient.reviewImageUrl
-                          : activeClient.image
-                      }
-                      alt={activeClient.name}
-                      className="mx-auto w-full max-h-[75vh] object-contain"
-                    />
-                  </div>
-                </div>
-              )}
+              <ImageGallery
+                key={activeClient.name}
+                images={activeClient.images}
+                title={activeClient.name}
+              />
 
               {getClientIntro(activeClient) ? (
                 <div className="mt-4 text-sm text-muted-foreground">
@@ -577,6 +465,7 @@ export default function Clients() {
                   <div key={section.label} className="space-y-2">
                     <button
                       type="button"
+                      aria-expanded={expandedSection === section.label}
                       onClick={() =>
                         setExpandedSection((current) =>
                           current === section.label ? null : section.label,
@@ -587,8 +476,18 @@ export default function Clients() {
                       {section.label}
                     </button>
                     {expandedSection === section.label ? (
-                      <div className="rounded-3xl border border-white/10 bg-slate-950/95 px-4 py-4 text-center text-sm text-muted-foreground">
-                        <div className="whitespace-pre-line">{section.content}</div>
+                      <div className="rounded-3xl border border-white/10 bg-slate-950/95 px-5 py-4 text-left text-sm leading-relaxed text-muted-foreground">
+                        <p>{section.content}</p>
+                        {section.items && (
+                          <ul className="mt-3 space-y-2">
+                            {section.items.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ) : null}
                   </div>
@@ -600,7 +499,7 @@ export default function Clients() {
                     rel="noreferrer noopener"
                     className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
-                    Ver proyecto
+                    Ver página web
                   </a>
                   <a
                     href={activeClient.budgetUrl}
@@ -625,7 +524,7 @@ export default function Clients() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="clients-list-title"
-              className="max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background shadow-2xl"
+              className="scrollbar-brand max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/95 p-6 backdrop-blur md:p-8">

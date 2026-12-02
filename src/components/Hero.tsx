@@ -20,7 +20,7 @@ export function Hero() {
       <div className="absolute top-1/3 -left-40 h-96 w-96 rounded-full bg-violet/30 blur-[120px] animate-glow" />
       <div className="absolute bottom-1/4 -right-32 h-96 w-96 rounded-full bg-cyan/20 blur-[120px] animate-glow" style={{ animationDelay: "2s" }} />
 
-      <div className="relative mx-auto max-w-7xl px-6 grid lg:grid-cols-[1.2fr_1fr] gap-16 items-center">
+      <div className="relative mx-auto max-w-7xl px-6">
         <div className="text-center">
           <motion.h1
             initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
@@ -64,8 +64,8 @@ export function Hero() {
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
             <a
-              href="#comprar"
-              className="group inline-flex items-center justify-center rounded-full bg-gradient-to-r from-gold via-amber-400 to-orange-400 px-6 py-3.5 text-sm font-semibold text-background shadow-lg shadow-gold/30 transition hover:-translate-y-0.5 hover:shadow-[0_18px_60px_-20px_rgba(245,158,11,0.65)]"
+              href="https://lrg-store-shop.vercel.app/web-design/productos"
+              className="group inline-flex items-center justify-center rounded-full bg-linear-to-r from-gold via-amber-400 to-orange-400 px-6 py-3.5 text-sm font-semibold text-background shadow-lg shadow-gold/30 transition hover:-translate-y-0.5 hover:shadow-[0_18px_60px_-20px_rgba(245,158,11,0.65)]"
             >
               Comprar
             </a>
@@ -78,35 +78,6 @@ export function Hero() {
           </motion.div>
 
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotateY: -15 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative hidden lg:block"
-          style={{ perspective: 1200 }}
-        >
-          <div className="relative animate-float">
-            <div className="absolute -inset-10 .bg-gradient-to-br from-violet/40 via-cyan/30 to-transparent blur-3xl opacity-60" />
-            <div className="relative glass-strong rounded-2xl p-1 shadow-[0_30px_80px_-20px_oklch(0_0_0/0.8)]">
-              <div className="flex gap-1.5 px-3 py-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-              </div>
-              <div className="rounded-xl .bg-gradient-to-br from-violet/20 via-card to-cyan/10 .aspect-[4/3] p-6 flex flex-col gap-3">
-                <div className="h-3 w-32 rounded-full bg-white/10" />
-                <div className="h-2 w-48 rounded-full bg-white/5" />
-                <div className="grid grid-cols-2 gap-3 mt-4 flex-1">
-                  <div className="rounded-lg .bg-gradient-to-br from-violet/40 to-violet/10 border border-white/5" />
-                  <div className="rounded-lg .bg-gradient-to-br from-cyan/30 to-cyan/5 border border-white/5" />
-                  <div className="rounded-lg bg-white/5 border border-white/5" />
-                  <div className="rounded-lg .bg-gradient-to-br from-gold/30 to-transparent border border-white/5" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

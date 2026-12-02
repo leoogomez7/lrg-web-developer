@@ -67,6 +67,35 @@
   }
 }
 
+html,
+.scrollbar-brand {
+  scrollbar-color: var(--violet) var(--background);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar,
+.scrollbar-brand::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+.scrollbar-brand::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+html::-webkit-scrollbar-thumb,
+.scrollbar-brand::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--violet), var(--cyan));
+  border: 2px solid var(--background);
+  border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.scrollbar-brand::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
 @layer utilities {
   .glass {
     background: oklch(0.97 0.005 280 / 0.03);

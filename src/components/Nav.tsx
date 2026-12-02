@@ -6,7 +6,7 @@ import logo from "@/assets/logo.png";
 const links = [
   { href: "#projects", label: "Proyectos" },
   { href: "#clients", label: "Clientes" },
-  { href: "#comprar", label: "Comprar" },
+  { href: "https://lrg-store-shop.vercel.app/web-design/productos", label: "Comprar" },
   { href: "#pricing", label: "Presupuestos" },
   { href: "#proposals", label: "Propuestas" },
   { href: "#about", label: "¿Quién soy?" },

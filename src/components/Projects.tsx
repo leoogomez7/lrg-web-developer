@@ -8,19 +8,14 @@ import {
   MousePointerClick,
   X,
 } from "lucide-react";
-import digitalCommerceHub from "@/assets/Proyecto-Digital-Commerce-Hub.jpg";
-import bodegonDelicia from "@/assets/Proyecto-Bodegon-Delicia.jpg";
-import miTurnoYa from "@/assets/Proyecto-Mi-Turno-Ya.jpg";
-import mandaRemito from "@/assets/Proyecto-Manda-Remito.jpg";
-import revendedorDigital from "@/assets/Proyecto-Revendedor-Digital.jpg";
-import laBandaGaming from "@/assets/Proyecto-La-Banda-Gaming.jpg";
-import eaArquitectura from "@/assets/Proyecto-EA-Arquitectura.webp";
+import { getAssetGalleryImages, type GalleryImages } from "@/lib/asset-gallery";
+import ImageGallery from "./ImageGallery";
 
 type Project = {
   name: string;
   type: string;
   url: string;
-  image: string;
+  images: GalleryImages;
   description: string;
   tech: string[];
   accent: string;
@@ -28,12 +23,26 @@ type Project = {
   stack: string;
 };
 
+type ProjectModalSection = {
+  label: string;
+  content: string;
+  items?: string[];
+};
+
+const projectAssets = import.meta.glob<string>(
+  "../assets/Proyectos/**/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true, import: "default" },
+);
+
+const getProjectImages = (folderName: string) =>
+  getAssetGalleryImages(projectAssets, `/Proyectos/${folderName}/`);
+
 const projects: Project[] = [
   {
     name: "Digital Commerce Hub",
     type: "Panel web para gestionar un negocio digital.",
     url: "https://digital-commerce-hub-main.vercel.app",
-    image: digitalCommerceHub,
+    images: getProjectImages("Digital Commerce Hub"),
     description:
       "Centraliza la gestión de productos, clientes, ventas, gastos y ganancias en un mismo sistema.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
@@ -45,7 +54,7 @@ const projects: Project[] = [
     name: "Bodegón Delicia",
     type: "Sitio web gastronómico con menú digital.",
     url: "https://bodegon-delicia-web.vercel.app",
-    image: bodegonDelicia,
+    images: getProjectImages("Bodegon Delicia"),
     description:
       "Presenta el menú y la propuesta del restaurante, además de información para visitar o reservar.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
@@ -57,9 +66,9 @@ const projects: Project[] = [
     name: "Mi Turno Ya Reservado",
     type: "Plataforma web para gestionar turnos y reservas.",
     url: "https://mi-turno-ya-reservado.vercel.app",
-    image: miTurnoYa,
+    images: getProjectImages("Mi Turno Ya Reservado"),
     description:
-      "Permite a los clientes reservar y administrar turnos con profesionales de manera online.",
+      "Reúne en una plataforma web la gestión de turnos y profesionales.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-cyan/40 to-violet/20",
     available: true,
@@ -69,9 +78,9 @@ const projects: Project[] = [
     name: "Manda Remito",
     type: "Aplicación web para generar remitos digitales.",
     url: "https://manda-remito.vercel.app",
-    image: mandaRemito,
+    images: getProjectImages("Manda Remito"),
     description:
-      "Facilita completar datos comerciales y exportar remitos listos para compartir.",
+      "Ayuda a organizar la emisión de remitos y consultar su estado desde un panel.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-gold/40 to-amber-500/20",
     available: true,
@@ -81,7 +90,7 @@ const projects: Project[] = [
     name: "Revendedor Digital",
     type: "Catálogo web de productos físicos y digitales.",
     url: "https://web-products-store.vercel.app",
-    image: revendedorDigital,
+    images: getProjectImages("Revendedor Digital"),
     description:
       "Presenta productos en una vitrina digital con información clara para potenciales compradores.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
@@ -93,7 +102,7 @@ const projects: Project[] = [
     name: "La Banda Gaming",
     type: "Plataforma web para organizar torneos de videojuegos.",
     url: "https://la-banda-gaming.vercel.app",
-    image: laBandaGaming,
+    images: getProjectImages("La Banda Gaming"),
     description:
       "Permite organizar ligas y competencias, y consultar grupos, llaves y resultados.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
@@ -105,7 +114,7 @@ const projects: Project[] = [
     name: "EA Arquitectura",
     type: "Sitio institucional para un estudio de arquitectura.",
     url: "https://ea-arquitectura.vercel.app",
-    image: eaArquitectura,
+    images: getProjectImages("EA Arquitectura"),
     description:
       "Presenta servicios de diseño, proyecto y dirección de obra junto a un portafolio conceptual de viviendas, comercios y reformas.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
@@ -127,7 +136,6 @@ const allSites = [
 
 export function Projects() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const [imagePreviewOpen, setImagePreviewOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
 
@@ -143,137 +151,102 @@ export function Projects() {
 
   const modalSections = [
     {
-      label: "¿De qué se trata la página?",
+      label: "Información del proyecto",
       content:
-        "Texto de prueba: describe brevemente el propósito y el enfoque principal del sitio.",
-    },
-    {
-      label: "¿Para qué sirve?",
-      content:
-        "Texto de prueba: explica el beneficio práctico que ofrece la página a los usuarios.",
-    },
-    {
-      label: "¿Por qué es rápida e interactiva?",
-      content:
-        "Texto de prueba: menciona el rendimiento y las interacciones fluidas del sitio.",
-    },
-    {
-      label: "¿Cómo se ve en celulares y tablets?",
-      content:
-        "Texto de prueba: indica que el diseño es responsive y se adapta a todos los dispositivos.",
-    },
-    {
-      label: "Caracteristicas",
-      content:
-        "Texto de prueba: lista algunas características clave que hacen único al proyecto.",
-    },
-    {
-      label: "Stack Tecnológico",
-      content:
-        "Texto de prueba: menciona las tecnologías usadas para construir el proyecto.",
+        "Consultá el resumen, las funciones y las tecnologías utilizadas en este proyecto.",
     },
   ];
 
   const getProjectIntro = (project: Project | null) => {
-    if (!project) return "";
-    if (project.name === "EA Arquitectura") {
-      return "EA Arquitectura presenta la visión, los servicios y una selección conceptual de proyectos del estudio.";
-    }
-    if (project.name === "Digital Commerce Hub") {
-      return (
-        `**Digital Commerce Hub** es una plataforma web moderna e integral diseñada para centralizar la gestión, exhibición y operaciones de comercio digital. El proyecto combina un diseño limpio y profesional con una experiencia de usuario (UX) ágil, orientada a la conversión de clientes y la optimización de ventas en línea.`
-      );
-    }
-    if (project.name === "Bodegón Delicia") {
-      return (
-        `**Bodegón Delicia** es una plataforma web moderna desarrollada para presentar la propuesta gastronómica, menú interactivo, historia y canales de reserva del restaurante **Bodegón Delicia**. El sitio combina una estética atractiva y tradicional con un rendimiento web ágil pensado para comensales.`
-      );
-    }
-
-    if (project.name === "Mi Turno Ya Reservado") {
-      return (
-        `**Mi Turno Ya - Reservado** es una plataforma web moderna e interactiva diseñada para simplificar el proceso de reserva, consulta y gestión de turnos online. La aplicación permite a los usuarios agendar citas de manera ágil, seleccionar fechas y horarios disponibles y confirmar sus turnos sin complicaciones.`
-      );
-    }
-
-    if (project.name === "Manda Remito") {
-      return (
-        `**Manda Remito** es una herramienta web moderna diseñada para agilizar la generación, gestión y envío de remitos y facturas comerciales. La plataforma ofrece una interfaz intuitiva para administrar comprobantes digitales, optimizar procesos de cobranza/entrega y mejorar la experiencia operativa de comercios y profesionales.`
-      );
-    }
-
-    if (project.name === "La Banda Gaming") {
-      return (
-        `**La Banda Gaming** es una plataforma web moderna e interactiva diseñada para comunidades de videojuegos, streamers y gamers. El sitio funciona como punto de encuentro para organizar partidas, consultar noticias, conocer a los miembros, ver canales en vivo y explorar el contenido del equipo.`
-      );
-    }
-
-    if (project.name === "Revendedor Digital") {
-      return (
-        `**Web Products** es una plataforma moderna e interactiva diseñada para la exhibición, filtrado y gestión visual de catálogos de productos digitales o físicos. El proyecto combina una interfaz limpia con una experiencia de usuario (UX) rápida y reactiva para e-commerce o escaparate digital.`
-      );
-    }
-
-    return "";
+    return project?.description ?? "";
   };
 
-  const getProjectModalSections = (project: Project | null) => {
+  const getProjectModalSections = (
+    project: Project | null,
+  ): ProjectModalSection[] => {
     if (!project) return modalSections;
     if (project.name === "EA Arquitectura") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "El estudio",
           content:
-            "Es el sitio institucional de EA Arquitectura, un estudio enfocado en diseño, proyecto y dirección de obra.",
+            "EA Arquitectura presenta una mirada integral del diseño: espacios con identidad, funcionalidad y precisión técnica, pensados para responder a las necesidades de cada cliente.",
         },
         {
-          label: "¿Qué muestra el portafolio?",
+          label: "Servicios",
           content:
-            "Presenta propuestas conceptuales de viviendas, espacios comerciales, intervenciones y reformas. Las imágenes se identifican como conceptuales y no representan obras ejecutadas.",
+            "El estudio acompaña distintas etapas del proyecto, desde la definición de la idea hasta su materialización.",
+          items: [
+            "Proyecto arquitectónico y documentación técnica.",
+            "Dirección y seguimiento de obra.",
+            "Interiorismo y consultoría.",
+          ],
         },
         {
-          label: "¿Qué servicios presenta?",
+          label: "Proyectos seleccionados",
           content:
-            "Proyecto arquitectónico, dirección de obra, construcción, interiorismo y consultoría.",
+            "La galería muestra propuestas de viviendas, espacios comerciales e intervenciones. El sitio aclara que las imágenes son conceptuales y no representan obras ejecutadas por el estudio.",
         },
         {
-          label: "Stack Tecnológico",
+          label: "Proceso de trabajo",
           content:
-            "React, TypeScript, TanStack Start, Vite y Tailwind CSS.",
+            "Un recorrido que ordena las decisiones y mantiene al cliente acompañado en cada etapa.",
+          items: [
+            "Primer encuentro y análisis del espacio.",
+            "Conceptualización y desarrollo del proyecto ejecutivo.",
+            "Planificación, dirección de obra y entrega.",
+          ],
+        },
+        {
+          label: "Enfoque de diseño",
+          content:
+            "La propuesta combina distribución, luz, materialidad y relación con el entorno para crear espacios funcionales con una identidad propia.",
+        },
+        {
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
     if (project.name === "Digital Commerce Hub") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "Panel de control",
           content:
-            "Es un centro o portal para negocios digitales y comercio electrónico (*e-commerce*). Funciona como un catálogo interactivo donde los usuarios pueden explorar productos o servicios digitales y realizar operaciones comerciales de forma segura.",
+            "Centraliza la operación de un negocio digital en un tablero con resúmenes de ventas, inventario, clientes y actividad. La captura del proyecto identifica este entorno como una demostración.",
         },
         {
-          label: "¿Para qué sirve?",
+          label: "Productos y servicios",
           content:
-            "Permite organizar ventas, mostrar catálogos y conectar a los clientes con soluciones comerciales en un solo lugar de manera clara y profesional.",
+            "Organiza las dos líneas principales del catálogo y permite consultar su estado.",
+          items: [
+            "Revisar productos y servicios disponibles.",
+            "Consultar productos y servicios vendidos.",
+            "Registrar nuevas entradas de productos.",
+          ],
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Ventas y operaciones",
           content:
-            "Utiliza tecnología web avanzada que permite filtrar productos, explorar categorías y realizar acciones en pantalla al instante, sin tener que esperar a que la página vuelva a recargar.",
+            "Reúne las acciones necesarias para registrar ventas y mantener el seguimiento de la actividad comercial.",
+          items: [
+            "Registrar ventas de productos o servicios digitales.",
+            "Consultar el resumen de ventas y movimientos.",
+          ],
         },
         {
-          label: "¿Cómo se ve en celulares?",
+          label: "Reportes",
           content:
-            "Está construida con un diseño *responsive*, lo que significa que la tienda y sus herramientas se adaptan perfectamente para usar desde un teléfono móvil, tablet o computadora.",
+            "Incluye accesos a reportes mensuales, semanales y anuales para revisar la actividad del negocio en distintos períodos.",
         },
         {
-          label: "Caracteristicas",
+          label: "¿A quién está dirigido?",
           content:
-            "- Gestión de Catálogo Digital: Presentación limpia e interactiva de productos y soluciones comerciales con actualización de vistas en tiempo real.\n- Arquitectura Enfocada en Conversión: Flujos de usuario optimizados para reducir la fricción en el proceso de consulta y compra.\n- Rendimiento UI Excepcional: Tiempos de carga mínimos y animaciones fluidas gracias al empaquetado optimizado del código.\n- Diseño Responsive & Mobile-First: Adaptabilidad total a cualquier tamaño de pantalla para asegurar usabilidad perfecta en dispositivos móviles.\n- Despliegue perimetral (Edge): Alojamiento global en redes de alta velocidad que minimizan la latencia de respuesta.",
+            "A emprendimientos que necesitan reunir en una misma herramienta la gestión de productos, servicios, clientes, ventas y resultados.",
         },
         {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto está desarrollado sobre una arquitectura frontend moderna, modular y de tipado seguro para garantizar que el centro de comercio sea escalable y libre de errores.\n\nFrontend & UI:\n- React.js & TypeScript: Lógica de cliente robusta, escalable y con tipado estático seguro.\n- Vite.js: Servidor de desarrollo instantáneo y empaquetado optimizado para producción.\n- Tailwind CSS: Framework CSS enfocado en la velocidad de desarrollo y el diseño adaptativo.\n- shadcn/ui & Lucide Icons: Sistema de componentes e iconografía modular para un diseño profesional y consistente.\n\nEntorno de Ejecución & Dependencias:\n- Bun: Gestor de paquetes eficiente y ejecutor de entornos de JavaScript.\n- Node.js & NPM: Base estándar del ecosistema para la ejecución de scripts.\n\nCalidad de Código:\n- ESLint: Reglas avanzadas de validación y análisis estático del código.\n- Prettier: Formateador automático para mantener un estándar visual ordenado y limpio.\n\nInfraestructura & Cloud:\n- Vercel Edge Network: Alojamiento global para distribución con compresión automática de contenido.",
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
@@ -281,69 +254,61 @@ export function Projects() {
     if (project.name === "Bodegón Delicia") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "La propuesta",
           content:
-            "Es el portal web oficial del restaurante **Bodegón Delicia**. Sirve como su carta y menú digital en línea.",
+            "Un sitio gastronómico para presentar Bodegón Delicia, su cocina casera y la información que necesitan sus comensales antes de visitarlo.",
         },
         {
-          label: "¿Para qué sirve?",
+          label: "Menú digital",
           content:
-            "Permite a los clientes y comensales explorar los platos tradicionales, bebidas y postres, conocer los precios, ver la ubicación del local y contactarse para reservar una mesa o hacer un pedido.",
+            "La carta y las fotografías ayudan a conocer la oferta del restaurante desde el celular o la computadora.",
+          items: [
+            "Platos caseros y clásicos de bodegón, como milanesas y tortillas.",
+            "Imágenes para recorrer la propuesta gastronómica.",
+          ],
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Información para visitar",
           content:
-            "Utiliza tecnología de última generación que carga el menú e imágenes al instante, permitiendo ver los platos sin demoras ni cargas lentas.",
+            "El sitio reúne la ubicación y los datos de visita para ayudar a planificar cómo llegar al local.",
         },
         {
-          label: "¿Cómo se ve en celulares?",
+          label: "Recorrido del visitante",
           content:
-            "Está totalmente adaptada para teléfonos móviles. Puedes escanear o consultar la carta cómodamente desde la mesa o desde tu casa directamente con tu celular.",
+            "Los visitantes pueden conocer el restaurante, explorar su menú y consultar la información del local antes de decidir su visita.",
         },
         {
-          label: "Caracteristicas",
+          label: "Identidad del sitio",
           content:
-            "- Menú y Carta Digital: Exhibición clara y atractiva de platos, especialidades de la casa y promociones con imágenes de alta calidad.\n- Gestión de Reservas y Contacto: Accesos directos e intuitivos para consultar disponibilidad, hacer reservas o contactar vía WhatsApp/teléfono.\n- Rendimiento UI Excepcional: Renderizado inmediato de imágenes y listas de platos sin impactar en la velocidad de la navegación.\n- Diseño Responsive & Mobile-First: Experiencia visual optimizada para teléfonos inteligentes, ideal para su uso dentro o fuera del establecimiento.\n- Despliegue Edge: Alojado en redes globales para ofrecer tiempos de respuesta ultrarrápidos.",
+            "Una presentación visual centrada en la comida y en facilitar el acceso a la carta y a los datos del restaurante.",
         },
         {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto está desarrollado sobre una arquitectura frontend moderna, modular y de tipado seguro para facilitar cambios rápidos en el menú o precios sin errores de ejecución.\n\nFrontend & UI:\n- React.js & TypeScript: Lógica de cliente robusta, escalable y libre de errores en compilación.\n- Vite.js: Servidor de desarrollo instantáneo y compilación optimizada para producción.\n- Tailwind CSS: Framework de utilidades CSS para un diseño gastronómico acogedor, moderno y adaptable.\n- shadcn/ui & Lucide Icons: Sistema de componentes e iconografía clara orientada a menús e interfaces interactivas.\n\nEntorno de Ejecución & Dependencias:\n- Bun: Gestor de paquetes ultrarrápido utilizado para acelerar la instalación y compilación.\n- Node.js & NPM: Base estándar del ecosistema para la ejecución de scripts.\n\nCalidad de Código:\n- ESLint: Reglas avanzadas de validación y análisis estático del código.\n- Prettier: Formateador automático para mantener un estándar visual ordenado.\n\nInfraestructura & Cloud:\n- Vercel Edge Network: Alojamiento perimetral global para distribución ultrarrápida de imágenes y recursos.",
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
 
-    if (project.name === "Mi Turno Ya") {
+    if (project.name === "Mi Turno Ya Reservado") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "La plataforma",
           content:
-            "Es un sistema de gestión de citas y turnos en línea donde los clientes o usuarios pueden elegir un día, una hora disponible y reservar su turno al instante.",
+            "El sitio presenta Mi Turno Ya Reservado como una plataforma de turnos, bajo el mensaje «Un buen turno empieza acá».",
         },
         {
-          label: "¿Para qué sirve?",
+          label: "Turnos y profesionales",
           content:
-            "Evita las esperas por llamada o mensajes de WhatsApp para agendar una cita. Todo el calendario de disponibilidad se actualiza en tiempo real para que elijas el horario que más te convenga.",
+            "La pantalla pública destaca la sincronización de turnos y profesionales, los dos elementos centrales de la propuesta.",
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Experiencia digital",
           content:
-            "Utiliza tecnología web de última generación que muestra la disponibilidad al momento sin necesidad de recargar la página web con cada clic.",
+            "Una propuesta web pensada para centralizar la gestión de turnos y profesionales en un mismo servicio.",
         },
         {
-          label: "¿Cómo se ve en celulares?",
-          content:
-            "Está diseñada bajo un concepto *responsive*, por lo que solicitar o consultar un turno desde un teléfono móvil es igual de fácil y cómodo que hacerlo desde una computadora.",
-        },
-        {
-          label: "Caracteristicas",
-          content:
-            "- **Sistema de Reserva Inmediata**: Selección de fechas, horarios e ingresos de datos con validación instantánea.\n- **Gestión de Disponibilidad**: Visualización clara de franjas horarias libres y reservadas en tiempo real.\n- **Interfaz Intuitiva y Sin Frustraciones (UX)**: Diseño enfocado en completar la reserva en la menor cantidad de pasos posible.\n- **Enfoque Mobile-First**: Experiencia completamente optimizada para smartphones y tablets.\n- **Infraestructura Edge**: Despliegue global que garantiza tiempos de carga mínimos y alta disponibilidad del servicio.",
-        },
-        {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto está desarrollado con una arquitectura frontend moderna, modular y de tipado seguro para garantizar una reserva de turnos ágil y sin fallos en producción.\n\nFrontend & UI:\n- **React.js & TypeScript**: Lógica de cliente robusta, declarativa y libre de errores en tiempo de compilación.\n- **Vite.js**: Servidor de desarrollo instantáneo y empaquetado optimizado para producción.\n- **Tailwind CSS**: Framework CSS enfocado en la velocidad de desarrollo y el diseño adaptativo.\n- **shadcn/ui & Lucide Icons**: Sistema de componentes y calendarios modulares para un diseño limpio e intuitivo.\n\nEntorno de Ejecución & Dependencias:\n- **Bun**: Gestor de paquetes ultrarrápido utilizado para acelerar la instalación y compilación.\n- **Node.js & NPM**: Base estándar del ecosistema para ejecutar scripts de construcción.\n\nCalidad de Código:\n- **ESLint**: Reglas avanzadas de análisis estático para garantizar buenas prácticas.\n- **Prettier**: Formateador de código automático para mantener coherencia estética.\n\nInfraestructura & Cloud:\n- **Vercel Edge Network**: Alojamiento perimetral global que garantiza máxima velocidad y disponibilidad del servicio.",
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
@@ -351,34 +316,38 @@ export function Projects() {
     if (project.name === "Manda Remito") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "Panel principal",
           content:
-            "Es un sistema en línea que te ayuda a crear, organizar y enviar remitos y facturas comerciales de manera rápida, ordenada y digital desde cualquier navegador.",
+            "El tablero resume los remitos registrados, los importes remitidos por moneda y los cobros pendientes.",
+          items: [
+            "Totales en pesos argentinos y dólares.",
+            "Cantidad total de remitos.",
+            "Importes pendientes de cobro.",
+          ],
         },
         {
-          label: "¿Para qué sirve?",
+          label: "Gestión de remitos",
           content:
-            "Evita el uso del papel y los cálculos manuales. Permite ingresar los datos de tus clientes y productos para generar comprobantes listos para enviar o imprimir en pocos clics.",
+            "El menú reúne las opciones para iniciar y organizar los documentos emitidos.",
+          items: [
+            "Generar remitos.",
+            "Consultar borradores y remitos emitidos.",
+            "Acceder a la papelera.",
+          ],
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Clientes y cuenta",
           content:
-            "Funciona con tecnología web avanzada que calcula montos, aplica formatos y actualiza los comprobantes al instante, sin tener que esperar a que la página cargue de nuevo con cada cambio.",
+            "La aplicación incluye una sección para gestionar clientes y accesos para crear una cuenta o iniciar sesión.",
         },
         {
-          label: "¿Cómo se ve en celulares?",
+          label: "Seguimiento de actividad",
           content:
-            "Está totalmente adaptada para pantallas táctiles, por lo que puedes crear o consultar tus remitos tanto desde tu teléfono móvil como desde una computadora o tablet.",
+            "El tablero permite revisar los totales por mes y consultar un resumen por métodos de pago.",
         },
         {
-          label: "Caracteristicas",
-          content:
-            "- **Generación Dinámica de Comprobantes**: Creación y edición ágil de remitos y facturas con cálculos automáticos de montos y totales.\n- **Exportación y Envío Rápido**: Formato optimizado para visualización, impresión y gestión digital de archivos.\n- **Interfaz Fluida e Intuitiva**: Diseño limpio que elimina pasos innecesarios para agilizar la carga de datos por parte del usuario.\n- **Diseño Responsive & Mobile-First**: Adaptabilidad total para operar desde dispositivos móviles en el punto de venta o en movimiento.\n- **Infraestructura Edge**: Despliegue global en redes de baja latencia para garantizar disponibilidad constante e inmediata.",
-        },
-        {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto está desarrollado sobre un entorno frontend moderno, modular y de tipado seguro para garantizar una gestión de datos precisa y libre de errores.\n\nFrontend & UI:\n- **React.js & TypeScript**: Lógica de cliente robusta y tipado estático seguro para el manejo de estructuras comerciales.\n- **Vite.js**: Entorno de desarrollo ultrarrápido y empaquetado optimizado para producción.\n- **Tailwind CSS**: Framework de utilidades para un diseño moderno, ágil y totalmente adaptativo.\n- **shadcn/ui & Lucide Icons**: Sistema de componentes e iconografía clara para formularios y tablas de datos.\n\nEntorno de Ejecución & Dependencias:\n- **Bun**: Gestor de paquetes eficiente y motor de ejecución optimizado para agilizar el flujo de trabajo.\n- **Node.js & NPM**: Base estándar del ecosistema para la ejecución de scripts.\n\nCalidad de Código:\n- **ESLint**: Linter para análisis estático y cumplimiento de buenas prácticas.\n- **Prettier**: Formateador automático para mantener un código limpio y consistente.\n\nInfraestructura & Cloud:\n- **Vercel Edge Network**: Alojamiento en red perimetral global para máxima velocidad de carga y alta disponibilidad.",
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
@@ -386,34 +355,40 @@ export function Projects() {
     if (project.name === "La Banda Gaming") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "Crear un torneo",
           content:
-            "Es el portal y punto de encuentro web para una comunidad o clan de videojuegos (*gaming*). Aquí los miembros y visitantes pueden ver información sobre el equipo, eventos, transmisiones en vivo y enlaces a sus redes sociales o servidores de Discord.",
+            "La web permite iniciar torneos entre amigos y consultar los que ya fueron creados.",
         },
         {
-          label: "¿Qué busca esta web?",
+          label: "Formatos disponibles",
           content:
-            "Conectar a la comunidad de jugadores en un solo lugar con un diseño gamer llamativo, moderno y muy fácil de usar.",
+            "Los organizadores pueden elegir el formato que mejor se adapte a su competencia.",
+          items: ["Liga", "Eliminación", "Fase de grupos"],
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Resultados y posiciones",
           content:
-            "Utiliza tecnología web avanzada que permite navegar por las diferentes secciones e interactuar con el contenido de forma instantánea sin tener que esperar a que la pantalla cargue de nuevo a cada rato.",
+            "El sistema reúne los resultados de los encuentros y ayuda a seguir el avance de los participantes en el torneo.",
         },
         {
-          label: "¿Cómo se ve en celulares?",
+          label: "Estadísticas",
           content:
-            "Está optimizada con un enfoque *responsive*, lo que significa que la web se adapta perfectamente para usarse desde computadoras, teléfonos móviles o tablets.",
+            "Las métricas disponibles se ajustan al tipo de competencia e incluyen goles, eliminaciones, sets y posiciones.",
         },
         {
-          label: "Caracteristicas",
+          label: "Compartir el torneo",
           content:
-            "- **Hub de Comunidad**: Centralización de enlaces, canales de transmisión, redes y contenido destacado del grupo.\n- **Diseño Gaming Atravesado por UI/UX**: Estética moderna con temas oscuros, elementos interactivos y animaciones fluidas que complementan la cultura gamer.\n- **Rendimiento Ultrarrápido**: Renderizado inmediato de componentes sin demoras ni interrupciones al navegar.\n- **Totalmente Adaptable (Mobile-First)**: Experiencia de usuario uniforme en cualquier resolución y dispositivo.\n- **Despliegue Edge**: Alojamientos en redes globales perimetrales para asegurar mínima latencia y máximo tiempo de actividad.",
+            "La plataforma ofrece opciones para compartir la competencia y sus resultados.",
+          items: ["PDF", "PNG", "Código QR", "WhatsApp"],
         },
         {
-          label: "Stack Tecnológico",
+          label: "Ideal para",
           content:
-            "El proyecto está desarrollado con una arquitectura frontend moderna, modular y con tipado seguro para garantizar escalabilidad y un mantenimiento libre de errores.\n\nFrontend & UI:\n- **React.js & TypeScript**: Lógica de cliente escalable y desarrollo robusto con tipado estático.\n- **Vite.js**: Servidor de desarrollo ultrarrápido y empaquetado optimizado para producción.\n- **Tailwind CSS**: Framework de utilidades para un diseño responsive, rápido y estilizado.\n- **shadcn/ui & Lucide Icons**: Sistema de componentes e iconografía moderna para la interfaz de la plataforma.\n\nEntorno de Ejecución & Dependencias:\n- **Bun**: Gestor de paquetes eficiente y motor de ejecución optimizado para agilizar el desarrollo.\n- **Node.js & NPM**: Base del ecosistema para la ejecución de scripts.\n\nCalidad de Código:\n- **ESLint**: Linter para aplicar buenas prácticas y análisis estático del código.\n- **Prettier**: Formateador automático para mantener un código limpio y uniforme.\n\nInfraestructura & Cloud:\n- **Vercel Edge Network**: Distribución global del frontend para cargas instantáneas y alta disponibilidad.",
+            "Amigos, comunidades y organizadores que quieren armar una competencia, registrar resultados y compartir el avance.",
+        },
+        {
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
@@ -421,34 +396,33 @@ export function Projects() {
     if (project.name === "Revendedor Digital") {
       return [
         {
-          label: "¿De qué se trata la página?",
+          label: "Catálogo digital",
           content:
-            "Es una tienda o catálogo digital en línea donde las personas pueden navegar a través de diferentes productos, ver sus detalles, precios, imágenes e interactuar con el catálogo de forma fluida.",
+            "Una vitrina online para presentar productos físicos y digitales de forma clara a potenciales compradores.",
         },
         {
-          label: "¿Qué busca esta web?",
+          label: "Información de productos",
           content:
-            "Brindar a los clientes o compradores una forma cómoda, moderna y atractiva de explorar productos sin demoras, facilitando la búsqueda de lo que necesitan.",
+            "El catálogo pone el foco en mostrar cada producto con la información necesaria para que el visitante pueda conocer la oferta.",
         },
         {
-          label: "¿Por qué es rápida e interactiva?",
+          label: "Recorrido de compra",
           content:
-            "Utiliza tecnología de código de última generación que permite actualizar los productos en pantalla instantáneamente al aplicar filtros o realizar búsquedas, sin tener que recargar toda la página web.",
+            "La experiencia comienza explorando el catálogo y continúa consultando los detalles de los productos de interés.",
         },
         {
-          label: "¿Cómo se ve en celulares?",
+          label: "Objetivo",
           content:
-            "El diseño es totalmente *responsive* (adaptable), lo que significa que el catálogo se acomoda automáticamente si la visitas desde una computadora, un teléfono móvil o una tablet.",
+            "Facilitar la presentación de productos y ayudar a los visitantes a descubrir opciones antes de realizar una consulta o compra.",
         },
         {
-          label: "Caracteristicas",
+          label: "Tipo de proyecto",
           content:
-            "- **Catálogo Interactivo**: Búsqueda, ordenamiento y filtrado dinámico de productos en tiempo real sin recargas de página.\n- **Renderizado UI Optimizado**: Carga y renderizado eficiente de imágenes y tarjetas de producto sin penalizar el rendimiento del navegador.\n- **Enfoque Mobile-First**: Adaptabilidad fluida a cualquier resolución y dispositivo para garantizar una usabilidad limpia en pantallas táctiles.\n- **Despliegue perimetral (Edge)**: Distribuido a través de redes globales para una carga veloz desde cualquier lugar.",
+            "Sitio de catálogo orientado a la exhibición de productos físicos y digitales.",
         },
         {
-          label: "Stack Tecnológico",
-          content:
-            "El proyecto utiliza una arquitectura modular, escalable y de tipado seguro para garantizar que el catálogo se pueda expandir y mantener sin errores de ejecución.\n\nFrontend & UI:\n- **React.js & TypeScript**: Lógica de interfaz robusta, declarativa y con tipado estático seguro.\n- **Vite.js**: Entorno de desarrollo instantáneo y empaquetador de producción optimizado.\n- **Tailwind CSS**: Framework de utilidades CSS para un diseño fluido, accesible y Mobile-First.\n- **shadcn/ui & Lucide Icons**: Sistema de componentes e iconografía moderna para la interfaz del catálogo.\n\nEntorno de Ejecución & Dependencias:\n- **Bun**: Gestor de paquetes eficiente y motor de ejecución acelerado.\n- **Node.js & NPM**: Ecosistema estándar para la ejecución de scripts del proyecto.\n\nCalidad de Código:\n- **ESLint**: Reglas avanzadas de validación y análisis estático.\n- **Prettier**: Formateador automático para mantener un código ordenado.\n\nInfraestructura & Cloud:\n- **Vercel Edge Network**: Alojamiento global para distribución con baja latencia y optimización de contenido.",
+          label: "Tecnologías",
+          content: project.tech.join(", "),
         },
       ];
     }
@@ -465,7 +439,6 @@ export function Projects() {
     const nextIndex =
       (currentIndex + direction + projects.length) % projects.length;
     setActiveProject(projects[nextIndex]);
-    setImagePreviewOpen(false);
     setExpandedSection(null);
   };
 
@@ -500,12 +473,10 @@ export function Projects() {
               tabIndex={0}
               onClick={() => {
                 setActiveProject(p);
-                setImagePreviewOpen(false);
               }}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   setActiveProject(p);
-                  setImagePreviewOpen(false);
                 }
               }}
               initial={{ opacity: 0, y: 40 }}
@@ -516,7 +487,7 @@ export function Projects() {
             >
               <div className="relative aspect-16/10 overflow-hidden">
                 <img
-                  src={p.image}
+                  src={p.images[0]}
                   alt={p.name}
                   loading="lazy"
                   width={1280}
@@ -565,7 +536,6 @@ export function Projects() {
                     type="button"
                     onClick={() => {
                       setActiveProject(p);
-                      setImagePreviewOpen(false);
                     }}
                     className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
@@ -597,7 +567,7 @@ export function Projects() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-modal-title"
-              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+              className="scrollbar-brand relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950/95 px-3 py-3 backdrop-blur-xl">
@@ -636,7 +606,7 @@ export function Projects() {
                   </button>
                 </div>
               </div>
-              <div className="mb-4 text-xs uppercase tracking-[0.22em] text-accent font-mono">
+              <div className="mt-8 mb-4 text-xs leading-relaxed uppercase tracking-[0.22em] text-accent font-mono">
                 Información detallada sobre mi proyecto
               </div>
               <h3
@@ -648,23 +618,11 @@ export function Projects() {
               <div className="mt-2 text-sm text-muted-foreground">
                 {activeProject.type}
               </div>
-              <button
-                type="button"
-                onClick={() => setImagePreviewOpen(true)}
-                className="group relative mt-6 overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition-all hover:border-white/20"
-                aria-label="Ver imagen completa"
-              >
-                <img
-                  src={activeProject.image}
-                  alt={activeProject.name}
-                  className="w-full h-auto object-cover"
-                />
-                <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="rounded-full bg-white/10 px-4 py-2 text-xs text-white backdrop-blur">
-                    Ver imagen
-                  </span>
-                </div>
-              </button>
+              <ImageGallery
+                key={activeProject.name}
+                images={activeProject.images}
+                title={activeProject.name}
+              />
 
               {getProjectIntro(activeProject) ? (
                 <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line">
@@ -672,36 +630,12 @@ export function Projects() {
                 </div>
               ) : null}
 
-              {imagePreviewOpen && (
-                <div
-                  className="absolute inset-0 z-50 flex flex-col bg-black/95 p-6"
-                  onClick={() => setImagePreviewOpen(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setImagePreviewOpen(false);
-                    }}
-                    className="self-end rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-muted-foreground transition-all hover:bg-white/10"
-                  >
-                    Cerrar imagen
-                  </button>
-                  <div className="mt-4 flex-1 overflow-auto" onClick={(event) => event.stopPropagation()}>
-                    <img
-                      src={activeProject.image}
-                      alt={activeProject.name}
-                      className="mx-auto w-full max-h-[75vh] object-contain"
-                    />
-                  </div>
-                </div>
-              )}
-
               <div className="mt-6 flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground overflow-hidden">
                 {getProjectModalSections(activeProject).map((section) => (
                   <div key={section.label} className="space-y-2">
                     <button
                       type="button"
+                      aria-expanded={expandedSection === section.label}
                       onClick={() =>
                         setExpandedSection((current) =>
                           current === section.label ? null : section.label,
@@ -712,8 +646,18 @@ export function Projects() {
                       {section.label}
                     </button>
                     {expandedSection === section.label ? (
-                      <div className="rounded-3xl border border-white/10 bg-slate-950/95 px-4 py-4 text-center text-sm text-muted-foreground">
-                        <div className="whitespace-pre-line">{section.content}</div>
+                      <div className="rounded-3xl border border-white/10 bg-slate-950/95 px-5 py-4 text-left text-sm leading-relaxed text-muted-foreground">
+                        <p>{section.content}</p>
+                        {section.items && (
+                          <ul className="mt-3 space-y-2">
+                            {section.items.map((item) => (
+                              <li key={item} className="flex items-start gap-2">
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ) : null}
                   </div>
@@ -725,7 +669,7 @@ export function Projects() {
                   rel="noreferrer noopener"
                   className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                 >
-                  VER PROYECTO
+                  VER PÁGINA WEB
                 </a>
               </div>
             </div>
@@ -741,7 +685,7 @@ export function Projects() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="projects-list-title"
-              className="max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background shadow-2xl"
+              className="scrollbar-brand max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/95 p-6 backdrop-blur md:p-8">
