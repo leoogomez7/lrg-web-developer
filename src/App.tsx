@@ -38,7 +38,7 @@ function App() {
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       {/* 1. Navegación */}
-      <Nav cartCount={cartCount} cartSummary={cartSummary} />
+      <Nav />
       
       <main>
         {/* 2. Sección Principal */}

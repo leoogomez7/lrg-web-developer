@@ -88,11 +88,11 @@ const projects: Project[] = [
   },
   {
     name: "Revendedor Digital",
-    type: "Catálogo web de productos físicos y digitales.",
+    type: "Catálogo web de servicios digitales.",
     url: "https://web-products-store.vercel.app",
     images: getProjectImages("Revendedor Digital"),
     description:
-      "Presenta productos en una vitrina digital con información clara para potenciales compradores.",
+      "Permite explorar servicios por categoría, consultar sus detalles y precios, y coordinar pedidos por WhatsApp.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-emerald-500/30 to-cyan/20",
     available: true,
@@ -107,6 +107,18 @@ const projects: Project[] = [
       "Permite organizar ligas y competencias, y consultar grupos, llaves y resultados.",
     tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
     accent: "from-violet/40 to-pink-500/20",
+    available: true,
+    stack: "",
+  },
+  {
+    name: "LRG Store Shop",
+    type: "Plataforma de e-commerce con tres tiendas especializadas.",
+    url: "https://lrg-store-shop.vercel.app",
+    images: getProjectImages("LRG Store Shop"),
+    description:
+      "Reúne gaming y streaming, perfumería árabe y diseño web en tres tiendas distintas bajo un mismo dueño.",
+    tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
+    accent: "from-amber-500/30 to-violet/20",
     available: true,
     stack: "",
   },
@@ -131,6 +143,7 @@ const allSites = [
   { name: "Manda Remito", url: "https://manda-remito.vercel.app"},
   { name: "Revendedor Digital", url: "https://web-products-store.vercel.app"},
   { name: "La Banda Gaming", url: "https://la-banda-gaming.vercel.app"},
+  { name: "LRG Store Shop", url: "https://lrg-store-shop.vercel.app"},
   { name: "EA Arquitectura", url: "https://ea-arquitectura.vercel.app"},
 ];
 
@@ -396,29 +409,58 @@ export function Projects() {
     if (project.name === "Revendedor Digital") {
       return [
         {
-          label: "Catálogo digital",
+          label: "Catálogo de servicios",
           content:
-            "Una vitrina online para presentar productos físicos y digitales de forma clara a potenciales compradores.",
+            "Presenta servicios digitales organizados por categorías. Cada ficha puede incluir imagen, descripción, características y precio.",
         },
         {
-          label: "Información de productos",
+          label: "Búsqueda y filtros",
           content:
-            "El catálogo pone el foco en mostrar cada producto con la información necesaria para que el visitante pueda conocer la oferta.",
+            "Permite buscar por nombre, descripción o categoría, filtrar por categoría y ordenar los resultados por precio o nombre.",
         },
         {
-          label: "Recorrido de compra",
+          label: "Detalles y carrito",
           content:
-            "La experiencia comienza explorando el catálogo y continúa consultando los detalles de los productos de interés.",
+            "Cada servicio tiene una página de detalle. Los visitantes pueden agregar opciones al carrito, ajustar cantidades y revisar un total estimado.",
         },
         {
-          label: "Objetivo",
+          label: "Pedidos por WhatsApp",
           content:
-            "Facilitar la presentación de productos y ayudar a los visitantes a descubrir opciones antes de realizar una consulta o compra.",
+            "El pedido se coordina directamente con el vendedor por WhatsApp; el precio final se confirma en esa conversación. También se puede consultar por un servicio individual.",
         },
         {
-          label: "Tipo de proyecto",
+          label: "Experiencia del catálogo",
           content:
-            "Sitio de catálogo orientado a la exhibición de productos físicos y digitales.",
+            "Una experiencia enfocada en descubrir servicios, revisar sus características y facilitar la consulta antes de confirmar el pedido.",
+        },
+        {
+          label: "Tecnologías",
+          content: project.tech.join(", "),
+        },
+      ];
+    }
+
+    if (project.name === "LRG Store Shop") {
+      return [
+        {
+          label: "Tres tiendas, un mismo dueño",
+          content:
+            "La plataforma reúne tres tiendas con identidad y catálogo propios: LRG Arcade para gaming y streaming, LRG Scents para perfumería árabe y LRG Web Developer para diseño de páginas web.",
+        },
+        {
+          label: "Experiencia por marca",
+          content:
+            "Desde la portada, cada visitante puede elegir el sector que le interesa. La navegación continúa dentro de la tienda correspondiente y adapta la experiencia a esa marca.",
+        },
+        {
+          label: "Catálogo y carrito",
+          content:
+            "Cada tienda ofrece navegación por productos, herramientas para explorar el catálogo y acceso a los detalles de cada artículo. Los productos se pueden agregar al carrito para organizar la compra.",
+        },
+        {
+          label: "Reseñas",
+          content:
+            "La portada presenta opiniones de clientes y accesos para consultar o dejar reseñas en Trustpilot.",
         },
         {
           label: "Tecnologías",

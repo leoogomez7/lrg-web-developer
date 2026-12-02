@@ -15,8 +15,35 @@ const clientAssets = import.meta.glob<string>(
   { eager: true, import: "default" },
 );
 
-const getClientImages = (folderName: string) =>
-  getAssetGalleryImages(clientAssets, `/Clientes/${folderName}/`);
+const getClientImages = (
+  folderName: string,
+  opinions = false,
+): GalleryImages | null => {
+  const folderPath = `/Clientes/${folderName}/`;
+  const filteredAssets = Object.fromEntries(
+    Object.entries(clientAssets).filter(([path]) => {
+      if (!path.includes(folderPath)) return false;
+      const isOpinion = /opinion/i.test(path.split(/[\\/]/).pop() ?? "");
+      return opinions ? isOpinion : !isOpinion;
+    }),
+  );
+  const imagePaths = Object.keys(filteredAssets);
+
+  if (imagePaths.length === 0) {
+    if (opinions) return null;
+    throw new Error(`No website images found for client "${folderName}".`);
+  }
+
+  return getAssetGalleryImages(filteredAssets, folderPath);
+};
+
+const getWebsiteImages = (folderName: string): GalleryImages => {
+  const images = getClientImages(folderName);
+  if (!images) {
+    throw new Error(`No website images found for client "${folderName}".`);
+  }
+  return images;
+};
 
 // Corregido: Nombre de interfaz en singular para evitar conflictos
 interface ClientData {
@@ -24,6 +51,7 @@ interface ClientData {
   type: string;
   url: string;
   images: GalleryImages;
+  reviewImages?: GalleryImages;
   description: string;
   tech: string[];
   accent: string;
@@ -43,34 +71,37 @@ type ClientModalSection = {
 };
 
 export default function Clients() {
-  // Corregido: Variable en minúscula para seguir las convenciones de desarrollo
-  const dynImages = getClientImages("Dyn");
-  const wilsonImages = getClientImages("Wilson Arquitectura");
-  const maImages = getClientImages("MA Arquitecta");
+  const dynImages = getWebsiteImages("Dyn");
+  const dynReviewImages = getClientImages("Dyn", true);
+  const wilsonImages = getWebsiteImages("Wilson Arquitectura");
+  const wilsonReviewImages = getClientImages("Wilson Arquitectura", true);
+  const maImages = getWebsiteImages("MA Arquitecta");
   const clientsList: ClientData[] = [
     {
       name: "D&N Estudio Jurídico",
       type: "Sitio institucional para un estudio jurídico.",
       url: "https://dyn-estudio-juridico.vercel.app",
       images: dynImages,
+      reviewImages: dynReviewImages ?? undefined,
       description:
         "Presenta las áreas de práctica de D&N y facilita el contacto para consultas legales.",
       tech: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
       accent: "from-amber-500/20 via-amber-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1exN4b1llXtnUtzMrR_0J9J80ddBIoqLr/view?usp=drivesdk",
-      reviewImageUrl: dynImages[1],
+      reviewImageUrl: dynReviewImages?.[0],
     },
     {
       name: "Wilson Arquitectura",
       type: "Sitio institucional y portafolio de arquitectura.",
       url: "https://wilsonarquitectura.com.ar",
       images: wilsonImages,
+      reviewImages: wilsonReviewImages ?? undefined,
       description:
         "Muestra los servicios y obras del estudio, con galerías de proyectos y contacto directo.",
       tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
       accent: "from-sky-500/20 via-sky-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1UJtskcJ5IwhUZ1ss2Y6DipnEZ-zEiYzM/view?usp=sharing",
-      reviewImageUrl: wilsonImages[1],
+      reviewImageUrl: wilsonReviewImages?.[0],
     },
     {
       name: "MA Arquitecta",
@@ -448,11 +479,38 @@ export default function Clients() {
               <div className="mt-2 text-sm text-muted-foreground">
                 {activeClient.type}
               </div>
-              <ImageGallery
-                key={activeClient.name}
-                images={activeClient.images}
-                title={activeClient.name}
-              />
+              <div className="mt-6 grid gap-4">
+                <section className="rounded-3xl border border-white/10 bg-slate-900/50 p-4 sm:p-5">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Imágenes sobre la web
+                  </h4>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Capturas del sitio web de {activeClient.name}.
+                  </p>
+                  <ImageGallery
+                    key={`${activeClient.name}-website`}
+                    images={activeClient.images}
+                    title={`Imágenes sobre la web: ${activeClient.name}`}
+                  />
+                </section>
+
+                <section className="rounded-3xl border border-white/10 bg-slate-900/50 p-4 sm:p-5">
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Opinión del cliente
+                  </h4>
+                  {activeClient.reviewImages ? (
+                    <ImageGallery
+                      key={`${activeClient.name}-review`}
+                      images={activeClient.reviewImages}
+                      title={`Opinión del cliente: ${activeClient.name}`}
+                    />
+                  ) : (
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      Todavía no hay una opinión publicada para este cliente.
+                    </p>
+                  )}
+                </section>
+              </div>
 
               {getClientIntro(activeClient) ? (
                 <div className="mt-4 text-sm text-muted-foreground">
