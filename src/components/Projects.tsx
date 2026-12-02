@@ -1,6 +1,13 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { MousePointerClick, ExternalLink, FolderOpen } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FolderOpen,
+  MousePointerClick,
+  X,
+} from "lucide-react";
 import digitalCommerceHub from "@/assets/Proyecto-Digital-Commerce-Hub.jpg";
 import bodegonDelicia from "@/assets/Proyecto-Bodegon-Delicia.jpg";
 import miTurnoYa from "@/assets/Proyecto-Mi-Turno-Ya.jpg";
@@ -123,6 +130,16 @@ export function Projects() {
   const [imagePreviewOpen, setImagePreviewOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
+
+  useEffect(() => {
+    if (!activeProject && !showAllProjects) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeProject, showAllProjects]);
 
   const modalSections = [
     {
@@ -439,6 +456,19 @@ export function Projects() {
     return modalSections;
   };
 
+  const navigateProject = (direction: -1 | 1) => {
+    if (!activeProject) return;
+
+    const currentIndex = projects.findIndex(
+      (project) => project.name === activeProject.name,
+    );
+    const nextIndex =
+      (currentIndex + direction + projects.length) % projects.length;
+    setActiveProject(projects[nextIndex]);
+    setImagePreviewOpen(false);
+    setExpandedSection(null);
+  };
+
   return (
     <section id="projects" className="relative py-20 px-6">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 .w-[800px] .h-[800px] rounded-full bg-violet/5 blur-[150px] pointer-events-none" />
@@ -498,19 +528,19 @@ export function Projects() {
               </div>
 
               <div className="p-6 flex flex-col flex-1">
-                <div className="space-y-3">
-                  <span className="text-xs text-accent font-mono uppercase tracking-wider">
-                    {p.type}
-                  </span>
-                  <h3 className="font-display text-xl font-semibold tracking-tight">
+                <div className="flex flex-1 flex-col gap-3">
+                  <h3 className="min-h-[3.5rem] font-display text-xl font-semibold tracking-tight">
                     {p.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed min-h-[5rem]">
+                  <p className="min-h-[5rem] flex-1 text-sm text-muted-foreground leading-relaxed">
                     {p.description}
                   </p>
+                  <span className="min-h-[2.5rem] text-xs text-accent font-mono uppercase tracking-wider">
+                    {p.type}
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 mt-4">
+                <div className="min-h-[3.5rem] flex flex-wrap content-start gap-1.5 mt-4">
                   {p.tech.map((t) => (
                     <span
                       key={t}
@@ -553,30 +583,66 @@ export function Projects() {
             onClick={() => setShowAllProjects((prev) => !prev)}
             className="inline-flex min-w-[12rem] rounded-3xl border border-white/10 bg-white/5 px-8 py-4 items-center justify-center whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10"
           >
-            {showAllProjects ? "Ocultar listado" : "Mostrar listado"}
+            {showAllProjects ? "Cerrar listado" : "Mostrar listado"}
           </button>
         </div>
 
         {activeProject && (
           <div
-            className="fixed inset-0 z-50 flex justify-center items-start overflow-y-auto bg-black/40 px-4 py-4"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4"
             onClick={() => setActiveProject(null)}
           >
             <div
-              className="relative mt-8 w-full max-w-2xl rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl overflow-hidden"
+              key={activeProject.name}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setActiveProject(null)}
-                className="absolute right-4 top-4 rounded-full border border-white/10 bg-white/5 p-2 text-xs text-muted-foreground hover:bg-white/10"
-              >
-                Cerrar
-              </button>
+              <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950/95 px-3 py-3 backdrop-blur-xl">
+                <button
+                  type="button"
+                  aria-label="Proyecto anterior"
+                  onClick={() => navigateProject(-1)}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  <span className="hidden sm:inline">Anterior</span>
+                </button>
+                <span className="text-xs text-muted-foreground">
+                  {projects.findIndex(
+                    (project) => project.name === activeProject.name,
+                  ) + 1}{" "}
+                  / {projects.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Proyecto siguiente"
+                    onClick={() => navigateProject(1)}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                  >
+                    <span className="hidden sm:inline">Siguiente</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Cerrar modal"
+                    onClick={() => setActiveProject(null)}
+                    className="rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
               <div className="mb-4 text-xs uppercase tracking-[0.22em] text-accent font-mono">
                 Información detallada sobre mi proyecto
               </div>
-              <h3 className="font-display text-2xl font-semibold tracking-tight">
+              <h3
+                id="project-modal-title"
+                className="font-display text-2xl font-semibold tracking-tight"
+              >
                 {activeProject.name}
               </h3>
               <div className="mt-2 text-sm text-muted-foreground">
@@ -667,43 +733,61 @@ export function Projects() {
         )}
 
         {showAllProjects && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 glass-strong rounded-3xl overflow-hidden"
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 px-4 py-4"
+            onClick={() => setShowAllProjects(false)}
           >
-            <div className="p-6 md:p-8 border-b border-border">
-              <div className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
-                Listado completo
-              </div>
-              <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mt-2">
-                Todos mis proyectos
-              </h3>
-            </div>
-            <div className="divide-y divide-border">
-              {allSites.map((s) => (
-                <div
-                  key={s.name}
-                  className="flex items-center justify-between gap-4 px-6 md:px-8 py-4 hover:bg-white/0.03 transition-colors"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="font-medium truncate">{s.name}</div>
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="projects-list-title"
+              className="max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/95 p-6 backdrop-blur md:p-8">
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+                    Listado completo
                   </div>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 glass rounded-full px-4 py-2 text-xs font-medium hover:bg-white/0.08 hover:border-accent/40 transition-all shrink-0"
+                  <h3
+                    id="projects-list-title"
+                    className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    Ver Página Web
-                  </a>
+                    Todos mis proyectos
+                  </h3>
                 </div>
-              ))}
+                <button
+                  type="button"
+                  aria-label="Cerrar listado de proyectos"
+                  onClick={() => setShowAllProjects(false)}
+                  className="shrink-0 rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="divide-y divide-border">
+                {allSites.map((s) => (
+                  <div
+                    key={s.name}
+                    className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/[0.03] md:px-8"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium">{s.name}</div>
+                    </div>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-medium transition-all hover:border-accent/40 hover:bg-white/[0.08]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Ver Página Web
+                    </a>
+                  </div>
+                ))}
+              </div>
             </div>
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

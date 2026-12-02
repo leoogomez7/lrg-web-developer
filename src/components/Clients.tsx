@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { MousePointerClick , ExternalLink, Users} from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  MousePointerClick,
+  Users,
+  X,
+} from 'lucide-react';
 import dyn_web from "@/assets/web1-dyn.jpg";
 import dyn_opinion from "@/assets/web1-dyn-opinion.jpg";
 import wilson_web from "@/assets/web2-wilson.jpg";
@@ -245,6 +252,30 @@ export default function Clients() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (!activeClient && !showAllClients) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeClient, showAllClients]);
+
+  const navigateClient = (direction: -1 | 1) => {
+    if (!activeClient) return;
+
+    const currentIndex = clientsList.findIndex(
+      (client) => client.name === activeClient.name,
+    );
+    const nextIndex =
+      (currentIndex + direction + clientsList.length) % clientsList.length;
+    setActiveClient(clientsList[nextIndex]);
+    setImagePreviewOpen(false);
+    setModalImageIndex(0);
+    setExpandedSection(null);
+  };
+
   return (
     <section id="clients" className="py-20 bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -317,22 +348,21 @@ export default function Clients() {
                 
                 {/* Cuerpo del Proyecto */}
                 <div className="p-6 flex flex-col flex-1 relative z-10">
-                  
-                  {/* Tipo de proyecto */}
-                  <span className="text-xs text-accent font-mono uppercase tracking-wider mb-2 block">
-                    {client.type}
-                  </span>
-
-                  <h3 className="text-xl font-bold text-foreground mb-2 transition-colors">
+                  <h3 className="min-h-[3.5rem] text-xl font-bold text-foreground mb-2 transition-colors">
                     {client.name}
                   </h3>
                   
-                  <p className="text-muted-foreground text-sm mb-6 flex-1 leading-relaxed">
+                  <p className="min-h-[5rem] text-muted-foreground text-sm mb-4 flex-1 leading-relaxed">
                     {client.description}
                   </p>
 
+                  {/* Tipo de proyecto */}
+                  <span className="min-h-[2.5rem] text-xs text-accent font-mono uppercase tracking-wider block">
+                    {client.type}
+                  </span>
+
                   {/* Bloque de Tecnologías */}
-                  <div className="flex flex-wrap gap-1.5 mt-4">
+                  <div className="min-h-[3.5rem] flex flex-wrap content-start gap-1.5 mt-4">
                     {client.tech.map((technology) => (
                       <span
                         key={technology}
@@ -380,30 +410,66 @@ export default function Clients() {
             onClick={() => setShowAllClients((prev) => !prev)}
             className="inline-flex min-w-[12rem] rounded-3xl border border-white/10 bg-white/5 px-8 py-4 items-center justify-center whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white/10"
           >
-            {showAllClients ? "Ocultar listado" : "Mostrar listado"}
+            {showAllClients ? "Cerrar listado" : "Mostrar listado"}
           </button>
         </div>
 
         {activeClient && (
           <div
-            className="fixed inset-0 z-50 flex justify-center items-start overflow-y-auto bg-black/40 px-4 py-4"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4"
             onClick={() => setActiveClient(null)}
           >
             <div
-              className="relative mt-8 w-full max-w-2xl rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl overflow-hidden"
+              key={activeClient.name}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="client-modal-title"
+              className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setActiveClient(null)}
-                className="absolute right-4 top-4 rounded-full border border-white/10 bg-white/5 p-2 text-xs text-muted-foreground hover:bg-white/10"
-              >
-                Cerrar
-              </button>
+              <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950/95 px-3 py-3 backdrop-blur-xl">
+                <button
+                  type="button"
+                  aria-label="Cliente anterior"
+                  onClick={() => navigateClient(-1)}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  <span className="hidden sm:inline">Anterior</span>
+                </button>
+                <span className="text-xs text-muted-foreground">
+                  {clientsList.findIndex(
+                    (client) => client.name === activeClient.name,
+                  ) + 1}{" "}
+                  / {clientsList.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Cliente siguiente"
+                    onClick={() => navigateClient(1)}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                  >
+                    <span className="hidden sm:inline">Siguiente</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Cerrar modal"
+                    onClick={() => setActiveClient(null)}
+                    className="rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
               <div className="mb-4 text-xs uppercase tracking-[0.22em] text-accent font-mono">
                 Información detallada
               </div>
-              <h3 className="font-display text-2xl font-semibold tracking-tight">
+              <h3
+                id="client-modal-title"
+                className="font-display text-2xl font-semibold tracking-tight"
+              >
                 {activeClient.name}
               </h3>
               <div className="mt-2 text-sm text-muted-foreground">
@@ -551,23 +617,40 @@ export default function Clients() {
         )}
 
         {showAllClients && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7 }}
-            className="mt-16 glass-strong rounded-3xl overflow-hidden"
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 px-4 py-4"
+            onClick={() => setShowAllClients(false)}
           >
-          <div className="p-6 md:p-8 border-b border-border">
-            <div className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
-              Listado completo
-            </div>
-            <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mt-2">
-              Todos mis clientes
-            </h3>
-          </div>
-          <div className="divide-y divide-border">
-            {allClients.map((s) => (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="clients-list-title"
+              className="max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-border bg-background shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/95 p-6 backdrop-blur md:p-8">
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+                    Listado completo
+                  </div>
+                  <h3
+                    id="clients-list-title"
+                    className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl"
+                  >
+                    Todos mis clientes
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Cerrar listado de clientes"
+                  onClick={() => setShowAllClients(false)}
+                  className="shrink-0 rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="divide-y divide-border">
+                {allClients.map((s) => (
                 <div
                   key={s.name}
                   // Cambiado a flex-col en celular y flex-row en escritorio
@@ -618,9 +701,10 @@ export default function Clients() {
                 </div>
 
               </div>
-            ))}
+                ))}
+              </div>
+            </div>
           </div>
-        </motion.div>
         )}
 
       </div>
