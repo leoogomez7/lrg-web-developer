@@ -1,0 +1,36 @@
+{
+  "rewrites": [
+    {
+      "source": "/proyectos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/clientes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/comprar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/presupuestos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/propuestas",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/sobre-mi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/redes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/index.html"
+    }
+  ]
+}

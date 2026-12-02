@@ -2,6 +2,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  HeadContent,
   Outlet,
 } from "@tanstack/react-router";
 import { useState } from "react";
@@ -18,18 +19,36 @@ import { SiteBackground } from "@/components/SiteBackground";
 import { Social } from "@/components/Social";
 import type { CartSummary } from "@/types";
 
+const siteUrl = "https://lrg-web-developer.vercel.app";
+
+const pageHead = (path: string, title: string, description: string) => ({
+  meta: [
+    { title },
+    { name: "description", content: description },
+    { property: "og:url", content: `${siteUrl}${path}` },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+  ],
+  links: [{ rel: "canonical", href: `${siteUrl}${path}` }],
+});
+
 function SiteLayout() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
-      <SiteBackground />
-      <div className="relative z-10">
-        <Nav />
-        <main>
-          <Outlet />
-        </main>
-        <Footer />
+    <>
+      <HeadContent />
+      <div className="relative min-h-screen bg-background text-foreground">
+        <SiteBackground />
+        <div className="relative z-10">
+          <Nav />
+          <main>
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -51,54 +70,108 @@ const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
   component: Hero,
+  head: () =>
+    pageHead(
+      "/",
+      "Diseño y desarrollo web en Buenos Aires | LRG Web Developer",
+      "Diseño y desarrollo de páginas web profesionales, rápidas y adaptadas a tu negocio. Conocé proyectos, servicios y opciones de contacto.",
+    ),
 });
 
 const projectsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "proyectos",
   component: Projects,
+  head: () =>
+    pageHead(
+      "/proyectos",
+      "Proyectos de diseño web | Portfolio LRG Web Developer",
+      "Explorá páginas web, tiendas online y plataformas desarrolladas por LRG Web Developer para distintos negocios y clientes.",
+    ),
 });
 
 const clientsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "clientes",
   component: Clients,
+  head: () =>
+    pageHead(
+      "/clientes",
+      "Clientes y opiniones | LRG Web Developer",
+      "Conocé los proyectos realizados para clientes y sus opiniones sobre los sitios web diseñados y desarrollados por LRG Web Developer.",
+    ),
 });
 
 const purchaseRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "comprar",
   component: PurchasePage,
+  head: () =>
+    pageHead(
+      "/comprar",
+      "Contratá una página web | LRG Web Developer",
+      "Configurá tu proyecto web, elegí servicios y mantenimiento, y prepará los datos para avanzar con tu nueva página.",
+    ),
 });
 
 const pricingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "presupuestos",
   component: Pricing,
+  head: () =>
+    pageHead(
+      "/presupuestos",
+      "Precios y presupuestos de diseño web | LRG Web Developer",
+      "Consultá opciones y precios orientativos para landing pages, tiendas online, plataformas y mantenimiento web.",
+    ),
 });
 
 const proposalsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "propuestas",
   component: Proposals,
+  head: () =>
+    pageHead(
+      "/propuestas",
+      "Servicios de diseño y desarrollo web | LRG Web Developer",
+      "Descubrí las soluciones de diseño, desarrollo y mantenimiento web para llevar tu negocio al entorno digital.",
+    ),
 });
 
 const aboutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "sobre-mi",
   component: About,
+  head: () =>
+    pageHead(
+      "/sobre-mi",
+      "Sobre Leonardo Gómez | LRG Web Developer",
+      "Conocé a Leonardo Gómez, desarrollador web enfocado en crear sitios modernos, rápidos y adaptados a cada negocio.",
+    ),
 });
 
 const socialRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "redes",
   component: Social,
+  head: () =>
+    pageHead(
+      "/redes",
+      "Redes sociales | LRG Web Developer",
+      "Encontrá los perfiles y canales sociales de LRG Web Developer.",
+    ),
 });
 
 const contactRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "contacto",
   component: Contact,
+  head: () =>
+    pageHead(
+      "/contacto",
+      "Contacto | Diseño y desarrollo web | LRG Web Developer",
+      "Contactá a LRG Web Developer para conversar sobre tu página web, solicitar un presupuesto o iniciar un proyecto.",
+    ),
 });
 
 const routeTree = rootRoute.addChildren([
