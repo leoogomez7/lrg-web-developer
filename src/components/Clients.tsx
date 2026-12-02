@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { MousePointerClick , ExternalLink, Users} from 'lucide-react';
+import { MousePointerClick , ExternalLink, Github, Users} from 'lucide-react';
 import dyn_web from "@/assets/web1-dyn.jpg";
 import dyn_opinion from "@/assets/web1-dyn-opinion.jpg";
 import wilson_web from "@/assets/web2-wilson.jpg";
 import wilson_opinion from "@/assets/web2-wilson-opinion.jpg";
+import ma_arq_web from "@/assets/ma-arquitecta.jpg";
 import { motion, AnimatePresence } from "framer-motion";
 
 
@@ -17,19 +18,21 @@ interface ClientData {
   tech: string[];
   accent: string;
   budgetUrl: string; 
-  reviewImageUrl: string;
+  reviewImageUrl?: string;
+  repositoryUrl?: string;
 }
 
-type ClientListItem = Pick<ClientData, "name" | "url" | "budgetUrl"> & {
-  reviewImageUrl?: string;
-};
+type ClientListItem = Pick<
+  ClientData,
+  "name" | "url" | "budgetUrl" | "reviewImageUrl" | "repositoryUrl"
+>;
 
 export default function Clients() {
   // Corregido: Variable en minúscula para seguir las convenciones de desarrollo
   const clientsList: ClientData[] = [
     {
       name: "D&N Estudio Jurídico",
-      type: "Web Institucional - Landing Page",
+      type: "Sitio web profesional - Corporativo de servicios",
       url: "https://dyn-estudio-juridico.vercel.app",
       image: dyn_web, 
       description: "Plataforma web corporativa con sistema de asesoramiento, presentation de áreas de práctica especializada y un canal directo de contacto para resolver consultas legales.",
@@ -40,7 +43,7 @@ export default function Clients() {
     },
     {
       name: "Wilson Arquitectura",
-      type: "Web Institucional - Landing Page",
+      type: "Sitio web institucional - Catálogo de obras",
       url: "https://wilsonarquitectura.com.ar",
       image: wilson_web,
       description: "Sitio web institucional para el estudio de arquitectura con enfoque en proyectos residenciales y comerciales. Diseño moderno, enlaces directos a portafolio y contacto optimizado.",
@@ -48,17 +51,22 @@ export default function Clients() {
       accent: "from-sky-500/20 via-sky-600/5 to-transparent",
       budgetUrl: "https://drive.google.com/file/d/1UJtskcJ5IwhUZ1ss2Y6DipnEZ-zEiYzM/view?usp=sharing",
       reviewImageUrl: wilson_opinion
-    }
-  ];
-  const allClients: ClientListItem[] = [
-    ...clientsList,
+    },
     {
       name: "MA Arquitecta",
+      type: "Sitio web institucional - Arquitectura e interiorismo",
       url: "https://ma-arquitecta.vercel.app",
+      repositoryUrl: "https://github.com/leoogomez7/ma-arquitecta",
+      image: ma_arq_web,
+      description:
+        "Sitio web institucional para MA Arquitecta, enfocado en arquitectura, interiorismo y la presentación de proyectos residenciales, refacciones y ampliaciones.",
+      tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+      accent: "from-stone-500/20 via-amber-600/5 to-transparent",
       budgetUrl:
         "https://drive.google.com/file/d/1_JFMH53w8fXqU55ISWFTyZ3_cDbPXuSl/view?usp=sharing",
-    },
+    }
   ];
+  const allClients: ClientListItem[] = clientsList;
 
   // AGREGADO: Estado para controlar qué imagen se muestra (0 = Web, 1 = Reseña)
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -102,6 +110,30 @@ export default function Clients() {
 
   const getClientModalSections = (client: ClientData | null) => {
     if (!client) return clientModalSections;
+
+    if (client.name === "MA Arquitecta") {
+      return [
+        {
+          label: "¿De qué se trata la página?",
+          content:
+            "Es el sitio web institucional de MA Arquitecta, dedicado a presentar sus servicios de arquitectura e interiorismo y mostrar proyectos residenciales.",
+        },
+        {
+          label: "¿Qué proyectos presenta?",
+          content:
+            "Incluye viviendas, refacciones y ampliaciones, con imágenes y detalles de proyectos como Lote 610 y Lote 629.",
+        },
+        {
+          label: "¿Cómo se contactan los visitantes?",
+          content:
+            "La web incluye un formulario de consulta para describir el proyecto y accesos rápidos a WhatsApp, Instagram y email.",
+        },
+        {
+          label: "Stack Tecnológico",
+          content: "React, TypeScript, Vite y Tailwind CSS.",
+        },
+      ];
+    }
 
     if (client.name === "Wilson Arquitectura") {
       return [
@@ -182,6 +214,9 @@ export default function Clients() {
 
   const getClientIntro = (client: ClientData | null) => {
     if (!client) return "";
+    if (client.name === "MA Arquitecta") {
+      return "MA Arquitecta es una plataforma web para presentar servicios de arquitectura e interiorismo y compartir proyectos residenciales, refacciones y ampliaciones.";
+    }
     if (client.name === "Wilson Arquitectura") {
       return (
         "Wilson Arquitectura es una plataforma web moderna desarrollada para presentar el portafolio digital, proyectos residenciales/comerciales y la metodología de trabajo del estudio de arquitectura Wilson Arquitectura (Pilar, Buenos Aires)."
@@ -234,7 +269,9 @@ export default function Clients() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {clientsList.map((client, index) => {
             // Creamos una lista interna local para mapear el índice del carrusel
-            const imagesList = [client.image, client.reviewImageUrl];
+            const imagesList = client.reviewImageUrl
+              ? [client.image, client.reviewImageUrl]
+              : [client.image];
 
             return (
               <motion.div
@@ -266,7 +303,7 @@ export default function Clients() {
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentImageIndex}
-                      src={imagesList[currentImageIndex]}
+                      src={imagesList[currentImageIndex % imagesList.length]}
                       alt={client.name}
                       loading="lazy"
                       initial={{ opacity: 0 }}
@@ -381,7 +418,11 @@ export default function Clients() {
               >
                 <div className="w-full h-64 sm:h-80 md:h-96 overflow-hidden">
                   <img
-                    src={modalImageIndex === 0 ? activeClient.image : activeClient.reviewImageUrl}
+                    src={
+                      modalImageIndex === 1 && activeClient.reviewImageUrl
+                        ? activeClient.reviewImageUrl
+                        : activeClient.image
+                    }
                     alt={activeClient.name}
                     className="w-full h-full object-cover"
                   />
@@ -393,7 +434,11 @@ export default function Clients() {
                 </div>
               </button>
 
-              <div className="mt-3 grid grid-cols-2 gap-3">
+              <div
+                className={`mt-3 grid gap-3 ${
+                  activeClient.reviewImageUrl ? "grid-cols-2" : "grid-cols-1"
+                }`}
+              >
                 <button
                   type="button"
                   onClick={(e) => {
@@ -408,20 +453,22 @@ export default function Clients() {
                 >
                   Imagen previa de la web
                 </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setModalImageIndex(1);
-                  }}
-                  className={`w-full rounded-2xl border px-3 py-2 text-xs font-medium transition-all ${
-                    modalImageIndex === 1
-                      ? "bg-amber-500/20 border-amber-400 text-amber-200"
-                      : "bg-white/5 border-white/10 text-muted-foreground"
-                  }`}
-                >
-                  Opinión del cliente
-                </button>
+                {activeClient.reviewImageUrl && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setModalImageIndex(1);
+                    }}
+                    className={`w-full rounded-2xl border px-3 py-2 text-xs font-medium transition-all ${
+                      modalImageIndex === 1
+                        ? "bg-amber-500/20 border-amber-400 text-amber-200"
+                        : "bg-white/5 border-white/10 text-muted-foreground"
+                    }`}
+                  >
+                    Opinión del cliente
+                  </button>
+                )}
               </div>
 
               {imagePreviewOpen && (
@@ -441,7 +488,11 @@ export default function Clients() {
                   </button>
                   <div className="mt-4 flex-1 overflow-auto" onClick={(event) => event.stopPropagation()}>
                     <img
-                      src={modalImageIndex === 0 ? activeClient.image : activeClient.reviewImageUrl}
+                      src={
+                        modalImageIndex === 1 && activeClient.reviewImageUrl
+                          ? activeClient.reviewImageUrl
+                          : activeClient.image
+                      }
                       alt={activeClient.name}
                       className="mx-auto w-full max-h-[75vh] object-contain"
                     />
@@ -493,6 +544,17 @@ export default function Clients() {
                   >
                     Ver presupuesto
                   </a>
+                  {activeClient.repositoryUrl && (
+                    <a
+                      href={activeClient.repositoryUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="flex w-full items-center justify-center gap-2 rounded-3xl border border-white/10 bg-white/5 px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-all hover:border-white/20 hover:bg-white/10"
+                    >
+                      <Github className="h-4 w-4" />
+                      Ver repositorio
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
