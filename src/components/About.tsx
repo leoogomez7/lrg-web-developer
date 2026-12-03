@@ -17,7 +17,16 @@ export function About() {
   return (
     <section id="about" className="relative pt-20 pb-12 px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="grid lg:grid-cols-[1fr_1.3fr] gap-16 mt-10 items-start">
+        <div className="mx-auto mb-12 max-w-4xl text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+            Soy <span className="text-gradient">Leonardo Gómez</span>
+          </h2>
+          <p className="mt-2 text-sm font-medium text-accent">
+            Analista de Sistemas · Desarrollador Web
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-[1fr_1.3fr] gap-16 items-start">
           <motion.div
             className="mx-auto max-w-2xl"
             initial={{ opacity: 0, y: 30 }}
@@ -25,17 +34,7 @@ export function About() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
-              Soy <span className="text-gradient">Leonardo Gómez</span>
-            </h2>
-            <p className="text-sm text-accent mt-2 font-medium">
-              Analista de Sistemas · Desarrollador Web
-            </p>
-            <p className="mt-6 text-muted-foreground leading-relaxed">
-              Analista de Sistemas recibido, especializado en diseño y
-              desarrollo web.
-            </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               Me enfoco en crear experiencias digitales modernas, rápidas y
               visualmente impactantes para marcas, estudios profesionales y
               negocios que buscan destacarse en internet.

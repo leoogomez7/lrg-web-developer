@@ -75,14 +75,14 @@ export function Comprar({ onAddToCart }: { onAddToCart: (summary: CartSummary) =
   return (
     <section id="comprar" className="relative pt-20 pb-12 px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="text-center mb-12">
+        <div className="mx-auto mb-12 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
             <ShoppingBag className="w-3 h-3" /> Comprar
           </div>
           <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight mt-6">
             Empieza tu proyecto con una <span className="text-gradient">compra clara</span>
           </h2>
-          <p className="text-muted-foreground mt-5 max-w-2xl mx-auto">
+          <p className="mt-5 text-muted-foreground">
             Completa el formulario para definir tu sitio, tus pagos y el mantenimiento.
           </p>
           <a

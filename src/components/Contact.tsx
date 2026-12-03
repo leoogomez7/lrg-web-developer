@@ -1,16 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
-import logo from "@/assets/logo.png";
 
 export function Contact() {
   return (
     <section id="contact" className="relative pt-20 pb-12 px-6">
-      <div className="absolute inset-0 bg-gradient-radial pointer-events-none opacity-50" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, oklch(0.65 0.22 295 / 0.15), transparent 70%)" }} />
-
       <div className="relative mx-auto max-w-5xl">
-        <div className="text-center mb-12">
-        </div>
-
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -18,17 +12,16 @@ export function Contact() {
           transition={{ duration: 0.8 }}
           className="glass-strong .rounded-[2rem] p-10 md:p-16 text-center relative overflow-hidden"
         >
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-violet/30 blur-[120px]" />
-          <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-cyan/20 blur-[120px]" />
-
           <div className="relative">
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
-              ¿Listo para llevar tu negocio al{" "}
-              <span className="text-gradient">siguiente nivel digital?</span>
-            </h2>
-            <p className="text-muted-foreground mt-6 max-w-xl mx-auto">
-              Hablemos de tu proyecto. Respuesta en menos de 24hs.
-            </p>
+            <div className="mx-auto max-w-4xl">
+              <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+                ¿Listo para llevar tu negocio al{" "}
+                <span className="text-gradient">siguiente nivel digital?</span>
+              </h2>
+              <p className="mt-6 text-muted-foreground">
+                Hablemos de tu proyecto. Respuesta en menos de 24hs.
+              </p>
+            </div>
 
             <div className="mt-10 grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
               <a
@@ -83,25 +76,5 @@ export function Contact() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer className="border-t border-border py-10 px-6">
-      <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-        <img src={logo} alt="LRG" className="w-9 h-9 rounded-full object-cover" />
-        <div>© {new Date().getFullYear()} Leonardo Gómez · Diseño & Desarrollo Web</div>
-        <div>Buenos Aires, Argentina</div>
-        <a
-          href="https://lrg-web-developer.vercel.app"
-          target="_blank"
-          rel="noreferrer noopener"
-          className="transition-colors hover:text-foreground"
-        >
-          Web diseñada por LRG Web Developer
-        </a>
-      </div>
-    </footer>
   );
 }

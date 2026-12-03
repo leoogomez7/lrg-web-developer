@@ -5,19 +5,37 @@ import {
   HeadContent,
   Outlet,
 } from "@tanstack/react-router";
-import { useState } from "react";
-import { About } from "@/components/About";
-import Clients from "@/components/Clients";
-import { Comprar } from "@/components/Comprar";
-import { Contact, Footer } from "@/components/Contact";
-import { Hero } from "@/components/Hero";
+import { lazy, Suspense, useState } from "react";
+import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { Pricing } from "@/components/Pricing";
-import { Projects } from "@/components/Projects";
-import { Proposals } from "@/components/Proposals";
 import { SiteBackground } from "@/components/SiteBackground";
-import { Social } from "@/components/Social";
 import type { CartSummary } from "@/types";
+
+const About = lazy(() => import("@/components/About").then(({ About }) => ({ default: About })));
+const Clients = lazy(() => import("@/components/Clients"));
+const Comprar = lazy(() =>
+  import("@/components/Comprar").then(({ Comprar }) => ({ default: Comprar })),
+);
+const Contact = lazy(() =>
+  import("@/components/Contact").then(({ Contact }) => ({ default: Contact })),
+);
+const Hero = lazy(() => import("@/components/Hero").then(({ Hero }) => ({ default: Hero })));
+const Pricing = lazy(() =>
+  import("@/components/Pricing").then(({ Pricing }) => ({ default: Pricing })),
+);
+const Projects = lazy(() =>
+  import("@/components/Projects").then(({ Projects }) => ({
+    default: Projects,
+  })),
+);
+const Proposals = lazy(() =>
+  import("@/components/Proposals").then(({ Proposals }) => ({
+    default: Proposals,
+  })),
+);
+const Social = lazy(() =>
+  import("@/components/Social").then(({ Social }) => ({ default: Social })),
+);
 
 const siteUrl = "https://lrg-web-developer.vercel.app";
 
@@ -44,7 +62,18 @@ function SiteLayout() {
           <main className="relative isolate">
             <SiteBackground />
             <div className="relative z-10">
-              <Outlet />
+              <Suspense
+                fallback={
+                  <div
+                    className="flex min-h-[50vh] items-center justify-center px-6 text-sm text-muted-foreground"
+                    role="status"
+                  >
+                    Cargando página…
+                  </div>
+                }
+              >
+                <Outlet />
+              </Suspense>
             </div>
           </main>
           <Footer />

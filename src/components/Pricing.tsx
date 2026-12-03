@@ -6,6 +6,7 @@ import {
   CreditCard,
   Banknote,
   Info,
+  CalendarDays,
 } from "lucide-react";
 import { SectionLabel } from "./SectionLabel";
 
@@ -21,7 +22,7 @@ const packages = [
       {
         title: "Diseño y desarrollo web a medida",
         description:
-          "Creación de un sitio exclusivo adaptado a la identidad visual de tu marca, sin plantillas genéricas.",
+          "Diseño visual atractivo y desarrollo de un sitio exclusivo, adaptado a la identidad de tu marca y a las imágenes de tu local, productos o servicios.",
       },
       {
         title: "Adaptabilidad total (diseño responsive)",
@@ -29,14 +30,64 @@ const packages = [
           "Visualización óptima y fluida desde celulares, tablets y computadoras de escritorio.",
       },
       {
+        title: "Experiencia de usuario y navegación clara",
+        description:
+          "Organización estratégica de menús, accesos y secciones para que cada visitante encuentre fácilmente la información que busca.",
+      },
+      {
+        title: "Secciones de servicios y productos",
+        description:
+          "Presentación ordenada de tus productos, servicios o áreas de especialización para explicar tu propuesta y guiar la navegación.",
+      },
+      {
+        title: "Presentación institucional del negocio",
+        description:
+          "Espacio para mostrar la historia, los valores y los diferenciales de tu marca y transmitir confianza.",
+      },
+      {
         title: "Canales de contacto directo",
         description:
-          "Botón flotante de WhatsApp para consultas rápidas, enlaces a redes sociales y formulario de contacto web.",
+          "Integración de WhatsApp, correo electrónico y formulario web para recibir consultas, pedidos o solicitudes de presupuesto.",
+      },
+      {
+        title: "Captación de consultas y clientes",
+        description:
+          "Formularios y llamadas a la acción organizados para facilitar el contacto de potenciales clientes.",
+      },
+      {
+        title: "Integración con redes sociales",
+        description:
+          "Enlaces a los perfiles de tu negocio para conectar la web con Instagram y otras redes sociales.",
+      },
+      {
+        title: "Galería profesional",
+        description:
+          "Espacio para exhibir fotografías del local, productos, servicios, equipo de trabajo u obras realizadas.",
       },
       {
         title: "Ubicación básica en mapa",
         description:
           "Inserción de un mapa interactivo en la web para que tus clientes sepan cómo llegar a tu local u oficina.",
+      },
+      {
+        title: "Opiniones de clientes",
+        description:
+          "Posibilidad de mostrar reseñas reales de Google para reforzar la confianza en tu negocio.",
+      },
+      {
+        title: "Usuarios y panel personal",
+        description:
+          "Si el proyecto incluye funciones de gestión, cada persona puede tener su cuenta y un panel con un resumen de sus compras, ventas, turnos u otra actividad del sistema.",
+      },
+      {
+        title: "Novedades y contenido informativo",
+        description:
+          "Sección opcional para publicar noticias, artículos o casos de éxito que mantengan actualizado el sitio.",
+      },
+      {
+        title: "Datos de impacto",
+        description:
+          "Bloque visual para destacar cifras relevantes, como proyectos realizados, clientes atendidos o años de trayectoria.",
       },
       {
         title: "Certificado de seguridad SSL",
@@ -49,14 +100,64 @@ const packages = [
           "Publicación inmediata de tu sitio web en nuestros servidores con una dirección funcional, sin costos extras de registro anual de marca.",
       },
       {
-        title: "Cuentas de correo corporativo",
-        description:
-          "Creación de casillas profesionales con el dominio de tu empresa para transmitir mayor seriedad.",
-      },
-      {
         title: "Optimización de velocidad inicial",
         description:
-          "Compresión de imágenes y código limpio para garantizar tiempos de carga rápidos.",
+          "Optimización de imágenes y recursos para ofrecer una carga rápida y una navegación fluida.",
+      },
+    ],
+  },
+  {
+    name: "Plan Sistema Web",
+    icon: CalendarDays,
+    price: "Desde $4.000",
+    description:
+      "Acceso a un sistema compartido con una cuenta y un panel privado para cada usuario. Prueba gratuita por 4 días; el valor se adapta al período de uso o al nivel de actividad, según el sistema.",
+    accent: "violet",
+    features: [
+      {
+        title: "Prueba gratuita por 4 días",
+        description:
+          "Probá el sistema antes de comenzar a pagar y verificá si se adapta a tu forma de trabajar.",
+      },
+      {
+        title: "Cuenta y panel individual",
+        description:
+          "Cada persona ingresa con su propio usuario y ve un panel con la información que le corresponde.",
+      },
+      {
+        title: "Información separada por usuario o negocio",
+        description:
+          "Los datos y la actividad de cada cuenta se mantienen organizados dentro de la plataforma.",
+      },
+      {
+        title: "Sincronización en la nube y acceso multidispositivo",
+        description:
+          "La información se almacena de forma centralizada y se conserva al ingresar con la misma cuenta desde un celular, tablet o computadora.",
+      },
+      {
+        title: "Herramientas según el tipo de sistema",
+        description:
+          "Se pueden incluir funciones como agenda de turnos, reservas, gestión comercial, operaciones o emisión de documentos.",
+      },
+      {
+        title: "Resumen e historial de actividad",
+        description:
+          "Consulta de los movimientos relevantes de cada cuenta, como turnos, ventas, compras, solicitudes o registros.",
+      },
+      {
+        title: "Documentos descargables",
+        description:
+          "Cuando el sistema lo requiere, permite generar y descargar comprobantes, reportes u otros documentos en PDF.",
+      },
+      {
+        title: "Integración de pagos (opcional)",
+        description:
+          "Posibilidad de incorporar medios de cobro digitales para compras, reservas o servicios, según las necesidades del sistema.",
+      },
+      {
+        title: "Modalidad de cobro flexible",
+        description:
+          "El esquema se define de acuerdo con el sistema y su nivel de uso; el alcance y el precio se informan antes de contratar.",
       },
     ],
   },
@@ -149,9 +250,9 @@ const packages = [
   {
     name: "Mantenimiento Web",
     icon: Gem,
-    price: "Desde $25.000 / mes",
+    price: "Desde $19.000 / mes",
     description:
-      "Segura, rápida y actualizada mes a mes. Nos ocupamos de la parte técnica y evolutiva para que vos solo te enfoques en tu negocio.",
+      "Mantenimiento preventivo mensual para cuidar la seguridad, disponibilidad y rendimiento de tu web. El plan base no incluye cambios de contenido; se pueden solicitar y cotizar por separado.",
     accent: "violet",
     highlight: true,
     features: [
@@ -181,14 +282,14 @@ const packages = [
           "Control continuo de los recursos de alojamiento para asegurar que el sitio soporte visitas sin colapsar ni volverse lento.",
       },
       {
-        title: "Actualización de contenidos y cambios menores",
+        title: "Cambios de contenido (a pedido)",
         description:
-          "Modificación de textos, precios, banners o imágenes que necesites renovar periódicamente en tu página.",
+          "Podés solicitar cambios de textos, precios, imágenes o banners. Se cotizan aparte según el alcance y se confirman antes de realizarlos.",
       },
       {
-        title: "Desarrollo de nuevas funcionalidades",
+        title: "Nuevas funcionalidades (a pedido)",
         description:
-          "Incorporación progresiva de nuevas secciones, formularios, integraciones o herramientas a medida que tu proyecto crece.",
+          "Las nuevas secciones, formularios, integraciones o herramientas se evalúan y cotizan según la complejidad del proyecto.",
       },
       {
         title: "Optimización mensual de rendimiento",
@@ -204,22 +305,150 @@ const packages = [
   },
 ];
 
+const webExamples = [
+  {
+    name: "Digital Commerce Hub",
+    type: "Panel de gestión comercial",
+    description:
+      "Productos, clientes, ventas, gastos y ganancias reunidos en un tablero.",
+    price: "Desde $350.000",
+  },
+  {
+    name: "Bodegón Delicia",
+    type: "Web gastronómica",
+    description:
+      "Menú digital, información del restaurante y vías para consultar o reservar.",
+    price: "Desde $140.000",
+  },
+  {
+    name: "Mi Turno Ya Reservado",
+    type: "Sistema de turnos y reservas",
+    description:
+      "Agenda online para consultar disponibilidad y organizar turnos y profesionales.",
+    price: "Desde $320.000",
+  },
+  {
+    name: "Manda Remito",
+    type: "Sistema de documentos comerciales",
+    description:
+      "Panel para generar remitos digitales y consultar registros y estados.",
+    price: "Desde $260.000",
+  },
+  {
+    name: "Revendedor Digital",
+    type: "Catálogo de servicios",
+    description:
+      "Servicios organizados por categorías, con detalles, precios y consultas.",
+    price: "Desde $180.000",
+  },
+  {
+    name: "La Banda Gaming",
+    type: "Plataforma de torneos",
+    description:
+      "Ligas y competencias con grupos, llaves y resultados.",
+    price: "Desde $300.000",
+  },
+  {
+    name: "LRG Store Shop",
+    type: "Tienda online multi-rubro",
+    description:
+      "Tres tiendas especializadas bajo un mismo dueño, con catálogo y paneles de gestión.",
+    price: "Desde $480.000",
+  },
+  {
+    name: "EA Arquitectura",
+    type: "Web institucional de arquitectura",
+    description:
+      "Servicios del estudio y portafolio de viviendas, comercios y reformas.",
+    price: "Desde $190.000",
+  },
+  {
+    name: "D&N Estudio Jurídico",
+    type: "Web para estudio jurídico",
+    description:
+      "Áreas de práctica y contacto directo para iniciar consultas legales.",
+    price: "Desde $180.000",
+  },
+  {
+    name: "Wilson Arquitectura",
+    type: "Web y portafolio de arquitectura",
+    description:
+      "Servicios, obras del estudio, galerías de proyectos y contacto.",
+    price: "Desde $220.000",
+  },
+  {
+    name: "MA Arquitecta",
+    type: "Web de arquitectura e interiorismo",
+    description:
+      "Servicios y proyectos de viviendas, interiorismo y refacciones.",
+    price: "Desde $180.000",
+  },
+];
+
+const maintenanceItems = [
+  {
+    title: "Vigilancia de disponibilidad",
+    description:
+      "Comprobaciones periódicas para detectar si la página deja de responder y poder actuar ante una interrupción.",
+  },
+  {
+    title: "Revisión preventiva de la base de datos",
+    description:
+      "Control del almacenamiento y de los registros para detectar problemas que puedan afectar el funcionamiento.",
+  },
+  {
+    title: "Respaldos y recuperación",
+    description:
+      "Copias de seguridad resguardadas para facilitar la restauración de la web ante errores o pérdida de información.",
+  },
+  {
+    title: "Chequeo de seguridad",
+    description:
+      "Revisión de certificados, configuración y señales de actividad inusual para reducir riesgos técnicos.",
+  },
+  {
+    title: "Control de velocidad y recursos",
+    description:
+      "Seguimiento del rendimiento y del espacio utilizado para anticipar lentitud o límites de capacidad.",
+  },
+  {
+    title: "Verificación de formularios e integraciones",
+    description:
+      "Comprobación de que los formularios y servicios conectados sigan funcionando correctamente.",
+  },
+  {
+    title: "Revisión de dominio y certificado",
+    description:
+      "Seguimiento de vencimientos y configuración para evitar interrupciones por renovaciones pendientes.",
+  },
+  {
+    title: "Asistencia ante incidencias técnicas",
+    description:
+      "Análisis de problemas de funcionamiento y orientación para resolver incidencias relacionadas con la web.",
+  },
+  {
+    title: "Informe de estado",
+    description:
+      "Resumen de controles realizados y observaciones técnicas para que conozcas el estado de tu sitio.",
+  },
+];
+
 export function Pricing() {
 
   return (
     <section id="pricing" className="relative pt-20 pb-12 px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="text-center mb-12">
+        <div className="mx-auto mb-12 max-w-4xl text-center">
           <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
             Inversión <span className="text-gradient">transparente</span>
           </h2>
-          <p className="text-muted-foreground mt-5 max-w-2xl mx-auto">
+          <p className="mt-5 text-muted-foreground">
             Cada proyecto se cotiza según su complejidad. Estos son los puntos
             de partida para que sepas exactamente en qué estás invirtiendo.
           </p>
         </div>
 
-        {/* Packages grid (excludes Plan Bronce) */}
+        {/* Packages */}
         <div className="grid md:grid-cols-2 gap-6">
           {packages.filter((p) => p.name !== "Plan Bronce").map((p, i) => {
             const isGold = p.accent === "gold";
@@ -337,7 +566,7 @@ export function Pricing() {
                       <Info className="w-5 h-5 mt-0.5 text-yellow-400" />
                       <div>
                         <strong className="block">A tener en cuenta:</strong>
-                        <p className="text-sm text-muted-foreground">El precio de los planes de 4 cambios sencillos, 4 cambios complejos o 10 cambios complejos varía según las funcionalidades de tu web, si tiene base de datos (y otras tecnologías similares) y, si te pasas del límite de modificaciones mensuales, se cobrará un monto adicional proporcional a los cambios extra realizados.</p>
+                        <p className="text-sm text-muted-foreground">El valor desde $19.000 por mes corresponde al mantenimiento preventivo sin cambios de contenido. Las actualizaciones y nuevas funciones se cotizan aparte según el alcance, y se confirman antes de realizarlas.</p>
                       </div>
                     </div>
                   )}
@@ -346,6 +575,100 @@ export function Pricing() {
             );
           })}
         </div>
+
+        <section className="mt-16" aria-labelledby="web-examples-title">
+          <div className="mx-auto mb-8 max-w-4xl text-center">
+            <h3
+              id="web-examples-title"
+              className="font-display text-3xl md:text-4xl font-semibold leading-tight tracking-tight"
+            >
+              Ejemplos de páginas web <span className="text-gradient">a desarrollar</span>
+            </h3>
+            <p className="mt-3 text-muted-foreground">
+              Algunas ideas basadas en proyectos y clientes reales. Los valores
+              son estimativos y se ajustan al alcance de cada propuesta.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {webExamples.map((example) => (
+              <article
+                key={example.name}
+                className="glass-strong rounded-2xl p-6"
+              >
+                <p className="text-xs font-mono uppercase tracking-wider text-accent">
+                  {example.type}
+                </p>
+                <h4 className="mt-2 font-display text-xl font-semibold">
+                  {example.name}
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {example.description}
+                </p>
+                <p className="mt-4 font-semibold text-gradient">
+                  {example.price}
+                </p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-xs text-muted-foreground">
+            Referencias orientativas: el presupuesto final depende del diseño,
+            las funciones, el contenido y las integraciones necesarias.
+          </p>
+        </section>
+
+        <section
+          className="mt-16 glass-strong rounded-3xl p-8 md:p-10"
+          aria-labelledby="maintenance-title"
+        >
+          <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3
+                id="maintenance-title"
+                className="font-display text-3xl md:text-4xl font-semibold"
+              >
+                Tu web siempre <span className="text-gradient">impecable</span>
+              </h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                Un servicio preventivo para mantener tu web estable, segura y
+                disponible. El plan base no incluye cambios de textos, imágenes
+                ni funcionalidades; esos trabajos se presupuestan por separado.
+              </p>
+            </div>
+            <p className="shrink-0 font-display text-3xl font-bold text-gradient">
+              Desde $19.000 / mes
+            </p>
+          </div>
+
+          <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {maintenanceItems.map((item) => (
+              <li
+                key={item.title}
+                className="grid grid-cols-[1rem_minmax(0,1fr)] items-start gap-3 text-sm text-muted-foreground"
+              >
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <details className="group min-w-0">
+                  <summary
+                    aria-label={`Más información: ${item.title}`}
+                    className="flex cursor-pointer list-none items-start gap-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden"
+                  >
+                    <span className="min-w-0 flex-1 leading-relaxed">
+                      {item.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs font-bold text-accent transition hover:border-accent/50 hover:bg-accent/10"
+                    >
+                      ?
+                    </span>
+                  </summary>
+                  <p className="mt-2 rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Payments + flow */}
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }} className="mt-16 glass-strong rounded-3xl p-8 md:p-10 relative overflow-hidden">
@@ -356,7 +679,7 @@ export function Pricing() {
               <h3 className="font-display text-2xl md:text-3xl font-semibold mt-3">¿Cómo se abona?</h3>
               <ul className="mt-6 space-y-4">
                 <li className="flex items-start gap-3 text-sm"><Banknote className="w-5 h-5 text-accent mt-0.5 shrink-0" /><span className="text-muted-foreground"><strong className="text-foreground">Transferencia bancaria</strong> sin recargo.</span></li>
-                <li className="flex items-start gap-3 text-sm"><CreditCard className="w-5 h-5 text-accent mt-0.5 shrink-0" /><span className="text-muted-foreground"><strong className="text-foreground">Tarjeta de crédito</strong> con recargo del 15% y hasta 12 cuotas.</span></li>
+                <li className="flex items-start gap-3 text-sm"><CreditCard className="w-5 h-5 text-accent mt-0.5 shrink-0" /><span className="text-muted-foreground"><strong className="text-foreground">Tarjeta de crédito</strong> con recargo del 15% y hasta 6 cuotas.</span></li>
               </ul>
             </div>
             <div>

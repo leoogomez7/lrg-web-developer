@@ -498,13 +498,11 @@ export function Projects() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 .w-[800px] .h-[800px] rounded-full bg-violet/5 blur-[150px] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl relative">
-        <div className="flex flex-col items-center text-center gap-6 mb-12">
-          <div className="max-w-4xl">
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
-              Web de <span className="text-gradient">alto rendimiento</span>
-            </h2>
-          </div>
-          <p className="text-muted-foreground max-w-md">
+        <div className="mx-auto mb-12 max-w-4xl text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+            Web de <span className="text-gradient">alto rendimiento</span>
+          </h2>
+          <p className="mt-5 text-muted-foreground">
             Páginas web construidas con intención: rápidas, escalables y
             diseñadas para convertir un resultado de negocio tangible en cada
             visita.

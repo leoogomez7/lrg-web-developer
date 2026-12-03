@@ -352,13 +352,11 @@ export default function Clients() {
     <section id="clients" className="pt-20 pb-12 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Título de Clientes */}
-        <div className="flex flex-col items-center text-center gap-6 mb-12">
-          <div>
-            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
-              Mis clientes y <span className="text-gradient">su devolución</span>
-            </h2>
-          </div>
-          <p className="text-muted-foreground max-w-2xl">
+        <div className="mx-auto mb-12 max-w-4xl text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+            Mis clientes y <span className="text-gradient">su devolución</span>
+          </h2>
+          <p className="mt-5 text-muted-foreground">
             Las páginas web de nuestros clientes y opiniones reales de quienes confiaron en nuestro servicio para llevar sus ideas al siguiente nivel digital.
           </p>
         </div>

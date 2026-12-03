@@ -6,7 +6,8 @@ import { Projects } from "@/components/Projects";
 import { Pricing } from "@/components/Pricing";
 import { Proposals } from "@/components/Proposals";
 import { Social } from "@/components/Social";
-import { Contact, Footer } from "@/components/Contact";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
