@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -155,9 +156,13 @@ export function Projects() {
     if (!activeProject && !showAllProjects) return;
 
     const previousOverflow = document.body.style.overflow;
+    const appRoot = document.getElementById("root");
+    const previousInert = appRoot?.inert ?? false;
     document.body.style.overflow = "hidden";
+    if (appRoot) appRoot.inert = true;
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (appRoot) appRoot.inert = previousInert;
     };
   }, [activeProject, showAllProjects]);
 
@@ -601,9 +606,10 @@ export function Projects() {
           </button>
         </div>
 
-        {activeProject && (
+        {activeProject &&
+          createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4 backdrop-blur-sm"
             onClick={() => setActiveProject(null)}
           >
             <div
@@ -643,6 +649,7 @@ export function Projects() {
                   <button
                     type="button"
                     aria-label="Cerrar modal"
+                    autoFocus
                     onClick={() => setActiveProject(null)}
                     className="rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
                   >
@@ -659,14 +666,14 @@ export function Projects() {
               >
                 {activeProject.name}
               </h3>
-              <div className="mt-2 break-words text-sm text-muted-foreground">
-                {activeProject.type}
+              <div className="mt-1 space-y-1 text-sm leading-relaxed text-muted-foreground">
+                <p>{activeProject.type}</p>
+                {getProjectIntro(activeProject) ? (
+                  <p className="whitespace-pre-line">
+                    {getProjectIntro(activeProject)}
+                  </p>
+                ) : null}
               </div>
-              {getProjectIntro(activeProject) ? (
-                <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line">
-                  {getProjectIntro(activeProject)}
-                </div>
-              ) : null}
 
               <ImageGallery
                 key={activeProject.name}
@@ -718,12 +725,14 @@ export function Projects() {
                 </a>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
 
-        {showAllProjects && (
+        {showAllProjects &&
+          createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 px-4 py-4"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 px-4 py-4 backdrop-blur-sm"
             onClick={() => setShowAllProjects(false)}
           >
             <div
@@ -748,6 +757,7 @@ export function Projects() {
                 <button
                   type="button"
                   aria-label="Cerrar listado de proyectos"
+                  autoFocus
                   onClick={() => setShowAllProjects(false)}
                   className="shrink-0 rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
                 >
@@ -776,7 +786,8 @@ export function Projects() {
                 ))}
               </div>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
       </div>
     </section>

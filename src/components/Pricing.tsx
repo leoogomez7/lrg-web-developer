@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
   Check,
@@ -5,7 +6,6 @@ import {
   Gem,
   CreditCard,
   Banknote,
-  Info,
   CalendarDays,
 } from "lucide-react";
 import { SectionLabel } from "./SectionLabel";
@@ -150,7 +150,7 @@ const packages = [
           "Cuando el sistema lo requiere, permite generar y descargar comprobantes, reportes u otros documentos en PDF.",
       },
       {
-        title: "Integración de pagos (opcional)",
+        title: "Integración de pagos",
         description:
           "Posibilidad de incorporar medios de cobro digitales para compras, reservas o servicios, según las necesidades del sistema.",
       },
@@ -282,12 +282,12 @@ const packages = [
           "Control continuo de los recursos de alojamiento para asegurar que el sitio soporte visitas sin colapsar ni volverse lento.",
       },
       {
-        title: "Cambios de contenido (a pedido)",
+        title: "Cambios de contenido",
         description:
           "Podés solicitar cambios de textos, precios, imágenes o banners. Se cotizan aparte según el alcance y se confirman antes de realizarlos.",
       },
       {
-        title: "Nuevas funcionalidades (a pedido)",
+        title: "Nuevas funcionalidades",
         description:
           "Las nuevas secciones, formularios, integraciones o herramientas se evalúan y cotizan según la complejidad del proyecto.",
       },
@@ -433,6 +433,29 @@ const maintenanceItems = [
   },
 ];
 
+function QuestionMark() {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs font-bold text-accent"
+    >
+      ?
+    </span>
+  );
+}
+
+function AttentionNote({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-6 flex items-start gap-3">
+      <QuestionMark />
+      <div className="min-w-0">
+        <strong className="block">A tener en cuenta:</strong>
+        <p className="text-sm text-muted-foreground">{children}</p>
+      </div>
+    </div>
+  );
+}
+
 export function Pricing() {
 
   return (
@@ -530,45 +553,48 @@ export function Pricing() {
                     ))}
                   </ul>
 
-                  {/* Per-package warnings (no background, left accent border) */}
                   {p.name === "Plan Esencial" && (
-                    <div className="mt-6 rounded-md border-l-4 border-yellow-400 flex items-start gap-3 pl-3">
-                      <Info className="w-5 h-5 mt-0.5 text-yellow-400" />
-                      <div>
-                        <strong className="block">A tener en cuenta:</strong>
-                        <p className="text-sm text-muted-foreground">Todos los valores son orientativos y pueden variar según la complejidad del proyecto.</p>
-                      </div>
-                    </div>
+                    <AttentionNote>
+                      Todos los valores son orientativos y pueden variar según la
+                      complejidad del proyecto.
+                    </AttentionNote>
                   )}
 
                   {p.name === "Plan Impulso" && (
-                    <div className="mt-6 rounded-md border-l-4 border-yellow-400 flex items-start gap-3 pl-3">
-                      <Info className="w-5 h-5 mt-0.5 text-yellow-400" />
-                      <div>
-                        <strong className="block">A tener en cuenta:</strong>
-                        <p className="text-sm text-muted-foreground">El trabajo de <strong>SEO</strong> mejora la estructura de la web para que escale posiciones en Google frente a páginas que no están optimizadas. Esto es un proceso progresivo y <strong>no garantiza ventas inmediatas</strong>. Ten en cuenta que los primeros puestos suelen estar ocupados por empresas que pagan publicidad directa (anuncios), pero el SEO te asegura una presencia sólida en los resultados naturales del buscador.</p>
-                      </div>
-                    </div>
+                    <AttentionNote>
+                      El trabajo de <strong>SEO</strong> mejora la estructura de
+                      la web para que escale posiciones en Google frente a
+                      páginas que no están optimizadas. Esto es un proceso
+                      progresivo y <strong>no garantiza visitas inmediatas</strong>.
+                      Ten en cuenta que los primeros puestos suelen estar
+                      ocupados por empresas que pagan publicidad directa
+                      (anuncios), pero el SEO te asegura una presencia sólida en
+                      los resultados naturales del buscador.
+                    </AttentionNote>
                   )}
 
                   {p.name === "Plan Profesional" && (
-                    <div className="mt-6 rounded-md border-l-4 border-yellow-400 flex items-start gap-3 pl-3">
-                      <Info className="w-5 h-5 mt-0.5 text-yellow-400" />
-                      <div>
-                        <strong className="block">A tener en cuenta:</strong>
-                        <p className="text-sm text-muted-foreground">El dominio dura <strong>un año</strong> (luego se renueva) y su compra depende de que el nombre esté <strong>libre</strong>. Esto mejora la estructura web para subir escalones, pero <strong>no garantiza aparecer primero en Google ni un aumento de ventas inmediato</strong>, ya que los primeros puestos pertenecen a anuncios pagados.</p>
-                      </div>
-                    </div>
+                    <AttentionNote>
+                      El dominio dura <strong>un año</strong> (luego se renueva)
+                      y su compra depende de que el nombre esté{" "}
+                      <strong>libre</strong>. Esto mejora la estructura web para
+                      subir escalones, pero{" "}
+                      <strong>
+                        no garantiza aparecer primero en Google ni un aumento de
+                        ventas inmediato
+                      </strong>
+                      , ya que los primeros puestos pertenecen a anuncios
+                      pagados.
+                    </AttentionNote>
                   )}
 
-                 {p.name === "Mantenimiento Web" && (
-                    <div className="mt-6 rounded-md border-l-4 border-yellow-400 flex items-start gap-3 pl-3">
-                      <Info className="w-5 h-5 mt-0.5 text-yellow-400" />
-                      <div>
-                        <strong className="block">A tener en cuenta:</strong>
-                        <p className="text-sm text-muted-foreground">El valor desde $19.000 por mes corresponde al mantenimiento preventivo sin cambios de contenido. Las actualizaciones y nuevas funciones se cotizan aparte según el alcance, y se confirman antes de realizarlas.</p>
-                      </div>
-                    </div>
+                  {p.name === "Mantenimiento Web" && (
+                    <AttentionNote>
+                      El valor desde $19.000 por mes corresponde al mantenimiento
+                      preventivo sin cambios de contenido. Las actualizaciones y
+                      nuevas funciones se cotizan aparte según el alcance, y se
+                      confirman antes de realizarlas.
+                    </AttentionNote>
                   )}
                 </div>
               </motion.div>
@@ -610,10 +636,16 @@ export function Pricing() {
               </article>
             ))}
           </div>
-          <p className="mt-5 text-center text-xs text-muted-foreground">
-            Referencias orientativas: el presupuesto final depende del diseño,
-            las funciones, el contenido y las integraciones necesarias.
-          </p>
+          <div
+            className="mt-5 flex items-start justify-center gap-2 text-xs text-muted-foreground"
+            role="note"
+          >
+            <QuestionMark />
+            <p className="max-w-3xl text-left">
+              Referencias orientativas: el presupuesto final depende del diseño,
+              las funciones, el contenido y las integraciones necesarias.
+            </p>
+          </div>
         </section>
 
         <section

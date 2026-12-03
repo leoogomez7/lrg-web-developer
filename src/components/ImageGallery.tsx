@@ -112,7 +112,7 @@ export default function ImageGallery({
   return (
     <>
       <div
-        className={`mt-6 overflow-hidden ${
+        className={`mt-3 overflow-hidden ${
           showFrame ? "rounded-3xl border border-white/10 bg-slate-900" : ""
         }`}
       >

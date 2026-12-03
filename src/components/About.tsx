@@ -2,14 +2,13 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 
 const knowledge = [
-  "Lenguajes: C, C++, C#, JavaScript, HTML, CSS, SQL, R, Python",
+  "Lenguajes: C, C++, C#, SQL, R, Python, JavaScript, HTML, CSS",
+  "Entornos de desarrollo (VS Code, Node.js)",
   "Frontend & Backend",
   "Bases de datos relacionales",
   "Control de versiones (Git y GitHub)",
-  "Entornos de desarrollo (VS Code, Node.js)",
   "Networking (TCP/IP, Subnetting, VLANs, Routing, ACLs)",
   "Servicios de red (DHCP, DNS, NAT)",
-  "Configuración de Switches y Routers",
   "Análisis de Requerimientos (Funcionales y No Funcionales)",
 ];
 
@@ -42,8 +41,8 @@ export function About() {
 
             <div className="mt-8 grid grid-cols-3 gap-4">
               {[
-              { v: "+6", l: "Proyectos" },
-              { v: "+2", l: "Clientes satisfechos" },
+              { v: "+10", l: "Proyectos" },
+              { v: "+3", l: "Clientes satisfechos" },
                 { v: "2", l: "Años de exp." },
               ].map((s) => (
                 <div key={s.l} className="glass rounded-xl p-4">

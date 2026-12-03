@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from "react-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -82,6 +83,7 @@ function ClientGallerySwitcher({ client }: { client: ClientData }) {
         <ImageGallery
           key={`${client.name}-${selectedGallery}`}
           images={images}
+          showFrame={false}
           title={
             selectedGallery === "website"
               ? `Imágenes sobre la web: ${client.name}`
@@ -330,9 +332,13 @@ export default function Clients() {
     if (!activeClient && !showAllClients) return;
 
     const previousOverflow = document.body.style.overflow;
+    const appRoot = document.getElementById("root");
+    const previousInert = appRoot?.inert ?? false;
     document.body.style.overflow = "hidden";
+    if (appRoot) appRoot.inert = true;
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (appRoot) appRoot.inert = previousInert;
     };
   }, [activeClient, showAllClients]);
 
@@ -469,9 +475,10 @@ export default function Clients() {
           </button>
         </div>
 
-        {activeClient && (
+        {activeClient &&
+          createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4 backdrop-blur-sm"
             onClick={() => setActiveClient(null)}
           >
             <div
@@ -511,6 +518,7 @@ export default function Clients() {
                   <button
                     type="button"
                     aria-label="Cerrar modal"
+                    autoFocus
                     onClick={() => setActiveClient(null)}
                     className="rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
                   >
@@ -527,14 +535,12 @@ export default function Clients() {
               >
                 {activeClient.name}
               </h3>
-              <div className="mt-2 break-words text-sm text-muted-foreground">
-                {activeClient.type}
+              <div className="mt-1 space-y-1 text-sm leading-relaxed text-muted-foreground">
+                <p>{activeClient.type}</p>
+                {getClientIntro(activeClient) ? (
+                  <p>{getClientIntro(activeClient)}</p>
+                ) : null}
               </div>
-              {getClientIntro(activeClient) ? (
-                <div className="mt-4 text-sm text-muted-foreground">
-                  {getClientIntro(activeClient)}
-                </div>
-              ) : null}
 
               <ClientGallerySwitcher
                 key={activeClient.name}
@@ -593,12 +599,14 @@ export default function Clients() {
                 </div>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
 
-        {showAllClients && (
+        {showAllClients &&
+          createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 px-4 py-4"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/50 px-4 py-4 backdrop-blur-sm"
             onClick={() => setShowAllClients(false)}
           >
             <div
@@ -623,6 +631,7 @@ export default function Clients() {
                 <button
                   type="button"
                   aria-label="Cerrar listado de clientes"
+                  autoFocus
                   onClick={() => setShowAllClients(false)}
                   className="shrink-0 rounded-full border border-white/10 bg-white/5 p-2 text-muted-foreground transition hover:bg-white/10 hover:text-white"
                 >
@@ -684,7 +693,8 @@ export default function Clients() {
                 ))}
               </div>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
 
       </div>
