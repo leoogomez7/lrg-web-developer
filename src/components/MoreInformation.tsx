@@ -26,7 +26,7 @@ export function MoreInformation() {
     <section className="relative min-h-screen px-6 pb-24 pt-20">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto mb-12 max-w-3xl text-center">
-          <h1 className="font-display text-4xl font-semibold md:text-5xl">
+          <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
             Cómo trabajamos <span className="text-gradient">juntos</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -35,7 +35,7 @@ export function MoreInformation() {
           </p>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="flex flex-col gap-6">
           <section
             aria-labelledby="payment-title"
             className="glass-strong rounded-3xl p-6 md:p-8"
@@ -47,21 +47,25 @@ export function MoreInformation() {
             >
               ¿Cómo se abona?
             </h2>
-            <ul className="mt-6 space-y-4">
-              <li className="flex items-start gap-3 text-sm">
-                <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+            <ul className="mt-6 space-y-3">
+              <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm">
                 <span className="text-muted-foreground">
                   <strong className="text-foreground">
                     Transferencia bancaria
                   </strong>{" "}
                   sin recargo.
                 </span>
+                <span className="absolute right-3 flex h-8 w-8 items-center justify-center rounded-lg border border-accent/20 bg-accent/5">
+                  <Banknote className="h-4 w-4 text-accent" />
+                </span>
               </li>
-              <li className="flex items-start gap-3 text-sm">
-                <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+              <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm">
                 <span className="text-muted-foreground">
                   <strong className="text-foreground">Tarjeta de crédito</strong>{" "}
                   con recargo del 15% y hasta 6 cuotas.
+                </span>
+                <span className="absolute right-3 flex h-8 w-8 items-center justify-center rounded-lg border border-accent/20 bg-accent/5">
+                  <CreditCard className="h-4 w-4 text-accent" />
                 </span>
               </li>
             </ul>
@@ -78,13 +82,16 @@ export function MoreInformation() {
             >
               ¿Cómo trabajo?
             </h2>
-            <ol className="mt-6 space-y-4">
+            <ol className="mt-6 space-y-3">
               {workSteps.map((step, index) => (
-                <li key={step} className="flex items-start gap-3 text-sm">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full glass text-[11px] font-mono text-accent">
+                <li
+                  key={step}
+                  className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm"
+                >
+                  <span className="text-muted-foreground">{step}</span>
+                  <span className="absolute right-3 flex h-8 w-8 items-center justify-center rounded-lg border border-accent/20 bg-accent/5 text-[11px] font-mono text-accent">
                     {index + 1}
                   </span>
-                  <span className="text-muted-foreground">{step}</span>
                 </li>
               ))}
             </ol>
@@ -92,7 +99,7 @@ export function MoreInformation() {
 
           <section
             aria-labelledby="requirements-title"
-            className="glass-strong rounded-3xl p-6 lg:col-span-2 md:p-8"
+            className="glass-strong rounded-3xl p-6 md:p-8"
           >
             <SectionLabel>Para empezar</SectionLabel>
             <h2

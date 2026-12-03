@@ -18,7 +18,9 @@ export function Contact({ fullPage = false }: { fullPage?: boolean }) {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
           className={`glass-strong .rounded-[2rem] ${
-            fullPage ? "p-8 md:p-12" : "p-10 md:p-16"
+            fullPage
+              ? "px-8 pb-8 pt-0 md:px-12 md:pb-12"
+              : "p-10 md:p-16"
           } text-center relative overflow-hidden`}
         >
           <div className="relative">
