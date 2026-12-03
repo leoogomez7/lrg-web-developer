@@ -40,14 +40,14 @@ export function MoreInformation() {
             aria-labelledby="payment-title"
             className="glass-strong rounded-3xl p-6 md:p-8"
           >
-            <SectionLabel>Métodos de pago</SectionLabel>
+            <SectionLabel showLine={false}>Métodos de pago</SectionLabel>
             <h2
               id="payment-title"
               className="mt-3 font-display text-2xl font-semibold md:text-3xl"
             >
               ¿Cómo se abona?
             </h2>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm">
                 <span className="text-muted-foreground">
                   <strong className="text-foreground">
@@ -75,14 +75,14 @@ export function MoreInformation() {
             aria-labelledby="workflow-title"
             className="glass-strong rounded-3xl p-6 md:p-8"
           >
-            <SectionLabel>Flujo de trabajo</SectionLabel>
+            <SectionLabel showLine={false}>Flujo de trabajo</SectionLabel>
             <h2
               id="workflow-title"
               className="mt-3 font-display text-2xl font-semibold md:text-3xl"
             >
               ¿Cómo trabajo?
             </h2>
-            <ol className="mt-6 space-y-3">
+            <ol className="mt-6 grid gap-3 sm:grid-cols-2">
               {workSteps.map((step, index) => (
                 <li
                   key={step}
@@ -101,7 +101,7 @@ export function MoreInformation() {
             aria-labelledby="requirements-title"
             className="glass-strong rounded-3xl p-6 md:p-8"
           >
-            <SectionLabel>Para empezar</SectionLabel>
+            <SectionLabel showLine={false}>Para empezar</SectionLabel>
             <h2
               id="requirements-title"
               className="mt-3 font-display text-2xl font-semibold md:text-3xl"
