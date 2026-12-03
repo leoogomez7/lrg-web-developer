@@ -4,10 +4,13 @@ import { Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
 
+const storeProductsUrl =
+  "https://lrg-store-shop.vercel.app/web-design/productos";
+
 const links = [
   { to: "/proyectos", label: "Proyectos" },
   { to: "/clientes", label: "Clientes" },
-  { to: "/comprar", label: "Comprar" },
+  { href: storeProductsUrl, label: "Comprar" },
   { to: "/presupuestos", label: "Presupuestos" },
   { to: "/propuestas", label: "Propuestas" },
   { to: "/sobre-mi", label: "¿Quién soy?" },
@@ -73,20 +76,30 @@ export function Nav() {
           >
             Inicio
           </Link>
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              activeOptions={{ exact: true }}
-              activeProps={{
-                className:
-                  "bg-white/15 text-white ring-1 ring-white/20 shadow-[0_0_16px_rgba(139,92,246,0.25)]",
-              }}
-              className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
-            >
-              {l.label}
-            </Link>
-          ))}
+          {links.map((link) =>
+            "href" in link ? (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.to}
+                to={link.to}
+                activeOptions={{ exact: true }}
+                activeProps={{
+                  className:
+                    "bg-white/15 text-white ring-1 ring-white/20 shadow-[0_0_16px_rgba(139,92,246,0.25)]",
+                }}
+                className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -121,20 +134,31 @@ export function Nav() {
             >
               Inicio
             </Link>
-            {links.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                activeOptions={{ exact: true }}
-                activeProps={{
-                  className: "bg-white/15 text-white ring-1 ring-white/20",
-                }}
-                onClick={() => setOpen(false)}
-                className="text-sm text-white/70 hover:text-white px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
-              >
-                {l.label}
-              </Link>
-            ))}
+            {links.map((link) =>
+              "href" in link ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="text-sm text-white/70 hover:text-white px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  activeOptions={{ exact: true }}
+                  activeProps={{
+                    className: "bg-white/15 text-white ring-1 ring-white/20",
+                  }}
+                  onClick={() => setOpen(false)}
+                  className="text-sm text-white/70 hover:text-white px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
+                >
+                  {link.label}
+                </Link>
+              ),
+            )}
           </motion.div>
         )}
       </AnimatePresence>

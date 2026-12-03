@@ -39,11 +39,13 @@ function SiteLayout() {
     <>
       <HeadContent />
       <div className="relative min-h-screen bg-background text-foreground">
-        <SiteBackground />
         <div className="relative z-10">
           <Nav />
-          <main>
-            <Outlet />
+          <main className="relative isolate">
+            <SiteBackground />
+            <div className="relative z-10">
+              <Outlet />
+            </div>
           </main>
           <Footer />
         </div>

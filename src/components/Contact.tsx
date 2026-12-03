@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 export function Contact() {
@@ -38,7 +38,24 @@ export function Contact() {
                 className="group glass rounded-2xl p-5 text-left flex items-center gap-4 hover:border-accent/40 transition-all"
               >
                 <div className="w-12 h-12 rounded-xl .bg-gradient-to-br from-green-500/30 to-emerald-500/20 flex items-center justify-center">
-                  <MessageCircle className="w-5 h-5 text-green-400" />
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5 text-green-400"
+                    fill="none"
+                  >
+                    <path
+                      d="M20.2 11.7a8.2 8.2 0 0 1-12.3 7.1L3 20l1.2-4.3A8.2 8.2 0 1 1 20.2 11.7Z"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M8 7.1c-.3 0-.7.2-.9.5l-.5.7c-.3.4-.4.9-.2 1.4a9.3 9.3 0 0 0 5.9 5.9c.5.2 1 .1 1.4-.2l.7-.5c.3-.2.5-.6.5-.9v-.3l-2.3-1-.9 1c-.9-.4-1.7-1.2-2.1-2.1l1-.9-1-2.3H8Z"
+                      fill="currentColor"
+                    />
+                  </svg>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider">WhatsApp</div>
@@ -62,15 +79,6 @@ export function Contact() {
               </a>
             </div>
 
-            <a
-              href="https://wa.me/5491132965583"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="mt-10 inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-full text-sm font-semibold hover:scale-[1.03] transition-transform"
-            >
-              Hablemos
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
           </div>
         </motion.div>
       </div>
