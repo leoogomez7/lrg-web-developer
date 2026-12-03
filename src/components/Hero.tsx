@@ -67,6 +67,7 @@ export function Hero() {
                   src={logo}
                   alt=""
                   loading="eager"
+                  decoding="async"
                   className="max-h-full max-w-full object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
                 />
               </div>
@@ -78,7 +79,7 @@ export function Hero() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+            initial={false}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto max-w-4xl font-display text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-tight font-semibold"
@@ -89,7 +90,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mx-auto mt-8 text-lg text-muted-foreground max-w-xl leading-relaxed"
@@ -99,7 +100,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
             className="mx-auto mt-10 flex flex-wrap justify-center items-center gap-3"

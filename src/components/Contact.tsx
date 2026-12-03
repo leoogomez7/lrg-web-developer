@@ -1,16 +1,25 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
 
-export function Contact() {
+export function Contact({ fullPage = false }: { fullPage?: boolean }) {
   return (
-    <section id="contact" className="relative pt-20 pb-12 px-6">
+    <section
+      id="contact"
+      className={
+        fullPage
+          ? "relative flex min-h-[100svh] items-center justify-center px-6 py-20"
+          : "relative pt-20 pb-12 px-6"
+      }
+    >
       <div className="relative mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8 }}
-          className="glass-strong .rounded-[2rem] p-10 md:p-16 text-center relative overflow-hidden"
+          className={`glass-strong .rounded-[2rem] ${
+            fullPage ? "p-8 md:p-12" : "p-10 md:p-16"
+          } text-center relative overflow-hidden`}
         >
           <div className="relative">
             <div className="mx-auto max-w-4xl">
@@ -23,7 +32,11 @@ export function Contact() {
               </p>
             </div>
 
-            <div className="mt-10 grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+            <div
+              className={`${
+                fullPage ? "mt-8" : "mt-10"
+              } grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto`}
+            >
               <a
                 href="https://wa.me/5491132965583"
                 target="_blank"

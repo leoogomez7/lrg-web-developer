@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 import {
   Check,
   Crown,
-  Gem,
   CreditCard,
   Banknote,
   CalendarDays,
+  Rocket,
+  Wrench,
   Layout,
   LayoutDashboard,
   CalendarCheck,
@@ -26,7 +27,8 @@ const packages = [
     price: "Desde $100.000",
     description:
       "Tu presencia digital lista para operar. Todo lo necesario para que tu negocio exista en internet de forma segura y profesional, ideal para empezar rápido y escalar luego a un dominio personalizado.",
-    accent: "gold",
+    accent: "violet",
+    highlight: true,
     features: [
       {
         title: "Diseño y desarrollo web a medida",
@@ -172,7 +174,7 @@ const packages = [
   },
   {
     name: "Plan Impulso",
-    icon: Gem,
+    icon: Rocket,
     price: "$25.000",
     description:
       "Posicionamiento, visibilidad y atracción de clientes. Incluye todo lo del Plan Esencial y suma configuración estratégica para destacar en Google y captar tráfico local.",
@@ -218,7 +220,7 @@ const packages = [
   },
   {
     name: "Plan Profesional",
-    icon: Gem,
+    icon: Globe,
     price: "$60.000 / año",
     description:
       "Dominio personalizado y profesionalismo. Identidad propia, protección continua y respaldo técnico anual para tu marca en internet.",
@@ -258,7 +260,7 @@ const packages = [
   },
   {
     name: "Mantenimiento Web",
-    icon: Gem,
+    icon: Wrench,
     price: "Desde $19.000 / mes",
     description:
       "Mantenimiento preventivo mensual para cuidar la seguridad, disponibilidad y rendimiento de tu web. El plan base no incluye cambios de contenido; se pueden solicitar y cotizar por separado.",
@@ -439,26 +441,36 @@ const maintenancePlans = [
   },
   {
     name: "Esencial",
-    price: "$25.000 / mes",
+    price: "Desde $25.000 / mes",
     modifications: "Hasta 4 modificaciones sencillas por mes.",
   },
   {
     name: "Avanzado",
-    price: "$32.000 / mes",
+    price: "Desde $32.000 / mes",
     modifications: "Hasta 4 modificaciones avanzadas por mes.",
   },
   {
     name: "Pro",
-    price: "$47.000 / mes",
+    price: "Desde $47.000 / mes",
     modifications: "Hasta 10 modificaciones por mes.",
   },
 ];
 
-function QuestionMark() {
+function QuestionMark({
+  tone = "accent",
+  size = "regular",
+}: {
+  tone?: "accent" | "gold";
+  size?: "regular" | "small";
+}) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs font-bold text-accent"
+      className={`flex shrink-0 items-center justify-center rounded-full border font-bold ${
+        size === "small" ? "h-5 w-5 text-[10px]" : "h-6 w-6 text-xs"
+      } ${
+        tone === "gold" ? "border-gold/50 text-gold" : "border-white/15 text-accent"
+      }`}
     >
       ?
     </span>
@@ -467,10 +479,10 @@ function QuestionMark() {
 
 function AttentionNote({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-6 flex items-start gap-3">
-      <QuestionMark />
+    <div className="mt-6 flex items-start gap-3 border-t border-gold/30 pt-4">
+      <QuestionMark tone="gold" />
       <div className="min-w-0">
-        <strong className="block">A tener en cuenta:</strong>
+        <strong className="block text-gold">A tener en cuenta:</strong>
         <p className="text-sm text-muted-foreground">{children}</p>
       </div>
     </div>
@@ -578,6 +590,14 @@ export function Pricing() {
                     <AttentionNote>
                       Todos los valores son orientativos y pueden variar según la
                       complejidad del proyecto.
+                    </AttentionNote>
+                  )}
+
+                  {p.name === "Plan Sistema Web" && (
+                    <AttentionNote>
+                      Los primeros 4 días son gratuitos. Después, el precio parte
+                      de $4.000 y se define según el período o nivel de actividad
+                      del sistema; el alcance se informa antes de comenzar.
                     </AttentionNote>
                   )}
 
@@ -707,10 +727,10 @@ export function Pricing() {
             </div>
           </motion.a>
           <div
-            className="mt-5 flex items-start justify-center gap-2 text-xs text-muted-foreground"
+            className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground"
             role="note"
           >
-            <QuestionMark />
+            <QuestionMark tone="gold" size="small" />
             <p className="max-w-3xl text-left">
               Referencias orientativas: el presupuesto final depende del diseño,
               las funciones, el contenido y las integraciones necesarias.
@@ -722,20 +742,18 @@ export function Pricing() {
           className="mt-16 glass-strong rounded-3xl p-8 md:p-10"
           aria-labelledby="maintenance-title"
         >
-          <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h3
-                id="maintenance-title"
-                className="font-display text-3xl md:text-4xl font-semibold"
-              >
-                Tu web siempre <span className="text-gradient">impecable</span>
-              </h3>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Todos los planes incluyen el mantenimiento preventivo, los
-                controles y los cuidados detallados arriba. La diferencia es la
-                cantidad y complejidad de los cambios incluidos.
-              </p>
-            </div>
+          <div className="text-center">
+            <h3
+              id="maintenance-title"
+              className="font-display text-3xl md:text-4xl font-semibold"
+            >
+              Tu web siempre <span className="text-gradient">impecable</span>
+            </h3>
+            <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              Todos los planes incluyen el mantenimiento preventivo, los
+              controles y los cuidados detallados arriba. La diferencia es la
+              cantidad y complejidad de los cambios incluidos.
+            </p>
           </div>
 
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

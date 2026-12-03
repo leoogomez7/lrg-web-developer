@@ -66,6 +66,7 @@ function ImageLightbox({ images, initialIndex, title, onClose }: ImageLightboxPr
         <img
           src={images[currentIndex]}
           alt={`${title}, imagen ${currentIndex + 1} de ${images.length}`}
+          decoding="async"
           className="max-h-[calc(100dvh-5rem)] max-w-[calc(100vw-2rem)] object-contain"
         />
 
@@ -125,6 +126,7 @@ export default function ImageGallery({
           <img
             src={images[currentIndex]}
             alt={`${title}, imagen ${currentIndex + 1} de ${images.length}`}
+            decoding="async"
             className="h-full w-full object-contain"
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-200 group-hover:opacity-100">

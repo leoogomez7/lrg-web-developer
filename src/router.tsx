@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
 import { SiteBackground } from "@/components/SiteBackground";
 import type { CartSummary } from "@/types";
@@ -19,7 +20,6 @@ const Comprar = lazy(() =>
 const Contact = lazy(() =>
   import("@/components/Contact").then(({ Contact }) => ({ default: Contact })),
 );
-const Hero = lazy(() => import("@/components/Hero").then(({ Hero }) => ({ default: Hero })));
 const Pricing = lazy(() =>
   import("@/components/Pricing").then(({ Pricing }) => ({ default: Pricing })),
 );
@@ -172,7 +172,7 @@ const proposalsRoute = createRoute({
 const aboutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "sobre-mi",
-  component: About,
+  component: AboutPage,
   head: () =>
     pageHead(
       "/sobre-mi",
@@ -180,6 +180,14 @@ const aboutRoute = createRoute({
       "Conocé a Leonardo Gómez, desarrollador web enfocado en crear sitios modernos, rápidos y adaptados a cada negocio.",
     ),
 });
+
+function AboutPage() {
+  return (
+    <div className="min-h-[100svh]">
+      <About />
+    </div>
+  );
+}
 
 const socialRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -196,7 +204,7 @@ const socialRoute = createRoute({
 const contactRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "contacto",
-  component: Contact,
+  component: ContactPage,
   head: () =>
     pageHead(
       "/contacto",
@@ -204,6 +212,10 @@ const contactRoute = createRoute({
       "Contactá a LRG Web Developer para conversar sobre tu página web, solicitar un presupuesto o iniciar un proyecto.",
     ),
 });
+
+function ContactPage() {
+  return <Contact fullPage />;
+}
 
 const routeTree = rootRoute.addChildren([
   indexRoute,

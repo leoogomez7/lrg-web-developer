@@ -400,6 +400,7 @@ export default function Clients() {
                       src={client.images[currentImageIndex % client.images.length]}
                       alt={client.name}
                       loading="lazy"
+                      decoding="async"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}

@@ -539,6 +539,7 @@ export function Projects() {
                   src={p.images[0]}
                   alt={p.name}
                   loading="lazy"
+                  decoding="async"
                   width={1280}
                   height={832}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"

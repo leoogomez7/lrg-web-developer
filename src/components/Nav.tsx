@@ -30,7 +30,7 @@ export function Nav() {
 
   return (
     <motion.header
-      initial={{ y: -40, opacity: 0 }}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       /* 
@@ -40,7 +40,7 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-9999 transition-all duration-500"
     >
       {/* Contenedor tipo Cápsula Negra */}
-        <div className={`flex items-center justify-between gap-3 px-3 py-2 rounded-full border border-white/10 transition-all duration-500 ${
+        <div className={`flex items-center justify-between gap-3 px-4 py-3 border-b border-border transition-all duration-500 ${
         scrolled 
           ? "bg-black/80 backdrop-blur-xl shadow-2xl"
           : "bg-black/40 backdrop-blur-md"
