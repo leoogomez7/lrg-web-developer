@@ -23,7 +23,7 @@ const workSteps = [
 
 export function MoreInformation() {
   return (
-    <section className="relative min-h-screen px-6 pb-24 pt-20">
+    <section className="relative min-h-screen px-6 pb-8 pt-20">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto mb-12 max-w-3xl text-center">
           <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
@@ -35,10 +35,10 @@ export function MoreInformation() {
           </p>
         </header>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
           <section
             aria-labelledby="payment-title"
-            className="glass-strong rounded-3xl p-6 md:p-8"
+            className="glass-strong rounded-3xl px-6 py-4 md:px-8"
           >
             <SectionLabel showLine={false}>Métodos de pago</SectionLabel>
             <h2
@@ -48,7 +48,7 @@ export function MoreInformation() {
               ¿Cómo se abona?
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm">
+              <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pl-4 pr-12 text-sm">
                 <span className="text-muted-foreground">
                   <strong className="text-foreground">
                     Transferencia bancaria
@@ -59,7 +59,7 @@ export function MoreInformation() {
                   <Banknote className="h-4 w-4 text-accent" />
                 </span>
               </li>
-              <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm">
+              <li className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pl-4 pr-12 text-sm">
                 <span className="text-muted-foreground">
                   <strong className="text-foreground">Tarjeta de crédito</strong>{" "}
                   con recargo del 15% y hasta 6 cuotas.
@@ -73,7 +73,7 @@ export function MoreInformation() {
 
           <section
             aria-labelledby="workflow-title"
-            className="glass-strong rounded-3xl p-6 md:p-8"
+            className="glass-strong rounded-3xl px-6 py-4 md:px-8"
           >
             <SectionLabel showLine={false}>Flujo de trabajo</SectionLabel>
             <h2
@@ -86,7 +86,7 @@ export function MoreInformation() {
               {workSteps.map((step, index) => (
                 <li
                   key={step}
-                  className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pr-12 text-sm"
+                  className="relative flex min-h-14 items-center rounded-xl border border-white/10 bg-black/10 py-3 pl-4 pr-12 text-sm"
                 >
                   <span className="text-muted-foreground">{step}</span>
                   <span className="absolute right-3 flex h-8 w-8 items-center justify-center rounded-lg border border-accent/20 bg-accent/5 text-[11px] font-mono text-accent">
@@ -99,7 +99,7 @@ export function MoreInformation() {
 
           <section
             aria-labelledby="requirements-title"
-            className="glass-strong rounded-3xl p-6 md:p-8"
+            className="glass-strong rounded-3xl px-6 py-4 md:px-8"
           >
             <SectionLabel showLine={false}>Para empezar</SectionLabel>
             <h2

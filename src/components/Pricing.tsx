@@ -23,7 +23,7 @@ const packages = [
   {
     name: "Plan Esencial",
     icon: Crown,
-    price: "Desde $100.000",
+    price: "Desde $60.000",
     description:
       "Tu presencia digital lista para operar. Todo lo necesario para que tu negocio exista en internet de forma segura y profesional, ideal para empezar rápido y escalar luego a un dominio personalizado.",
     accent: "violet",
@@ -119,7 +119,7 @@ const packages = [
   {
     name: "Plan Sistema Web",
     icon: CalendarDays,
-    price: "Desde $4.000",
+    price: "Desde $6.000",
     description:
       "Acceso a un sistema compartido con una cuenta y un panel privado para cada usuario. Prueba gratuita por 4 días; el valor se adapta al período de uso o al nivel de actividad, según el sistema.",
     accent: "violet",
@@ -174,7 +174,7 @@ const packages = [
   {
     name: "Plan Impulso",
     icon: Rocket,
-    price: "$25.000",
+    price: "$20.000",
     description:
       "Posicionamiento, visibilidad y atracción de clientes. Incluye todo lo del Plan Esencial y suma configuración estratégica para destacar en Google y captar tráfico local.",
     accent: "violet",
@@ -220,7 +220,7 @@ const packages = [
   {
     name: "Plan Profesional",
     icon: Globe,
-    price: "$60.000 / año",
+    price: "$70.000 / año",
     description:
       "Dominio personalizado y profesionalismo. Identidad propia, protección continua y respaldo técnico anual para tu marca en internet.",
     accent: "violet",
@@ -320,7 +320,7 @@ const webExamples = [
     icon: Layout,
     title: "Landing Page",
     subtitle: "Web informativa",
-    price: "Desde $100.000",
+    price: "Desde $60.000",
     audience: "Restaurantes, negocios y empresas.",
     reference: "Bodegón Delicia",
   },
@@ -328,7 +328,7 @@ const webExamples = [
     icon: LayoutDashboard,
     title: "Dashboard",
     subtitle: "Panel de administración",
-    price: "Desde $190.000",
+    price: "Desde $140.000",
     audience: "Negocios que gestionan ventas, stock y clientes.",
     reference: "Digital Commerce Hub",
   },
@@ -336,7 +336,7 @@ const webExamples = [
     icon: CalendarCheck,
     title: "Booking Page",
     subtitle: "Plataforma de reservas",
-    price: "Desde $180.000",
+    price: "Desde $120.000",
     audience: "Barberos, peluquerías, consultorios y profesionales.",
     reference: "Mi Turno Ya Reservado",
   },
@@ -344,7 +344,7 @@ const webExamples = [
     icon: ShoppingBag,
     title: "E-commerce",
     subtitle: "Tienda online",
-    price: "Desde $410.000",
+    price: "Desde $270.000",
     audience: "Tiendas, negocios, kioscos y emprendimientos.",
     reference: "LRG Store Shop",
   },
@@ -352,7 +352,7 @@ const webExamples = [
     icon: Globe,
     title: "Web institucional",
     subtitle: "Sitio profesional y portafolio",
-    price: "Desde $180.000",
+    price: "Desde $170.000",
     audience: "Estudios, profesionales y empresas que presentan sus servicios.",
     reference:
       "EA Arquitectura · D&N Estudio Jurídico · Wilson Arquitectura · MA Arquitecta",
@@ -361,7 +361,7 @@ const webExamples = [
     icon: Tags,
     title: "Catálogo digital",
     subtitle: "Productos y servicios por categorías",
-    price: "Desde $180.000",
+    price: "Desde $130.000",
     audience: "Marcas que quieren presentar y organizar su oferta online.",
     reference: "Revendedor Digital",
   },
@@ -369,7 +369,7 @@ const webExamples = [
     icon: FileText,
     title: "Sistema de gestión documental",
     subtitle: "Documentos y operaciones comerciales",
-    price: "Desde $260.000",
+    price: "Desde $170.000",
     audience: "Negocios que necesitan generar y consultar documentos online.",
     reference: "Manda Remito",
   },
@@ -377,7 +377,7 @@ const webExamples = [
     icon: Trophy,
     title: "Plataforma de torneos",
     subtitle: "Ligas, grupos y resultados",
-    price: "Desde $300.000",
+    price: "Desde $140.000",
     audience: "Comunidades y organizadores de competencias.",
     reference: "La Banda Gaming",
   },
