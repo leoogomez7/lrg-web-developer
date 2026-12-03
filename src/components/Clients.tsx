@@ -349,12 +349,12 @@ export default function Clients() {
   };
 
   return (
-    <section id="clients" className="py-20 border-b border-border">
+    <section id="clients" className="pt-20 pb-12 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Título de Clientes */}
         <div className="flex flex-col items-center text-center gap-6 mb-12">
           <div>
-            <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight">
+            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
               Mis clientes y <span className="text-gradient">su devolución</span>
             </h2>
           </div>

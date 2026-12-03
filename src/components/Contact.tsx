@@ -4,7 +4,7 @@ import logo from "@/assets/logo.png";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative py-20 px-6">
+    <section id="contact" className="relative pt-20 pb-12 px-6">
       <div className="absolute inset-0 bg-gradient-radial pointer-events-none opacity-50" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, oklch(0.65 0.22 295 / 0.15), transparent 70%)" }} />
 
       <div className="relative mx-auto max-w-5xl">
@@ -22,7 +22,7 @@ export function Contact() {
           <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-cyan/20 blur-[120px]" />
 
           <div className="relative">
-            <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight leading-tight">
+            <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
               ¿Listo para llevar tu negocio al{" "}
               <span className="text-gradient">siguiente nivel digital?</span>
             </h2>

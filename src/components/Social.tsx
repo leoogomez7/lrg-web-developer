@@ -11,7 +11,7 @@ const socials = [
 
 export function Social() {
   return (
-    <section id="social" className="relative py-20 px-6">
+    <section id="social" className="relative pt-20 pb-12 px-6">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center space-y-4">
           <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">

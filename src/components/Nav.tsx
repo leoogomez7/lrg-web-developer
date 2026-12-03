@@ -81,6 +81,8 @@ export function Nav() {
               <a
                 key={link.href}
                 href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
                 className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
               >
                 {link.label}
@@ -139,6 +141,8 @@ export function Nav() {
                 <a
                   key={link.href}
                   href={link.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
                   onClick={() => setOpen(false)}
                   className="text-sm text-white/70 hover:text-white px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
                 >

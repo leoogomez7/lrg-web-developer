@@ -120,6 +120,8 @@ export function Hero() {
             </Link>
             <a
               href="https://lrg-store-shop.vercel.app/web-design/productos"
+              target="_blank"
+              rel="noreferrer noopener"
               className="group inline-flex items-center justify-center rounded-full bg-linear-to-r from-gold via-amber-400 to-orange-400 px-6 py-3.5 text-sm font-semibold text-background shadow-lg shadow-gold/30 transition hover:-translate-y-0.5 hover:shadow-[0_18px_60px_-20px_rgba(245,158,11,0.65)]"
             >
               Comprar

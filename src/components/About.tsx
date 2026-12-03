@@ -15,7 +15,7 @@ const knowledge = [
 
 export function About() {
   return (
-    <section id="about" className="relative py-20 px-6">
+    <section id="about" className="relative pt-20 pb-12 px-6">
       <div className="mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-[1fr_1.3fr] gap-16 mt-10 items-start">
           <motion.div

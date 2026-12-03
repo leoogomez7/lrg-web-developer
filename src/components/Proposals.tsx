@@ -35,10 +35,10 @@ const proposals = [
 
 export function Proposals() {
   return (
-    <section id="proposals" className="relative py-20 px-6">
+    <section id="proposals" className="relative pt-20 pb-12 px-6">
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-12">
-          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight">
+          <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
             Planes de <span className="text-gradient">Transformación Digital</span>
           </h2>
           <p className="text-muted-foreground mt-5 max-w-xl mx-auto">
