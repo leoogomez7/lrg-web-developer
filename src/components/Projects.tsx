@@ -610,7 +610,7 @@ export function Projects() {
         {activeProject &&
           createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/40 px-4 py-2 backdrop-blur-sm"
             onClick={() => setActiveProject(null)}
           >
             <div
@@ -618,10 +618,10 @@ export function Projects() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-modal-title"
-              className="scrollbar-brand relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+              className="scrollbar-brand relative max-h-[calc(100dvh-1rem)] w-full max-w-2xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-4xl border border-white/10 bg-slate-950/95 p-6 shadow-[0_35px_90px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950/95 px-3 py-3 backdrop-blur-xl">
+              <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-2 flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950/95 px-3 py-2 backdrop-blur-xl">
                 <button
                   type="button"
                   aria-label="Proyecto anterior"
