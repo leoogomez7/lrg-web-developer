@@ -3,7 +3,7 @@ import { ArrowUpRight, Instagram } from "lucide-react";
 
 const socials = [
   { handle: "@leoogomez7", label: "Personal", desc: "Un vistazo de mi día a día.", gradient: "from-pink-500/30 via-violet/20 to-orange-500/20" },
-  { handle: "@lrg.web.design", label: "Diseño Web", desc: "Transformo ideas en experiencias digitales de alto impacto.", gradient: "from-violet/40 via-cyan/20 to-blue-500/20" },
+  { handle: "@lrg.web.developer", label: "Diseño Web", desc: "Transformo ideas en experiencias digitales de alto impacto.", gradient: "from-violet/40 via-cyan/20 to-blue-500/20" },
   { handle: "@lrg.arcade", label: "Gaming", desc: "Venta de suscripciones de PlayStation, juegos digitales, plataformas de streaming y productos gaming.", gradient: "from-blue-500/30 via-cyan/20 to-violet/20" },
   { handle: "@lrg.scents", label: "Perfumes", desc: "Descubre la exclusividad de las fragancias árabes.", gradient: "from-gold/30 via-amber-500/20 to-orange-500/20" },
   { handle: "@lrg.store.shop", label: "Diseño Web + Gaming + Perfumes", desc: "Descubre el mundo de LRG Store, diseño de páginas web, sector gaming y tu aroma ideal en un solo lugar.", gradient: "from-gold/30 via-amber-500/20 to-orange-500/20" },

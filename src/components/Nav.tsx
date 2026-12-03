@@ -6,7 +6,7 @@ import logo from "@/assets/logo.png";
 import { preloadRoute } from "@/lib/preload-route";
 
 const storeProductsUrl =
-  "https://lrg-store-shop.vercel.app/web-design/productos";
+  "https://lrg-store-shop.vercel.app/web-developer/productos";
 
 const links = [
   { to: "/proyectos", label: "Proyectos" },

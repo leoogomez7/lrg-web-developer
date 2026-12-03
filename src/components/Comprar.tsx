@@ -86,7 +86,7 @@ export function Comprar({ onAddToCart }: { onAddToCart: (summary: CartSummary) =
             Completa el formulario para definir tu sitio, tus pagos y el mantenimiento.
           </p>
           <a
-            href="https://lrg-store-shop.vercel.app/web-design/productos"
+            href="https://lrg-store-shop.vercel.app/web-developer/productos"
             target="_blank"
             rel="noreferrer noopener"
             className="mt-4 inline-flex text-sm text-accent underline-offset-4 hover:underline"

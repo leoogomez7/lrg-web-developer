@@ -23,11 +23,10 @@ const workSteps = [
 
 export function MoreInformation() {
   return (
-    <section className="relative min-h-screen px-6 pb-24 pt-32">
+    <section className="relative min-h-screen px-6 pb-24 pt-20">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto mb-12 max-w-3xl text-center">
-          <SectionLabel>Información del proyecto</SectionLabel>
-          <h1 className="mt-4 font-display text-4xl font-semibold md:text-5xl">
+          <h1 className="font-display text-4xl font-semibold md:text-5xl">
             Cómo trabajamos <span className="text-gradient">juntos</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">

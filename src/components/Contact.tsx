@@ -7,7 +7,7 @@ export function Contact({ fullPage = false }: { fullPage?: boolean }) {
       id="contact"
       className={
         fullPage
-          ? "relative flex min-h-[100svh] items-center justify-center px-6 py-20"
+          ? "relative flex min-h-[100svh] items-start justify-center px-6 pt-20 pb-12"
           : "relative pt-20 pb-12 px-6"
       }
     >
@@ -35,7 +35,7 @@ export function Contact({ fullPage = false }: { fullPage?: boolean }) {
             <div
               className={`${
                 fullPage ? "mt-8" : "mt-10"
-              } grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto`}
+              } grid grid-cols-1 gap-3 max-w-2xl mx-auto`}
             >
               <a
                 href="https://wa.me/5491132965583"
@@ -43,11 +43,11 @@ export function Contact({ fullPage = false }: { fullPage?: boolean }) {
                 rel="noreferrer noopener"
                 className="group glass rounded-2xl p-5 text-left flex items-center gap-4 hover:border-accent/40 transition-all"
               >
-                <div className="w-12 h-12 rounded-xl .bg-gradient-to-br from-green-500/30 to-emerald-500/20 flex items-center justify-center">
+                <div className="w-12 h-12 shrink-0 rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.25)]">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
-                    className="h-5 w-5 text-green-400"
+                    className="h-7 w-7 text-white"
                     fill="none"
                   >
                     <path
