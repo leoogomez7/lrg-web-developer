@@ -7,6 +7,15 @@ import {
   CreditCard,
   Banknote,
   CalendarDays,
+  Layout,
+  LayoutDashboard,
+  CalendarCheck,
+  ShoppingBag,
+  Globe,
+  Tags,
+  FileText,
+  Trophy,
+  Settings2,
 } from "lucide-react";
 import { SectionLabel } from "./SectionLabel";
 
@@ -307,81 +316,69 @@ const packages = [
 
 const webExamples = [
   {
-    name: "Digital Commerce Hub",
-    type: "Panel de gestión comercial",
-    description:
-      "Productos, clientes, ventas, gastos y ganancias reunidos en un tablero.",
-    price: "Desde $350.000",
+    icon: Layout,
+    title: "Landing Page",
+    subtitle: "Web informativa",
+    price: "Desde $100.000",
+    audience: "Restaurantes, negocios y empresas.",
+    reference: "Bodegón Delicia",
   },
   {
-    name: "Bodegón Delicia",
-    type: "Web gastronómica",
-    description:
-      "Menú digital, información del restaurante y vías para consultar o reservar.",
-    price: "Desde $140.000",
-  },
-  {
-    name: "Mi Turno Ya Reservado",
-    type: "Sistema de turnos y reservas",
-    description:
-      "Agenda online para consultar disponibilidad y organizar turnos y profesionales.",
-    price: "Desde $320.000",
-  },
-  {
-    name: "Manda Remito",
-    type: "Sistema de documentos comerciales",
-    description:
-      "Panel para generar remitos digitales y consultar registros y estados.",
-    price: "Desde $260.000",
-  },
-  {
-    name: "Revendedor Digital",
-    type: "Catálogo de servicios",
-    description:
-      "Servicios organizados por categorías, con detalles, precios y consultas.",
-    price: "Desde $180.000",
-  },
-  {
-    name: "La Banda Gaming",
-    type: "Plataforma de torneos",
-    description:
-      "Ligas y competencias con grupos, llaves y resultados.",
-    price: "Desde $300.000",
-  },
-  {
-    name: "LRG Store Shop",
-    type: "Tienda online multi-rubro",
-    description:
-      "Tres tiendas especializadas bajo un mismo dueño, con catálogo y paneles de gestión.",
-    price: "Desde $480.000",
-  },
-  {
-    name: "EA Arquitectura",
-    type: "Web institucional de arquitectura",
-    description:
-      "Servicios del estudio y portafolio de viviendas, comercios y reformas.",
+    icon: LayoutDashboard,
+    title: "Dashboard",
+    subtitle: "Panel de administración",
     price: "Desde $190.000",
+    audience: "Negocios que gestionan ventas, stock y clientes.",
+    reference: "Digital Commerce Hub",
   },
   {
-    name: "D&N Estudio Jurídico",
-    type: "Web para estudio jurídico",
-    description:
-      "Áreas de práctica y contacto directo para iniciar consultas legales.",
+    icon: CalendarCheck,
+    title: "Booking Page",
+    subtitle: "Plataforma de reservas",
     price: "Desde $180.000",
+    audience: "Barberos, peluquerías, consultorios y profesionales.",
+    reference: "Mi Turno Ya Reservado",
   },
   {
-    name: "Wilson Arquitectura",
-    type: "Web y portafolio de arquitectura",
-    description:
-      "Servicios, obras del estudio, galerías de proyectos y contacto.",
-    price: "Desde $220.000",
+    icon: ShoppingBag,
+    title: "E-commerce",
+    subtitle: "Tienda online",
+    price: "Desde $410.000",
+    audience: "Tiendas, negocios, kioscos y emprendimientos.",
+    reference: "LRG Store Shop",
   },
   {
-    name: "MA Arquitecta",
-    type: "Web de arquitectura e interiorismo",
-    description:
-      "Servicios y proyectos de viviendas, interiorismo y refacciones.",
+    icon: Globe,
+    title: "Web institucional",
+    subtitle: "Sitio profesional y portafolio",
     price: "Desde $180.000",
+    audience: "Estudios, profesionales y empresas que presentan sus servicios.",
+    reference:
+      "EA Arquitectura · D&N Estudio Jurídico · Wilson Arquitectura · MA Arquitecta",
+  },
+  {
+    icon: Tags,
+    title: "Catálogo digital",
+    subtitle: "Productos y servicios por categorías",
+    price: "Desde $180.000",
+    audience: "Marcas que quieren presentar y organizar su oferta online.",
+    reference: "Revendedor Digital",
+  },
+  {
+    icon: FileText,
+    title: "Sistema de gestión documental",
+    subtitle: "Documentos y operaciones comerciales",
+    price: "Desde $260.000",
+    audience: "Negocios que necesitan generar y consultar documentos online.",
+    reference: "Manda Remito",
+  },
+  {
+    icon: Trophy,
+    title: "Plataforma de torneos",
+    subtitle: "Ligas, grupos y resultados",
+    price: "Desde $300.000",
+    audience: "Comunidades y organizadores de competencias.",
+    reference: "La Banda Gaming",
   },
 ];
 
@@ -430,6 +427,30 @@ const maintenanceItems = [
     title: "Informe de estado",
     description:
       "Resumen de controles realizados y observaciones técnicas para que conozcas el estado de tu sitio.",
+  },
+];
+
+const maintenancePlans = [
+  {
+    name: "Sin cambios",
+    price: "Desde $19.000 / mes",
+    modifications:
+      "Mantenimiento preventivo clásico sin cambios de contenido. Incluye los controles y cuidados detallados arriba.",
+  },
+  {
+    name: "Esencial",
+    price: "$25.000 / mes",
+    modifications: "Hasta 4 modificaciones sencillas por mes.",
+  },
+  {
+    name: "Avanzado",
+    price: "$32.000 / mes",
+    modifications: "Hasta 4 modificaciones avanzadas por mes.",
+  },
+  {
+    name: "Pro",
+    price: "$47.000 / mes",
+    modifications: "Hasta 10 modificaciones por mes.",
   },
 ];
 
@@ -615,27 +636,76 @@ export function Pricing() {
               son estimativos y se ajustan al alcance de cada propuesta.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {webExamples.map((example) => (
-              <article
-                key={example.name}
-                className="glass-strong rounded-2xl p-6"
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {webExamples.map((example, index) => (
+              <motion.article
+                key={example.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: index * 0.06 }}
+                className="group relative overflow-hidden rounded-2xl glass p-6 transition-transform hover:-translate-y-1"
               >
-                <p className="text-xs font-mono uppercase tracking-wider text-accent">
-                  {example.type}
-                </p>
-                <h4 className="mt-2 font-display text-xl font-semibold">
-                  {example.name}
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {example.description}
-                </p>
-                <p className="mt-4 font-semibold text-gradient">
-                  {example.price}
-                </p>
-              </article>
+                <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-violet/10 blur-2xl transition-colors group-hover:bg-violet/20" />
+                <div className="relative">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl glass text-accent">
+                    <example.icon className="h-5 w-5" />
+                  </div>
+                  <h4 className="mt-5 font-display text-lg font-semibold">
+                    {example.title}
+                  </h4>
+                  <p className="mt-1 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                    {example.subtitle}
+                  </p>
+                  <p className="mt-4 font-display text-xl font-bold text-gradient">
+                    {example.price}
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    {example.audience}
+                  </p>
+                  <p className="mt-2 text-[10px] font-mono italic text-muted-foreground/70">
+                    Ejemplo: {example.reference}
+                  </p>
+                </div>
+              </motion.article>
             ))}
           </div>
+          <motion.a
+            href="/contacto"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7 }}
+            className="group relative mt-6 block overflow-hidden rounded-3xl glass-strong p-8 transition-all hover:border-accent/40 md:p-10"
+          >
+            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet/15 blur-[100px]" />
+            <div className="relative grid items-center gap-6 md:grid-cols-[auto_1fr_auto]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl glass text-accent">
+                <Settings2 className="h-6 w-6" />
+              </div>
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-wider text-accent">
+                  Desarrollo a medida
+                </div>
+                <h4 className="mt-1.5 font-display text-xl font-semibold md:text-2xl">
+                  ¿Tu proyecto no aparece en estos ejemplos?
+                </h4>
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                  También podemos desarrollar una web personalizada según tus
+                  necesidades, aunque no esté en la lista. El precio parte de
+                  $100.000 y se ajusta al alcance del proyecto.
+                </p>
+              </div>
+              <div className="text-left md:text-right">
+                <div className="font-display text-2xl font-bold text-gradient">
+                  Desde $100.000
+                </div>
+                <div className="mt-1 text-[11px] font-mono text-muted-foreground transition-colors group-hover:text-foreground">
+                  Cotizá tu proyecto →
+                </div>
+              </div>
+            </div>
+          </motion.a>
           <div
             className="mt-5 flex items-start justify-center gap-2 text-xs text-muted-foreground"
             role="note"
@@ -661,14 +731,11 @@ export function Pricing() {
                 Tu web siempre <span className="text-gradient">impecable</span>
               </h3>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Un servicio preventivo para mantener tu web estable, segura y
-                disponible. El plan base no incluye cambios de textos, imágenes
-                ni funcionalidades; esos trabajos se presupuestan por separado.
+                Todos los planes incluyen el mantenimiento preventivo, los
+                controles y los cuidados detallados arriba. La diferencia es la
+                cantidad y complejidad de los cambios incluidos.
               </p>
             </div>
-            <p className="shrink-0 font-display text-3xl font-bold text-gradient">
-              Desde $19.000 / mes
-            </p>
           </div>
 
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -700,6 +767,31 @@ export function Pricing() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {maintenancePlans.map((plan, index) => (
+              <motion.article
+                key={plan.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.06 }}
+                className={`relative rounded-2xl p-5 transition-all hover:-translate-y-1 glass ${
+                  plan.name === "Avanzado" ? "border-accent/40" : ""
+                }`}
+              >
+                <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                  {plan.name}
+                </h4>
+                <p className="mt-2 font-display text-2xl font-bold text-gradient">
+                  {plan.price}
+                </p>
+                <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+                  {plan.modifications}
+                </p>
+              </motion.article>
+            ))}
+          </div>
         </section>
 
         {/* Payments + flow */}
