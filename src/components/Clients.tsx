@@ -97,7 +97,7 @@ function ClientGallerySwitcher({ client }: { client: ClientData }) {
       )}
 
       <div
-        className="mt-5 grid grid-cols-2 gap-3"
+        className="mt-3 grid grid-cols-2 gap-3"
         role="group"
         aria-label="Tipo de imágenes del cliente"
       >

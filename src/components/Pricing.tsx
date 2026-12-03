@@ -456,6 +456,19 @@ const maintenancePlans = [
   },
 ];
 
+const projectRequirements = [
+  "Seña del 50% del valor inicial.",
+  "Logotipo de la marca en alta resolución.",
+  "Fotografías, imágenes o material visual disponible.",
+  "Información sobre servicios, productos o especialidades.",
+  "Breve descripción de la empresa, marca o actividad profesional.",
+  "Datos de contacto: WhatsApp, correo electrónico, dirección y horarios de atención.",
+  "Enlaces a redes sociales.",
+  "Material adicional para incorporar, como catálogos, documentos, certificados o reseñas.",
+  "Acceso a Google Maps o Google Business Profile, si corresponde.",
+  "Dominio web actual o nombre deseado para registrar, si corresponde.",
+];
+
 function QuestionMark({
   tone = "accent",
   size = "regular",
@@ -810,10 +823,16 @@ export function Pricing() {
               </motion.article>
             ))}
           </div>
+          <AttentionNote>
+            El precio final del mantenimiento depende de la complejidad del sitio,
+            las tecnologías utilizadas y el alcance del servicio. Los cambios de
+            contenido o nuevas funcionalidades se cotizan aparte y se confirman
+            antes de realizarlos.
+          </AttentionNote>
         </section>
 
         {/* Payments + flow */}
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }} className="mt-16 glass-strong rounded-3xl p-8 md:p-10 relative overflow-hidden">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }} className="mt-8 glass-strong rounded-3xl p-8 md:p-10 relative overflow-hidden">
           <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-cyan/10 blur-[100px]" />
           <div className="relative grid md:grid-cols-2 gap-10">
             <div>
@@ -828,11 +847,33 @@ export function Pricing() {
               <SectionLabel>Flujo de trabajo</SectionLabel>
               <h3 className="font-display text-2xl md:text-3xl font-semibold mt-3">¿Cómo trabajo?</h3>
               <ol className="mt-6 space-y-4">
-                {["Abonás el 50% del monto para empezar el diseño.", "Realizo una demostración funcional de la web.", "Indicás qué modificar, quitar o agregar.", "Entrega final con el 50% restante abonado."].map((step, i) => (
+                {["Abonás la seña del 50% para empezar el diseño.", "Realizo una demostración funcional de la web.", "Indicás qué modificar, quitar o agregar.", "Entrega final con el 50% restante abonado."].map((step, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm"><span className="w-6 h-6 rounded-full glass text-[11px] font-mono flex items-center justify-center shrink-0 text-accent">{i + 1}</span><span className="text-muted-foreground">{step}</span></li>
                 ))}
               </ol>
             </div>
+          </div>
+          <div className="relative mt-10 border-t border-border/50 pt-8">
+            <SectionLabel>Para empezar</SectionLabel>
+            <h4 className="mt-3 font-display text-xl font-semibold md:text-2xl">
+              Hoja de ruta y material necesario
+            </h4>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Para comenzar el proyecto y organizar los plazos, necesitaremos:
+            </p>
+            <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {projectRequirements.map((requirement, index) => (
+                <li
+                  key={requirement}
+                  className="flex items-start gap-3 rounded-xl border border-white/10 bg-black/10 p-3 text-xs leading-relaxed text-muted-foreground"
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent/30 text-[10px] font-mono text-accent">
+                    {index + 1}
+                  </span>
+                  <span>{requirement}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </motion.div>
       </div>

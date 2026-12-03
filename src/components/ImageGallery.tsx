@@ -113,7 +113,7 @@ export default function ImageGallery({
   return (
     <>
       <div
-        className={`mt-3 overflow-hidden ${
+        className={`mt-2 overflow-hidden ${
           showFrame ? "rounded-3xl border border-white/10 bg-slate-900" : ""
         }`}
       >
@@ -121,13 +121,13 @@ export default function ImageGallery({
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={`Ver imagen completa de ${title}`}
-          className="group relative flex h-64 w-full items-center justify-center sm:h-80 md:h-96"
+          className="group relative flex w-full items-center justify-center"
         >
           <img
             src={images[currentIndex]}
             alt={`${title}, imagen ${currentIndex + 1} de ${images.length}`}
             decoding="async"
-            className="h-full w-full object-contain"
+            className="block max-h-[70vh] max-w-full object-contain"
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
             <span className="rounded-full bg-white/10 px-4 py-2 text-xs text-white backdrop-blur">
@@ -138,7 +138,7 @@ export default function ImageGallery({
       </div>
 
       <div
-        className="mt-3 flex items-center justify-center gap-3"
+        className="mt-2 flex items-center justify-center gap-3"
         role="group"
         aria-label={`Navegar imágenes de ${title}`}
       >
