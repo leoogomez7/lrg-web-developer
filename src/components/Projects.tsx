@@ -4,7 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  FolderOpen,
   MousePointerClick,
   X,
 } from "lucide-react";
@@ -499,11 +498,6 @@ export function Projects() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 .w-[800px] .h-[800px] rounded-full bg-violet/5 blur-[150px] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl relative">
-        <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
-            <FolderOpen className="w-3 h-3" /> Proyectos
-          </div>
-        </div>
         <div className="flex flex-col items-center text-center gap-6 mb-12">
           <div className="max-w-4xl">
             <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight">
@@ -659,7 +653,7 @@ export function Projects() {
                 </div>
               </div>
               <div className="mt-8 mb-4 text-xs leading-relaxed uppercase tracking-[0.22em] text-accent font-mono">
-                Información detallada sobre mi proyecto
+                Información detallada
               </div>
               <h3
                 id="project-modal-title"
@@ -674,6 +668,7 @@ export function Projects() {
                 key={activeProject.name}
                 images={activeProject.images}
                 title={activeProject.name}
+                showFrame={false}
               />
 
               {getProjectIntro(activeProject) ? (

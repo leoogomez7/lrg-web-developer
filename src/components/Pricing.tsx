@@ -282,10 +282,7 @@ export function Pricing() {
     <section id="pricing" className="relative py-20 px-6">
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
-            <Banknote className="w-3 h-3" /> Presupuestos
-          </div>
-          <h2 className="font-display text-4xl md:text-6xl font-semibold mt-4 tracking-tight">
+          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight">
             Inversión <span className="text-gradient">transparente</span>
           </h2>
           <p className="text-muted-foreground mt-5 max-w-2xl mx-auto">

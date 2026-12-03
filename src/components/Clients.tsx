@@ -3,7 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Users,
   X,
 } from 'lucide-react';
 import { getAssetGalleryImages, type GalleryImages } from "@/lib/asset-gallery";
@@ -69,6 +68,65 @@ type ClientModalSection = {
   content: string;
   items?: string[];
 };
+
+function ClientGallerySwitcher({ client }: { client: ClientData }) {
+  const [selectedGallery, setSelectedGallery] = useState<"website" | "review">(
+    "website",
+  );
+  const images =
+    selectedGallery === "website" ? client.images : client.reviewImages;
+
+  return (
+    <div>
+      {images ? (
+        <ImageGallery
+          key={`${client.name}-${selectedGallery}`}
+          images={images}
+          title={
+            selectedGallery === "website"
+              ? `Imágenes sobre la web: ${client.name}`
+              : `Opinión del cliente: ${client.name}`
+          }
+        />
+      ) : (
+        <div className="mt-6 flex min-h-64 items-center justify-center rounded-3xl border border-white/10 bg-slate-900/50 px-5 text-center text-sm text-muted-foreground">
+          Todavía no hay una opinión publicada para este cliente.
+        </div>
+      )}
+
+      <div
+        className="mt-5 grid grid-cols-2 gap-3"
+        role="group"
+        aria-label="Tipo de imágenes del cliente"
+      >
+        <button
+          type="button"
+          aria-pressed={selectedGallery === "website"}
+          onClick={() => setSelectedGallery("website")}
+          className={`rounded-2xl border px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider transition ${
+            selectedGallery === "website"
+              ? "border-cyan/50 bg-cyan/10 text-cyan"
+              : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          Imágenes sobre la web
+        </button>
+        <button
+          type="button"
+          aria-pressed={selectedGallery === "review"}
+          onClick={() => setSelectedGallery("review")}
+          className={`rounded-2xl border px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider transition ${
+            selectedGallery === "review"
+              ? "border-cyan/50 bg-cyan/10 text-cyan"
+              : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          Opinión del cliente
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function Clients() {
   const dynImages = getWebsiteImages("Dyn");
@@ -293,15 +351,10 @@ export default function Clients() {
   return (
     <section id="clients" className="py-20 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
-            <Users className="w-3 h-3" /> Clientes
-          </div>
-        </div>
         {/* Título de Clientes */}
         <div className="flex flex-col items-center text-center gap-6 mb-12">
           <div>
-            <h2 className="font-display text-4xl md:text-6xl font-semibold mt-4 tracking-tight">
+            <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight">
               Mis clientes y <span className="text-gradient">su devolución</span>
             </h2>
           </div>
@@ -479,38 +532,10 @@ export default function Clients() {
               <div className="mt-2 text-sm text-muted-foreground">
                 {activeClient.type}
               </div>
-              <div className="mt-6 grid gap-4">
-                <section className="rounded-3xl border border-white/10 bg-slate-900/50 p-4 sm:p-5">
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Imágenes sobre la web
-                  </h4>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Capturas del sitio web de {activeClient.name}.
-                  </p>
-                  <ImageGallery
-                    key={`${activeClient.name}-website`}
-                    images={activeClient.images}
-                    title={`Imágenes sobre la web: ${activeClient.name}`}
-                  />
-                </section>
-
-                <section className="rounded-3xl border border-white/10 bg-slate-900/50 p-4 sm:p-5">
-                  <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Opinión del cliente
-                  </h4>
-                  {activeClient.reviewImages ? (
-                    <ImageGallery
-                      key={`${activeClient.name}-review`}
-                      images={activeClient.reviewImages}
-                      title={`Opinión del cliente: ${activeClient.name}`}
-                    />
-                  ) : (
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Todavía no hay una opinión publicada para este cliente.
-                    </p>
-                  )}
-                </section>
-              </div>
+              <ClientGallerySwitcher
+                key={activeClient.name}
+                client={activeClient}
+              />
 
               {getClientIntro(activeClient) ? (
                 <div className="mt-4 text-sm text-muted-foreground">

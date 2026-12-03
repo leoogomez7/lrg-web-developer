@@ -92,9 +92,14 @@ function ImageLightbox({ images, initialIndex, title, onClose }: ImageLightboxPr
 type ImageGalleryProps = {
   images: GalleryImages;
   title: string;
+  showFrame?: boolean;
 };
 
-export default function ImageGallery({ images, title }: ImageGalleryProps) {
+export default function ImageGallery({
+  images,
+  title,
+  showFrame = true,
+}: ImageGalleryProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -106,7 +111,11 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
 
   return (
     <>
-      <div className="mt-6 overflow-hidden rounded-3xl border border-white/10 bg-slate-900">
+      <div
+        className={`mt-6 overflow-hidden ${
+          showFrame ? "rounded-3xl border border-white/10 bg-slate-900" : ""
+        }`}
+      >
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}

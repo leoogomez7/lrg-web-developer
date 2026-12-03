@@ -25,6 +25,7 @@ export function Hero() {
           const row = Math.floor(index / 2);
           const rowCount = Math.ceil(homeLogos.length / 2);
           const left = index % 2 === 0 ? 8 : 92;
+          const direction = index % 2 === 0 ? -1 : 1;
           const top =
             rowCount === 1 ? 30 : 20 + (row / (rowCount - 1)) * 18;
 
@@ -39,21 +40,25 @@ export function Hero() {
               }}
               initial={false}
               animate={
-                reduceMotion
-                  ? { opacity: 0.35 }
-                  : {
-                      opacity: [0.25, 0.5, 0.25],
-                      y: [0, index % 2 === 0 ? -12 : 12, 0],
-                      rotateX: [index % 2 === 0 ? -12 : 12, 12, index % 2 === 0 ? -12 : 12],
-                      rotateY: [18, -18, 18],
-                      rotateZ: [-4, 4, -4],
-                      scale: [1, 1.04, 1],
-                    }
+                {
+                  opacity: reduceMotion
+                    ? [0.35, 0.45, 0.35]
+                    : [0.4, 0.7, 0.4],
+                  y: [0, direction * (reduceMotion ? 5 : 16), 0],
+                  rotateX: [
+                    direction * 8,
+                    reduceMotion ? 4 : 16,
+                    direction * 8,
+                  ],
+                  rotateY: reduceMotion ? [6, -6, 6] : [18, -18, 18],
+                  rotateZ: reduceMotion ? [-2, 2, -2] : [-5, 5, -5],
+                  scale: reduceMotion ? [1, 1.02, 1] : [1, 1.07, 1],
+                }
               }
               transition={{
-                duration: 7 + (index % 4),
-                delay: index * 0.35,
-                repeat: reduceMotion ? 0 : Infinity,
+                duration: (reduceMotion ? 11 : 5) + (index % 4),
+                delay: index * 0.2,
+                repeat: Infinity,
                 ease: "easeInOut",
               }}
             >

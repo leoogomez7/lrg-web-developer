@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, User } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 
 const knowledge = [
   "Lenguajes: C, C++, C#, JavaScript, HTML, CSS, SQL, R, Python",
@@ -25,9 +25,6 @@ export function About() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8 }}
           >
-            <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
-              <User className="w-3 h-3" /> ¿Quién soy?
-            </div>
             <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
               Soy <span className="text-gradient">Leonardo Gómez</span>
             </h2>

@@ -62,11 +62,28 @@ export function Nav() {
 
         {/* Menú PC (Centrado en PC) */}
         <nav className="hidden lg:flex items-center gap-1">
-          <Link to="/" className="text-[12px] text-white font-medium px-4 py-2 rounded-full hover:bg-white/10">
+          <Link
+            to="/"
+            activeOptions={{ exact: true }}
+            activeProps={{
+              className:
+                "bg-white/15 text-white ring-1 ring-white/20 shadow-[0_0_16px_rgba(139,92,246,0.25)]",
+            }}
+            className="text-[12px] text-white font-medium px-4 py-2 rounded-full hover:bg-white/10"
+          >
             Inicio
           </Link>
           {links.map((l) => (
-            <Link key={l.to} to={l.to} className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap">
+            <Link
+              key={l.to}
+              to={l.to}
+              activeOptions={{ exact: true }}
+              activeProps={{
+                className:
+                  "bg-white/15 text-white ring-1 ring-white/20 shadow-[0_0_16px_rgba(139,92,246,0.25)]",
+              }}
+              className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
+            >
               {l.label}
             </Link>
           ))}
@@ -95,6 +112,10 @@ export function Nav() {
           >
             <Link
               to="/"
+              activeOptions={{ exact: true }}
+              activeProps={{
+                className: "bg-white/15 text-white ring-1 ring-white/20",
+              }}
               onClick={() => setOpen(false)}
               className="text-sm text-white font-medium px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
             >
@@ -104,6 +125,10 @@ export function Nav() {
               <Link
                 key={l.to}
                 to={l.to}
+                activeOptions={{ exact: true }}
+                activeProps={{
+                  className: "bg-white/15 text-white ring-1 ring-white/20",
+                }}
                 onClick={() => setOpen(false)}
                 className="text-sm text-white/70 hover:text-white px-4 py-2.5 rounded-xl hover:bg-white/10 w-full text-left"
               >

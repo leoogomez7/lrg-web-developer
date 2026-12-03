@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Instagram, Share2 } from "lucide-react";
-import { SectionLabel } from "./SectionLabel";
+import { ArrowUpRight, Instagram } from "lucide-react";
 
 const socials = [
   { handle: "@leoogomez7", label: "Personal", desc: "Un vistazo de mi día a día.", gradient: "from-pink-500/30 via-violet/20 to-orange-500/20" },
@@ -15,9 +14,6 @@ export function Social() {
     <section id="social" className="relative py-20 px-6">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-wider font-mono text-accent">
-            <Share2 className="w-3 h-3" /> Mis redes sociales
-          </div>
           <h2 className="font-display text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
             Mi <span className="text-gradient">mundo digital</span>
           </h2>
