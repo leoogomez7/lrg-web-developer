@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
+import { preloadRoute } from "@/lib/preload-route";
 
 const storeProductsUrl =
   "https://lrg-store-shop.vercel.app/web-design/productos";
@@ -16,6 +17,7 @@ const links = [
   { to: "/sobre-mi", label: "¿Quién soy?" },
   { to: "/redes", label: "Mis redes" },
   { to: "/contacto", label: "Contactar" },
+  { to: "/mas-informacion", label: "Más información" },
 ] as const;
 
 export function Nav() {
@@ -72,7 +74,7 @@ export function Nav() {
               className:
                 "bg-white/15 text-white ring-1 ring-white/20 shadow-[0_0_16px_rgba(139,92,246,0.25)]",
             }}
-            className="text-[12px] text-white font-medium px-4 py-2 rounded-full hover:bg-white/10"
+            className="text-[11px] 2xl:text-[12px] text-white font-medium px-2.5 2xl:px-4 py-2 rounded-full hover:bg-white/10"
           >
             Inicio
           </Link>
@@ -83,7 +85,7 @@ export function Nav() {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
+                className="text-[11px] 2xl:text-[12px] text-white/70 hover:text-white px-2.5 2xl:px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -91,12 +93,15 @@ export function Nav() {
               <Link
                 key={link.to}
                 to={link.to}
+                onMouseEnter={() => preloadRoute(link.to)}
+                onFocus={() => preloadRoute(link.to)}
+                onTouchStart={() => preloadRoute(link.to)}
                 activeOptions={{ exact: true }}
                 activeProps={{
                   className:
                     "bg-white/15 text-white ring-1 ring-white/20 shadow-[0_0_16px_rgba(139,92,246,0.25)]",
                 }}
-                className="text-[12px] text-white/70 hover:text-white px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
+                className="text-[11px] 2xl:text-[12px] text-white/70 hover:text-white px-2.5 2xl:px-4 py-2 rounded-full hover:bg-white/10 whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -152,6 +157,9 @@ export function Nav() {
                 <Link
                   key={link.to}
                   to={link.to}
+                  onMouseEnter={() => preloadRoute(link.to)}
+                  onFocus={() => preloadRoute(link.to)}
+                  onTouchStart={() => preloadRoute(link.to)}
                   activeOptions={{ exact: true }}
                   activeProps={{
                     className: "bg-white/15 text-white ring-1 ring-white/20",

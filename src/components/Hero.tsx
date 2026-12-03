@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { preloadRoute } from "@/lib/preload-route";
 
 const homeLogos = Object.entries(
   import.meta.glob<string>(
@@ -107,6 +108,9 @@ export function Hero() {
           >
             <Link
               to="/proyectos"
+              onMouseEnter={() => preloadRoute("/proyectos")}
+              onFocus={() => preloadRoute("/proyectos")}
+              onTouchStart={() => preloadRoute("/proyectos")}
               className="group inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 rounded-full text-sm font-medium hover:scale-[1.02] transition-transform"
             >
               Ver proyectos
@@ -114,6 +118,9 @@ export function Hero() {
             </Link>
             <Link
               to="/clientes"
+              onMouseEnter={() => preloadRoute("/clientes")}
+              onFocus={() => preloadRoute("/clientes")}
+              onTouchStart={() => preloadRoute("/clientes")}
               className="group inline-flex items-center gap-2 bg-foreground text-background px-6 py-3.5 rounded-full text-sm font-medium hover:scale-[1.02] transition-transform"
             >
               Clientes satisfechos
@@ -129,6 +136,9 @@ export function Hero() {
             </a>
             <Link
               to="/contacto"
+              onMouseEnter={() => preloadRoute("/contacto")}
+              onFocus={() => preloadRoute("/contacto")}
+              onTouchStart={() => preloadRoute("/contacto")}
               className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-black shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-400"
             >
               Contactar

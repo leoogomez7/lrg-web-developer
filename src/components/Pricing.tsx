@@ -3,8 +3,6 @@ import { motion } from "framer-motion";
 import {
   Check,
   Crown,
-  CreditCard,
-  Banknote,
   CalendarDays,
   Rocket,
   Wrench,
@@ -18,7 +16,8 @@ import {
   Trophy,
   Settings2,
 } from "lucide-react";
-import { SectionLabel } from "./SectionLabel";
+import { Link } from "@tanstack/react-router";
+import { preloadRoute } from "@/lib/preload-route";
 
 const packages = [
   {
@@ -456,19 +455,6 @@ const maintenancePlans = [
   },
 ];
 
-const projectRequirements = [
-  "Seña del 50% del valor inicial.",
-  "Logotipo de la marca en alta resolución.",
-  "Fotografías, imágenes o material visual disponible.",
-  "Información sobre servicios, productos o especialidades.",
-  "Breve descripción de la empresa, marca o actividad profesional.",
-  "Datos de contacto: WhatsApp, correo electrónico, dirección y horarios de atención.",
-  "Enlaces a redes sociales.",
-  "Material adicional para incorporar, como catálogos, documentos, certificados o reseñas.",
-  "Acceso a Google Maps o Google Business Profile, si corresponde.",
-  "Dominio web actual o nombre deseado para registrar, si corresponde.",
-];
-
 function QuestionMark({
   tone = "accent",
   size = "regular",
@@ -703,42 +689,49 @@ export function Pricing() {
               </motion.article>
             ))}
           </div>
-          <motion.a
-            href="/contacto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7 }}
-            className="group relative mt-6 block overflow-hidden rounded-3xl glass-strong p-8 transition-all hover:border-accent/40 md:p-10"
+          <Link
+            to="/contacto"
+            onMouseEnter={() => preloadRoute("/contacto")}
+            onFocus={() => preloadRoute("/contacto")}
+            onTouchStart={() => preloadRoute("/contacto")}
+            className="group block pt-6"
           >
-            <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet/15 blur-[100px]" />
-            <div className="relative grid items-center gap-6 md:grid-cols-[auto_1fr_auto]">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl glass text-accent">
-                <Settings2 className="h-6 w-6" />
-              </div>
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-accent">
-                  Desarrollo a medida
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7 }}
+              className="relative overflow-hidden rounded-3xl glass-strong p-8 transition-all group-hover:border-accent/40 md:p-10"
+            >
+              <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet/15 blur-[100px]" />
+              <div className="relative grid items-center gap-6 md:grid-cols-[auto_1fr_auto]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl glass text-accent">
+                  <Settings2 className="h-6 w-6" />
                 </div>
-                <h4 className="mt-1.5 font-display text-xl font-semibold md:text-2xl">
-                  ¿Tu proyecto no aparece en estos ejemplos?
-                </h4>
-                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-                  También podemos desarrollar una web personalizada según tus
-                  necesidades, aunque no esté en la lista. El precio parte de
-                  $100.000 y se ajusta al alcance del proyecto.
-                </p>
-              </div>
-              <div className="text-left md:text-right">
-                <div className="font-display text-2xl font-bold text-gradient">
-                  Desde $100.000
+                <div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-accent">
+                    Desarrollo a medida
+                  </div>
+                  <h4 className="mt-1.5 font-display text-xl font-semibold md:text-2xl">
+                    ¿Tu proyecto no aparece en estos ejemplos?
+                  </h4>
+                  <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                    También podemos desarrollar una web personalizada según tus
+                    necesidades, aunque no esté en la lista. El precio parte de
+                    $100.000 y se ajusta al alcance del proyecto.
+                  </p>
                 </div>
-                <div className="mt-1 text-[11px] font-mono text-muted-foreground transition-colors group-hover:text-foreground">
-                  Cotizá tu proyecto →
+                <div className="text-left md:text-right">
+                  <div className="font-display text-2xl font-bold text-gradient">
+                    Desde $100.000
+                  </div>
+                  <div className="mt-1 text-[11px] font-mono text-muted-foreground transition-colors group-hover:text-foreground">
+                    Cotizá tu proyecto →
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.a>
+            </motion.div>
+          </Link>
           <div
             className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground"
             role="note"
@@ -831,51 +824,6 @@ export function Pricing() {
           </AttentionNote>
         </section>
 
-        {/* Payments + flow */}
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7 }} className="mt-8 glass-strong rounded-3xl p-8 md:p-10 relative overflow-hidden">
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-cyan/10 blur-[100px]" />
-          <div className="relative grid md:grid-cols-2 gap-10">
-            <div>
-              <SectionLabel>Métodos de pago</SectionLabel>
-              <h3 className="font-display text-2xl md:text-3xl font-semibold mt-3">¿Cómo se abona?</h3>
-              <ul className="mt-6 space-y-4">
-                <li className="flex items-start gap-3 text-sm"><Banknote className="w-5 h-5 text-accent mt-0.5 shrink-0" /><span className="text-muted-foreground"><strong className="text-foreground">Transferencia bancaria</strong> sin recargo.</span></li>
-                <li className="flex items-start gap-3 text-sm"><CreditCard className="w-5 h-5 text-accent mt-0.5 shrink-0" /><span className="text-muted-foreground"><strong className="text-foreground">Tarjeta de crédito</strong> con recargo del 15% y hasta 6 cuotas.</span></li>
-              </ul>
-            </div>
-            <div>
-              <SectionLabel>Flujo de trabajo</SectionLabel>
-              <h3 className="font-display text-2xl md:text-3xl font-semibold mt-3">¿Cómo trabajo?</h3>
-              <ol className="mt-6 space-y-4">
-                {["Abonás la seña del 50% para empezar el diseño.", "Realizo una demostración funcional de la web.", "Indicás qué modificar, quitar o agregar.", "Entrega final con el 50% restante abonado."].map((step, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm"><span className="w-6 h-6 rounded-full glass text-[11px] font-mono flex items-center justify-center shrink-0 text-accent">{i + 1}</span><span className="text-muted-foreground">{step}</span></li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <div className="relative mt-10 border-t border-border/50 pt-8">
-            <SectionLabel>Para empezar</SectionLabel>
-            <h4 className="mt-3 font-display text-xl font-semibold md:text-2xl">
-              Hoja de ruta y material necesario
-            </h4>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Para comenzar el proyecto y organizar los plazos, necesitaremos:
-            </p>
-            <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {projectRequirements.map((requirement, index) => (
-                <li
-                  key={requirement}
-                  className="flex items-start gap-3 rounded-xl border border-white/10 bg-black/10 p-3 text-xs leading-relaxed text-muted-foreground"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent/30 text-[10px] font-mono text-accent">
-                    {index + 1}
-                  </span>
-                  <span>{requirement}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

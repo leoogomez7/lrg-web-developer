@@ -36,6 +36,11 @@ const Proposals = lazy(() =>
 const Social = lazy(() =>
   import("@/components/Social").then(({ Social }) => ({ default: Social })),
 );
+const MoreInformation = lazy(() =>
+  import("@/components/MoreInformation").then(({ MoreInformation }) => ({
+    default: MoreInformation,
+  })),
+);
 
 const siteUrl = "https://lrg-web-developer.vercel.app";
 
@@ -213,6 +218,18 @@ const contactRoute = createRoute({
     ),
 });
 
+const moreInformationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "mas-informacion",
+  component: MoreInformation,
+  head: () =>
+    pageHead(
+      "/mas-informacion",
+      "Cómo trabajamos y cómo empezar | LRG Web Developer",
+      "Conocé los métodos de pago, el flujo de trabajo y los materiales necesarios para iniciar tu proyecto web.",
+    ),
+});
+
 function ContactPage() {
   return <Contact fullPage />;
 }
@@ -227,6 +244,7 @@ const routeTree = rootRoute.addChildren([
   aboutRoute,
   socialRoute,
   contactRoute,
+  moreInformationRoute,
 ]);
 
 export const getRouter = () =>
