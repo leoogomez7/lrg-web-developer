@@ -657,25 +657,25 @@ export function Projects() {
               </div>
               <h3
                 id="project-modal-title"
-                className="font-display text-2xl font-semibold tracking-tight"
+                className="min-w-0 break-words font-display text-2xl font-semibold tracking-tight"
               >
                 {activeProject.name}
               </h3>
-              <div className="mt-2 text-sm text-muted-foreground">
+              <div className="mt-2 break-words text-sm text-muted-foreground">
                 {activeProject.type}
               </div>
+              {getProjectIntro(activeProject) ? (
+                <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line">
+                  {getProjectIntro(activeProject)}
+                </div>
+              ) : null}
+
               <ImageGallery
                 key={activeProject.name}
                 images={activeProject.images}
                 title={activeProject.name}
                 showFrame={false}
               />
-
-              {getProjectIntro(activeProject) ? (
-                <div className="mt-4 text-sm text-muted-foreground whitespace-pre-line">
-                  {getProjectIntro(activeProject)}
-                </div>
-              ) : null}
 
               <div className="mt-6 flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground overflow-hidden">
                 {getProjectModalSections(activeProject).map((section) => (
@@ -736,13 +736,13 @@ export function Projects() {
               onClick={(event) => event.stopPropagation()}
             >
               <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/95 p-6 backdrop-blur md:p-8">
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="min-w-0 flex-1">
+                  <div className="break-words text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
                     Listado completo
                   </div>
                   <h3
                     id="projects-list-title"
-                    className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl"
+                    className="mt-2 break-words font-display text-2xl font-semibold tracking-tight md:text-3xl"
                   >
                     Todos mis proyectos
                   </h3>
@@ -760,16 +760,16 @@ export function Projects() {
                 {allSites.map((s) => (
                   <div
                     key={s.name}
-                    className="flex items-center justify-between gap-4 px-6 py-4 transition-colors hover:bg-white/3 md:px-8"
+                    className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-white/3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 md:px-8"
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-medium">{s.name}</div>
+                    <div className="min-w-0 flex-1 break-words font-medium">
+                      {s.name}
                     </div>
                     <a
                       href={s.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full glass px-4 py-2 text-xs font-medium transition-all hover:border-accent/40 hover:bg-white/8"
+                      className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full glass px-4 py-2 text-xs font-medium transition-all hover:border-accent/40 hover:bg-white/8 sm:w-auto"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Ver Página Web

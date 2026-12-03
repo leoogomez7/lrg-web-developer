@@ -525,23 +525,23 @@ export default function Clients() {
               </div>
               <h3
                 id="client-modal-title"
-                className="font-display text-2xl font-semibold tracking-tight"
+                className="min-w-0 break-words font-display text-2xl font-semibold tracking-tight"
               >
                 {activeClient.name}
               </h3>
-              <div className="mt-2 text-sm text-muted-foreground">
+              <div className="mt-2 break-words text-sm text-muted-foreground">
                 {activeClient.type}
               </div>
-              <ClientGallerySwitcher
-                key={activeClient.name}
-                client={activeClient}
-              />
-
               {getClientIntro(activeClient) ? (
                 <div className="mt-4 text-sm text-muted-foreground">
                   {getClientIntro(activeClient)}
                 </div>
               ) : null}
+
+              <ClientGallerySwitcher
+                key={activeClient.name}
+                client={activeClient}
+              />
 
               <div className="mt-6 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground overflow-hidden">
                 {getClientModalSections(activeClient).map((section) => (
@@ -611,13 +611,13 @@ export default function Clients() {
               onClick={(event) => event.stopPropagation()}
             >
               <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/95 p-6 backdrop-blur md:p-8">
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="min-w-0 flex-1">
+                  <div className="break-words text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground">
                     Listado completo
                   </div>
                   <h3
                     id="clients-list-title"
-                    className="mt-2 font-display text-2xl font-semibold tracking-tight md:text-3xl"
+                    className="mt-2 break-words font-display text-2xl font-semibold tracking-tight md:text-3xl"
                   >
                     Todos mis clientes
                   </h3>
@@ -639,7 +639,7 @@ export default function Clients() {
                   className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 md:px-8 py-5 hover:bg-white/3 transition-colors"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="font-medium truncate text-base md:text-lg">{s.name}</div>
+                    <div className="break-words font-medium text-base md:text-lg">{s.name}</div>
                   </div>
                   {/* Contenedor de botones adaptado para celulares */}
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto shrink-0">
