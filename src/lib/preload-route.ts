@@ -6,7 +6,7 @@ const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/sobre-mi": () => import("@/components/About"),
   "/redes": () => import("@/components/Social"),
   "/contacto": () => import("@/components/Contact"),
-  "/mas-informacion": () => import("@/components/MoreInformation"),
+  "/anexo": () => import("@/components/AnexoPage"),
 };
 
 export function preloadRoute(path: string) {

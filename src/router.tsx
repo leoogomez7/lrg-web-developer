@@ -32,9 +32,9 @@ const Proposals = lazy(() =>
 const Social = lazy(() =>
   import("@/components/Social").then(({ Social }) => ({ default: Social })),
 );
-const MoreInformation = lazy(() =>
-  import("@/components/MoreInformation").then(({ MoreInformation }) => ({
-    default: MoreInformation,
+const AnexoPage = lazy(() =>
+  import("@/components/AnexoPage").then(({ AnexoPage }) => ({
+    default: AnexoPage,
   })),
 );
 
@@ -197,13 +197,13 @@ const contactRoute = createRoute({
     ),
 });
 
-const moreInformationRoute = createRoute({
+const anexoRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "mas-informacion",
-  component: MoreInformation,
+  path: "anexo",
+  component: AnexoPage,
   head: () =>
     pageHead(
-      "/mas-informacion",
+      "/anexo",
       "Anexo | LRG Web Developer",
       "Conocé los métodos de pago, el flujo de trabajo y los materiales necesarios para iniciar tu proyecto web.",
     ),
@@ -222,7 +222,7 @@ const routeTree = rootRoute.addChildren([
   aboutRoute,
   socialRoute,
   contactRoute,
-  moreInformationRoute,
+  anexoRoute,
 ]);
 
 export const getRouter = () =>

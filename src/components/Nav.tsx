@@ -16,7 +16,7 @@ const links = [
   { to: "/sobre-mi", label: "¿Quién soy?" },
   { to: "/redes", label: "Mis redes" },
   { to: "/contacto", label: "Contactar" },
-  { to: "/mas-informacion", label: "Cómo trabajo" },
+  { to: "/anexo", label: "Cómo trabajo" },
 ] as const;
 
 export function Nav() {
