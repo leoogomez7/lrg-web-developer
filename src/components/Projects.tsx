@@ -9,10 +9,17 @@ import {
   X,
 } from "lucide-react";
 import { getAssetGalleryImages, type GalleryImages } from "@/lib/asset-gallery";
+import bodegonDeliciaLogo from "@/assets/Logos home/Bodegon Delicia.webp";
+import lrgStoreShopLogo from "@/assets/Logos home/LRG Store Shop.webp";
+import mandaRemitoLogo from "@/assets/Logos home/Manda Remito.webp";
+import miTurnoLogo from "@/assets/Logos home/Mi turno ya reservado.webp";
+import eaArquitecturaLogo from "@/assets/Logos home/EA Arquitectura.webp";
+import { BrandMark } from "./BrandMark";
 import ImageGallery from "./ImageGallery";
 
 type Project = {
   name: string;
+  logo?: string;
   type: string;
   url: string;
   images: GalleryImages;
@@ -40,6 +47,7 @@ const getProjectImages = (folderName: string) =>
 const projects: Project[] = [
   {
     name: "Digital Commerce Hub",
+    logo: undefined,
     type: "Panel web para gestionar un negocio digital.",
     url: "https://digital-commerce-hub-main.vercel.app",
     images: getProjectImages("Digital Commerce Hub"),
@@ -52,6 +60,7 @@ const projects: Project[] = [
   },
   {
     name: "Bodegón Delicia",
+    logo: bodegonDeliciaLogo,
     type: "Sitio web gastronómico con menú digital.",
     url: "https://bodegon-delicia-web.vercel.app",
     images: getProjectImages("Bodegon Delicia"),
@@ -64,6 +73,7 @@ const projects: Project[] = [
   },
   {
     name: "Mi Turno Ya Reservado",
+    logo: miTurnoLogo,
     type: "Plataforma web para gestionar turnos y reservas.",
     url: "https://mi-turno-ya-reservado.vercel.app",
     images: getProjectImages("Mi Turno Ya Reservado"),
@@ -76,6 +86,7 @@ const projects: Project[] = [
   },
   {
     name: "Manda Remito",
+    logo: mandaRemitoLogo,
     type: "Aplicación web para generar remitos digitales.",
     url: "https://manda-remito.vercel.app",
     images: getProjectImages("Manda Remito"),
@@ -88,6 +99,7 @@ const projects: Project[] = [
   },
   {
     name: "Revendedor Digital",
+    logo: undefined,
     type: "Catálogo web de servicios digitales.",
     url: "https://web-products-store.vercel.app",
     images: getProjectImages("Revendedor Digital"),
@@ -100,6 +112,7 @@ const projects: Project[] = [
   },
   {
     name: "La Banda Gaming",
+    logo: undefined,
     type: "Plataforma web para organizar torneos de videojuegos.",
     url: "https://la-banda-gaming.vercel.app",
     images: getProjectImages("La Banda Gaming"),
@@ -112,6 +125,7 @@ const projects: Project[] = [
   },
   {
     name: "LRG Store Shop",
+    logo: lrgStoreShopLogo,
     type: "Plataforma de e-commerce con tres tiendas especializadas.",
     url: "https://lrg-store-shop.vercel.app",
     images: getProjectImages("LRG Store Shop"),
@@ -124,6 +138,7 @@ const projects: Project[] = [
   },
   {
     name: "EA Arquitectura",
+    logo: eaArquitecturaLogo,
     type: "Sitio institucional para un estudio de arquitectura.",
     url: "https://ea-arquitectura.vercel.app",
     images: getProjectImages("EA Arquitectura"),
@@ -136,16 +151,7 @@ const projects: Project[] = [
   },
 ];
 
-const allSites = [
-  { name: "Bodegón Delicia", url: "https://bodegon-delicia-web.vercel.app"},
-  { name: "Digital Commerce", url: "https://digital-commerce-hub-main.vercel.app"},
-  { name: "Mi Turno Ya Reservado", url: "https://mi-turno-ya-reservado.vercel.app"},
-  { name: "Manda Remito", url: "https://manda-remito.vercel.app"},
-  { name: "Revendedor Digital", url: "https://web-products-store.vercel.app"},
-  { name: "La Banda Gaming", url: "https://la-banda-gaming.vercel.app"},
-  { name: "LRG Store Shop", url: "https://lrg-store-shop.vercel.app"},
-  { name: "EA Arquitectura", url: "https://ea-arquitectura.vercel.app"},
-];
+const allSites = projects.map(({ name, url, logo }) => ({ name, url, logo }));
 
 export function Projects() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -534,21 +540,26 @@ export function Projects() {
               transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="group relative glass rounded-3xl overflow-hidden hover:border-accent/30 transition-all flex flex-col h-full min-h-104 cursor-pointer"
             >
-              <div className="relative aspect-16/10 overflow-hidden">
-                <img
-                  src={p.images[0]}
-                  alt={p.name}
-                  loading="lazy"
-                  decoding="async"
-                  width={1280}
-                  height={832}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              <div className="relative">
+                <div className="relative aspect-16/10 overflow-hidden">
+                  <img
+                    src={p.images[0]}
+                    alt={p.name}
+                    loading="lazy"
+                    decoding="async"
+                    width={1280}
+                    height={832}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <BrandMark
+                  name={p.name}
+                  logo={p.logo}
+                  className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2 p-1"
                 />
-
-                {/* flecha eliminada según lo solicitado */}
               </div>
 
-              <div className="p-6 flex flex-col flex-1">
+              <div className="flex flex-1 flex-col px-6 pb-6 pt-12">
                 <div className="flex flex-1 flex-col gap-3">
                   <h3 className="min-h-14 font-display text-xl font-semibold tracking-tight">
                     {p.name}
@@ -587,9 +598,14 @@ export function Projects() {
                     onClick={() => {
                       setActiveProject(p);
                     }}
-                    className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                    className="flex w-full items-center justify-center gap-2 rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                   >
-                    Más información
+                    <BrandMark
+                      name={p.name}
+                      logo={p.logo}
+                      className="h-7 w-7 border-white/10 ring-0"
+                    />
+                    <span>Más información</span>
                   </button>
                 </div>
               </div>
@@ -661,12 +677,19 @@ export function Projects() {
               <div className="mt-8 mb-4 text-xs leading-relaxed uppercase tracking-[0.22em] text-accent font-mono">
                 Información detallada
               </div>
-              <h3
-                id="project-modal-title"
-                className="min-w-0 break-words font-display text-2xl font-semibold tracking-tight"
-              >
-                {activeProject.name}
-              </h3>
+              <div className="flex min-w-0 items-center gap-3">
+                <BrandMark
+                  name={activeProject.name}
+                  logo={activeProject.logo}
+                  className="h-14 w-14 p-1"
+                />
+                <h3
+                  id="project-modal-title"
+                  className="min-w-0 break-words font-display text-2xl font-semibold tracking-tight"
+                >
+                  {activeProject.name}
+                </h3>
+              </div>
               <div className="mt-1 space-y-1 text-sm leading-relaxed text-muted-foreground">
                 <p>{activeProject.type}</p>
                 {getProjectIntro(activeProject) ? (
@@ -771,8 +794,13 @@ export function Projects() {
                     key={s.name}
                     className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-white/3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 md:px-8"
                   >
-                    <div className="min-w-0 flex-1 break-words font-medium">
-                      {s.name}
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <BrandMark
+                        name={s.name}
+                        logo={s.logo}
+                        className="h-11 w-11 p-1"
+                      />
+                      <div className="break-words font-medium">{s.name}</div>
                     </div>
                     <a
                       href={s.url}

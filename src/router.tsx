@@ -112,7 +112,7 @@ const projectsRoute = createRoute({
   head: () =>
     pageHead(
       "/proyectos",
-      "Proyectos de diseño web | Portfolio LRG Web Developer",
+      "Proyectos de diseño web | LRG Web Developer",
       "Explorá páginas web, tiendas online y plataformas desarrolladas por LRG Web Developer para distintos negocios y clientes.",
     ),
 });

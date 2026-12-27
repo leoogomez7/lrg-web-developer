@@ -7,6 +7,10 @@ import {
   X,
 } from 'lucide-react';
 import { getAssetGalleryImages, type GalleryImages } from "@/lib/asset-gallery";
+import dyNLogo from "@/assets/Logos home/DyN.webp";
+import maDesignLogo from "@/assets/Logos home/MA Design Arq.webp";
+import wilsonArquitecturaLogo from "@/assets/Logos home/Wilson Arquitectura.webp";
+import { BrandMark } from "./BrandMark";
 import ImageGallery from "./ImageGallery";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -48,6 +52,7 @@ const getWebsiteImages = (folderName: string): GalleryImages => {
 // Corregido: Nombre de interfaz en singular para evitar conflictos
 interface ClientData {
   name: string;
+  logo: string;
   type: string;
   url: string;
   images: GalleryImages;
@@ -61,7 +66,7 @@ interface ClientData {
 
 type ClientListItem = Pick<
   ClientData,
-  "name" | "url" | "budgetUrl" | "reviewImageUrl"
+  "name" | "logo" | "url" | "budgetUrl" | "reviewImageUrl"
 >;
 
 type ClientModalSection = {
@@ -139,6 +144,7 @@ export default function Clients() {
   const clientsList: ClientData[] = [
     {
       name: "D&N Estudio Jurídico",
+      logo: dyNLogo,
       type: "Sitio institucional para un estudio jurídico.",
       url: "https://dyn-estudio-juridico.vercel.app",
       images: dynImages,
@@ -152,6 +158,7 @@ export default function Clients() {
     },
     {
       name: "Wilson Arquitectura",
+      logo: wilsonArquitecturaLogo,
       type: "Sitio institucional y portafolio de arquitectura.",
       url: "https://wilsonarquitectura.com.ar",
       images: wilsonImages,
@@ -165,6 +172,7 @@ export default function Clients() {
     },
     {
       name: "MA Arquitecta",
+      logo: maDesignLogo,
       type: "Sitio institucional de arquitectura e interiorismo.",
       url: "https://ma-arquitecta.vercel.app",
       images: maImages,
@@ -390,28 +398,33 @@ export default function Clients() {
                 className="group relative glass rounded-3xl overflow-hidden hover:border-accent/30 transition-all flex flex-col h-full w-full max-w-full text-left cursor-pointer"
               >
                 {/* Contenedor de Imagen con transición automática */}
-                <div className="relative aspect-video overflow-hidden w-full bg-black/20">
-                  <div className={`absolute inset-0 bg-linear-to-br ${client.accent} opacity-50 group-hover:opacity-30 transition-opacity z-10 mix-blend-overlay`} />
-                  
-                  {/* AGREGADO: AnimatePresence ejecuta el fundido suave al cambiar la imagen */}
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={currentImageIndex % client.images.length}
-                      src={client.images[currentImageIndex % client.images.length]}
-                      alt={client.name}
-                      loading="lazy"
-                      decoding="async"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.5 }}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </AnimatePresence>
+                <div className="relative w-full">
+                  <div className="relative aspect-video overflow-hidden bg-black/20">
+                    <div className={`absolute inset-0 bg-linear-to-br ${client.accent} opacity-50 group-hover:opacity-30 transition-opacity z-10 mix-blend-overlay`} />
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={currentImageIndex % client.images.length}
+                        src={client.images[currentImageIndex % client.images.length]}
+                        alt={client.name}
+                        loading="lazy"
+                        decoding="async"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </AnimatePresence>
+                  </div>
+                  <BrandMark
+                    name={client.name}
+                    logo={client.logo}
+                    className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2 p-1"
+                  />
                 </div>
                 
                 {/* Cuerpo del Proyecto */}
-                <div className="p-6 flex flex-col flex-1 relative z-10">
+                <div className="relative z-10 flex flex-1 flex-col px-6 pb-6 pt-12">
                   <h3 className="min-h-14 text-xl font-bold text-foreground mb-2 transition-colors">
                     {client.name}
                   </h3>
@@ -454,9 +467,14 @@ export default function Clients() {
                         event.stopPropagation();
                         setActiveClient(client);
                       }}
-                      className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                      className="flex w-full items-center justify-center gap-2 rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                     >
-                      Más información
+                      <BrandMark
+                        name={client.name}
+                        logo={client.logo}
+                        className="h-7 w-7 border-white/10 ring-0"
+                      />
+                      <span>Más información</span>
                     </button>
                   </div>
 
@@ -530,12 +548,19 @@ export default function Clients() {
               <div className="mt-8 mb-4 text-xs leading-relaxed uppercase tracking-[0.22em] text-accent font-mono">
                 Información detallada
               </div>
-              <h3
-                id="client-modal-title"
-                className="min-w-0 break-words font-display text-2xl font-semibold tracking-tight"
-              >
-                {activeClient.name}
-              </h3>
+              <div className="flex min-w-0 items-center gap-3">
+                <BrandMark
+                  name={activeClient.name}
+                  logo={activeClient.logo}
+                  className="h-14 w-14 p-1"
+                />
+                <h3
+                  id="client-modal-title"
+                  className="min-w-0 break-words font-display text-2xl font-semibold tracking-tight"
+                >
+                  {activeClient.name}
+                </h3>
+              </div>
               <div className="mt-1 space-y-1 text-sm leading-relaxed text-muted-foreground">
                 <p>{activeClient.type}</p>
                 {getClientIntro(activeClient) ? (
@@ -646,7 +671,12 @@ export default function Clients() {
                   // Cambiado a flex-col en celular y flex-row en escritorio
                   className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 md:px-8 py-5 hover:bg-white/3 transition-colors"
                 >
-                  <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <BrandMark
+                      name={s.name}
+                      logo={s.logo}
+                      className="h-11 w-11 p-1"
+                    />
                     <div className="break-words font-medium text-base md:text-lg">{s.name}</div>
                   </div>
                   {/* Contenedor de botones adaptado para celulares */}
