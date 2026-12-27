@@ -53,7 +53,7 @@ export function Nav() {
               alt="LRG Web Developer"
               className="w-8 h-8 rounded-full object-cover border border-white/20"
             />
-            <span className="text-[9px] text-white/70 sm:text-[10px]">Inicio</span>
+            <span className="text-[9px] text-white/70 sm:text-[10px]">Página de inicio</span>
           </Link>
           <a
             href="https://lrg-web-developer.vercel.app"

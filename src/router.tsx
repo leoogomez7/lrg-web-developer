@@ -100,7 +100,7 @@ const indexRoute = createRoute({
   head: () =>
     pageHead(
       "/",
-      "Diseño y desarrollo web en Buenos Aires | LRG Web Developer",
+      "Desarrollo Web | LRG Web Developer",
       "Diseño y desarrollo de páginas web profesionales, rápidas y adaptadas a tu negocio. Conocé proyectos, servicios y opciones de contacto.",
     ),
 });
@@ -124,7 +124,7 @@ const clientsRoute = createRoute({
   head: () =>
     pageHead(
       "/clientes",
-      "Clientes y opiniones | LRG Web Developer",
+      "Clientes | LRG Web Developer",
       "Conocé los proyectos realizados para clientes y sus opiniones sobre los sitios web diseñados y desarrollados por LRG Web Developer.",
     ),
 });
@@ -136,7 +136,7 @@ const pricingRoute = createRoute({
   head: () =>
     pageHead(
       "/presupuestos",
-      "Precios y presupuestos de diseño web | LRG Web Developer",
+      "Presupuestos | LRG Web Developer",
       "Consultá opciones y precios orientativos para landing pages, tiendas online, plataformas y mantenimiento web.",
     ),
 });
@@ -148,7 +148,7 @@ const proposalsRoute = createRoute({
   head: () =>
     pageHead(
       "/propuestas",
-      "Servicios de diseño y desarrollo web | LRG Web Developer",
+      "Propuestas de servicio | LRG Web Developer",
       "Descubrí las soluciones de diseño, desarrollo y mantenimiento web para llevar tu negocio al entorno digital.",
     ),
 });
@@ -160,7 +160,7 @@ const aboutRoute = createRoute({
   head: () =>
     pageHead(
       "/sobre-mi",
-      "Sobre Leonardo Gómez | LRG Web Developer",
+      "Sobre mi | LRG Web Developer",
       "Conocé a Leonardo Gómez, desarrollador web enfocado en crear sitios modernos, rápidos y adaptados a cada negocio.",
     ),
 });
@@ -204,7 +204,7 @@ const moreInformationRoute = createRoute({
   head: () =>
     pageHead(
       "/mas-informacion",
-      "Cómo trabajamos y cómo empezar | LRG Web Developer",
+      "Anexo | LRG Web Developer",
       "Conocé los métodos de pago, el flujo de trabajo y los materiales necesarios para iniciar tu proyecto web.",
     ),
 });
