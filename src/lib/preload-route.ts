@@ -1,7 +1,6 @@
 const routeLoaders: Record<string, () => Promise<unknown>> = {
   "/proyectos": () => import("@/components/Projects"),
   "/clientes": () => import("@/components/Clients"),
-  "/comprar": () => import("@/components/Comprar"),
   "/presupuestos": () => import("@/components/Pricing"),
   "/propuestas": () => import("@/components/Proposals"),
   "/sobre-mi": () => import("@/components/About"),

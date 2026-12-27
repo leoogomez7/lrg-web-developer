@@ -5,18 +5,14 @@ import {
   HeadContent,
   Outlet,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense } from "react";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
 import { SiteBackground } from "@/components/SiteBackground";
-import type { CartSummary } from "@/types";
 
 const About = lazy(() => import("@/components/About").then(({ About }) => ({ default: About })));
 const Clients = lazy(() => import("@/components/Clients"));
-const Comprar = lazy(() =>
-  import("@/components/Comprar").then(({ Comprar }) => ({ default: Comprar })),
-);
 const Contact = lazy(() =>
   import("@/components/Contact").then(({ Contact }) => ({ default: Contact })),
 );
@@ -88,11 +84,6 @@ function SiteLayout() {
   );
 }
 
-function PurchasePage() {
-  const [, setCartSummary] = useState<CartSummary | null>(null);
-  return <Comprar onAddToCart={setCartSummary} />;
-}
-
 const rootRoute = createRootRoute({
   component: SiteLayout,
   notFoundComponent: () => (
@@ -135,18 +126,6 @@ const clientsRoute = createRoute({
       "/clientes",
       "Clientes y opiniones | LRG Web Developer",
       "Conocé los proyectos realizados para clientes y sus opiniones sobre los sitios web diseñados y desarrollados por LRG Web Developer.",
-    ),
-});
-
-const purchaseRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "comprar",
-  component: PurchasePage,
-  head: () =>
-    pageHead(
-      "/comprar",
-      "Contratá una página web | LRG Web Developer",
-      "Configurá tu proyecto web, elegí servicios y mantenimiento, y prepará los datos para avanzar con tu nueva página.",
     ),
 });
 
@@ -238,7 +217,6 @@ const routeTree = rootRoute.addChildren([
   indexRoute,
   projectsRoute,
   clientsRoute,
-  purchaseRoute,
   pricingRoute,
   proposalsRoute,
   aboutRoute,

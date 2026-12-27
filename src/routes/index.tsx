@@ -12,18 +12,19 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pedi tu Web" },
+      { title: "LRG Web Developer" },
       {
         name: "description",
         content:
           "Pedi tu Web — Diseño y desarrollo de páginas web premium, modernas y rápidas por Leonardo Gómez.",
       },
-      { property: "og:title", content: "Pedi tu Web" },
+      { property: "og:title", content: "LRG Web Developer" },
       {
         property: "og:description",
         content:
           "Diseño y desarrollo web premium. Páginas rápidas, modernas y orientadas a conversión.",
       },
+      { name: "twitter:title", content: "LRG Web Developer" },
     ],
   }),
   component: Index,
