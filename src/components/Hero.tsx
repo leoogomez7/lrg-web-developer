@@ -67,13 +67,13 @@ export function Hero() {
                 ease: "linear",
               }}
             >
-              <div className="flex h-12 w-16 items-center justify-center rounded-2xl border border-white/10 bg-black/20 p-2 shadow-[0_0_24px_rgba(139,92,246,0.14)] backdrop-blur-sm sm:h-14 sm:w-20 md:h-16 md:w-24">
+              <div className="flex h-12 w-16 items-center justify-center sm:h-14 sm:w-20 md:h-16 md:w-24">
                 <img
                   src={logo}
                   alt=""
                   loading="eager"
                   decoding="async"
-                  className="max-h-full max-w-full object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+                  className="max-h-full max-w-full object-contain"
                 />
               </div>
             </motion.div>
