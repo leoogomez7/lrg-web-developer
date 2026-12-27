@@ -20,7 +20,7 @@ export function BrandMark({ name, logo, className = "" }: BrandMarkProps) {
       className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-slate-950 shadow-lg ring-4 ring-slate-950/70 ${className}`}
     >
       {logo ? (
-        <img src={logo} alt="" className="h-full w-full object-contain p-1.5" />
+        <img src={logo} alt="" className="h-full w-full object-cover" />
       ) : (
         <span className="font-display text-xs font-bold tracking-wide text-cyan">{initials}</span>
       )}

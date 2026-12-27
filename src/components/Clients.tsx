@@ -419,7 +419,7 @@ export default function Clients() {
                   <BrandMark
                     name={client.name}
                     logo={client.logo}
-                    className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2 p-1"
+                    className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2"
                   />
                 </div>
                 
@@ -467,14 +467,9 @@ export default function Clients() {
                         event.stopPropagation();
                         setActiveClient(client);
                       }}
-                      className="flex w-full items-center justify-center gap-2 rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
+                      className="flex w-full items-center justify-center rounded-3xl border border-amber-400/40 bg-linear-to-r from-amber-500/15 via-orange-500/10 to-transparent px-4 py-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-200 transition-all hover:border-amber-300/60 hover:bg-linear-to-r hover:from-amber-500/25 hover:via-orange-500/15 hover:to-transparent"
                     >
-                      <BrandMark
-                        name={client.name}
-                        logo={client.logo}
-                        className="h-7 w-7 border-white/10 ring-0"
-                      />
-                      <span>Más información</span>
+                      Más información
                     </button>
                   </div>
 
@@ -552,7 +547,7 @@ export default function Clients() {
                 <BrandMark
                   name={activeClient.name}
                   logo={activeClient.logo}
-                  className="h-14 w-14 p-1"
+                  className="h-14 w-14"
                 />
                 <h3
                   id="client-modal-title"
@@ -675,7 +670,7 @@ export default function Clients() {
                     <BrandMark
                       name={s.name}
                       logo={s.logo}
-                      className="h-11 w-11 p-1"
+                      className="h-11 w-11"
                     />
                     <div className="break-words font-medium text-base md:text-lg">{s.name}</div>
                   </div>
