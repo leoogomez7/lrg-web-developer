@@ -23,47 +23,44 @@ export function Hero() {
         style={{ perspective: "1200px" }}
       >
         {homeLogos.map((logo, index) => {
-          const row = Math.floor(index / 2);
-          const rowCount = Math.ceil(homeLogos.length / 2);
-          const left = index % 2 === 0 ? 8 : 92;
-          const direction = index % 2 === 0 ? -1 : 1;
-          const top =
-            rowCount === 1 ? 30 : 20 + (row / (rowCount - 1)) * 18;
+          const lane = index % 2;
+          const laneIndex = Math.floor(index / 2);
+          const laneCount = Math.ceil((homeLogos.length - lane) / 2);
+          const duration = 16 + lane * 3;
+          const delay = -(laneIndex * duration) / laneCount;
+          const top = reduceMotion
+            ? `${20 + (laneIndex / Math.max(1, laneCount - 1)) * 40}%`
+            : "0%";
 
           return (
             <motion.div
               key={logo}
-              className="absolute -translate-x-1/2 -translate-y-1/2"
+              className="absolute -translate-x-1/2"
               style={{
-                left: `${left}%`,
-                top: `${top}%`,
+                left: lane === 0 ? "8%" : "92%",
+                top,
                 transformStyle: "preserve-3d",
               }}
-              initial={false}
+              initial={reduceMotion ? false : { y: "110vh", opacity: 0 }}
               animate={
-                {
-                  opacity: reduceMotion
-                    ? [0.35, 0.45, 0.35]
-                    : [0.4, 0.7, 0.4],
-                  y: [0, direction * (reduceMotion ? 5 : 16), 0],
-                  rotateX: [
-                    direction * 8,
-                    reduceMotion ? 4 : 16,
-                    direction * 8,
-                  ],
-                  rotateY: reduceMotion ? [6, -6, 6] : [18, -18, 18],
-                  rotateZ: reduceMotion ? [-2, 2, -2] : [-5, 5, -5],
-                  scale: reduceMotion ? [1, 1.02, 1] : [1, 1.07, 1],
-                }
+                reduceMotion
+                  ? { opacity: 0.4 }
+                  : {
+                      y: ["110vh", "-20vh"],
+                      opacity: [0, 0.65, 0.65, 0],
+                      rotateY: [18, -18, 18],
+                      rotateZ: [-5, 4, -5],
+                      scale: [0.85, 1, 1.03, 0.85],
+                    }
               }
               transition={{
-                duration: (reduceMotion ? 11 : 5) + (index % 4),
-                delay: index * 0.2,
-                repeat: Infinity,
-                ease: "easeInOut",
+                duration,
+                delay: reduceMotion ? 0 : delay,
+                repeat: reduceMotion ? 0 : Infinity,
+                ease: "linear",
               }}
             >
-              <div className="flex h-12 w-16 items-center justify-center sm:h-14 sm:w-20 md:h-16 md:w-24">
+              <div className="flex h-12 w-16 items-center justify-center rounded-2xl border border-white/10 bg-black/20 p-2 shadow-[0_0_24px_rgba(139,92,246,0.14)] backdrop-blur-sm sm:h-14 sm:w-20 md:h-16 md:w-24">
                 <img
                   src={logo}
                   alt=""

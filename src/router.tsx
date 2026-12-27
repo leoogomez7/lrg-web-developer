@@ -167,7 +167,7 @@ const aboutRoute = createRoute({
 
 function AboutPage() {
   return (
-    <div className="min-h-[100svh]">
+    <div className="min-h-100svh">
       <About />
     </div>
   );
