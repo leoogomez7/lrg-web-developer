@@ -140,7 +140,6 @@ const projects: Project[] = [
   {
     name: "EA Arquitectura",
     logo: eaArquitecturaLogo,
-    logoFit: "contain",
     type: "Sitio institucional para un estudio de arquitectura.",
     url: "https://ea-arquitectura.vercel.app",
     images: getProjectImages("EA Arquitectura"),

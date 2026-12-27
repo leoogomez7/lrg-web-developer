@@ -53,6 +53,7 @@ const getWebsiteImages = (folderName: string): GalleryImages => {
 interface ClientData {
   name: string;
   logo: string;
+  logoFit?: "contain" | "contain-tight";
   type: string;
   url: string;
   images: GalleryImages;
@@ -159,6 +160,7 @@ export default function Clients() {
     {
       name: "Wilson Arquitectura",
       logo: wilsonArquitecturaLogo,
+      logoFit: "contain",
       type: "Sitio institucional y portafolio de arquitectura.",
       url: "https://wilsonarquitectura.com.ar",
       images: wilsonImages,
@@ -419,7 +421,7 @@ export default function Clients() {
                   <BrandMark
                     name={client.name}
                     logo={client.logo}
-                    fit="contain"
+                    fit={client.logoFit ?? "contain-tight"}
                     className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2"
                   />
                 </div>
@@ -548,7 +550,7 @@ export default function Clients() {
                 <BrandMark
                   name={activeClient.name}
                   logo={activeClient.logo}
-                  fit="contain"
+                  fit={activeClient.logoFit ?? "contain-tight"}
                   className="h-14 w-14"
                 />
                 <h3
@@ -672,7 +674,7 @@ export default function Clients() {
                     <BrandMark
                       name={s.name}
                       logo={s.logo}
-                      fit="contain"
+                      fit={s.logoFit ?? "contain-tight"}
                       className="h-11 w-11"
                     />
                     <div className="break-words font-medium text-base md:text-lg">{s.name}</div>

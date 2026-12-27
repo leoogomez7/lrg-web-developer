@@ -1,7 +1,7 @@
 type BrandMarkProps = {
   name: string;
   logo?: string;
-  fit?: "cover" | "contain";
+  fit?: "cover" | "contain" | "contain-tight";
   className?: string;
 };
 
@@ -25,7 +25,11 @@ export function BrandMark({ name, logo, fit = "cover", className = "" }: BrandMa
           src={logo}
           alt=""
           className={`h-full w-full ${
-            fit === "contain" ? "object-contain p-[16%]" : "object-cover"
+            fit === "contain"
+              ? "object-contain p-[16%]"
+              : fit === "contain-tight"
+                ? "object-contain p-[8%]"
+                : "object-cover"
           }`}
         />
       ) : (
