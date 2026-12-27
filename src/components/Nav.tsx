@@ -5,8 +5,7 @@ import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
 import { preloadRoute } from "@/lib/preload-route";
 
-const storeProductsUrl =
-  "https://lrg-store-shop.vercel.app/web-developer/productos";
+const storeProductsUrl = "https://lrg-store-shop.vercel.app/web-developer/productos";
 
 const links = [
   { to: "/proyectos", label: "Proyectos" },
@@ -42,19 +41,20 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-9999 transition-all duration-500"
     >
       {/* Contenedor tipo Cápsula Negra */}
-        <div className={`flex items-center justify-between gap-3 px-4 py-3 border-b border-border transition-all duration-500 ${
-        scrolled 
-          ? "bg-black/80 backdrop-blur-xl shadow-2xl"
-          : "bg-black/40 backdrop-blur-md"
-      }`}>
+      <div
+        className={`flex items-center justify-between gap-3 px-4 py-3 border-b border-border transition-all duration-500 ${
+          scrolled ? "bg-black/80 backdrop-blur-xl shadow-2xl" : "bg-black/40 backdrop-blur-md"
+        }`}
+      >
         <div className="flex items-center gap-2 shrink-0">
-        <Link to="/" aria-label="Ir al inicio">
+          <Link to="/" aria-label="Inicio de LRG Web Developer" className="flex items-center gap-1">
             <img
               src={logo}
               alt="LRG Web Developer"
               className="w-8 h-8 rounded-full object-cover border border-white/20"
             />
-        </Link>
+            <span className="text-[9px] text-white/70 sm:text-[10px]">Inicio</span>
+          </Link>
           <a
             href="https://lrg-web-developer.vercel.app"
             target="_blank"
