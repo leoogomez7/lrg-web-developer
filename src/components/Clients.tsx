@@ -419,6 +419,7 @@ export default function Clients() {
                   <BrandMark
                     name={client.name}
                     logo={client.logo}
+                    fit="contain"
                     className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2"
                   />
                 </div>
@@ -547,6 +548,7 @@ export default function Clients() {
                 <BrandMark
                   name={activeClient.name}
                   logo={activeClient.logo}
+                  fit="contain"
                   className="h-14 w-14"
                 />
                 <h3
@@ -670,6 +672,7 @@ export default function Clients() {
                     <BrandMark
                       name={s.name}
                       logo={s.logo}
+                      fit="contain"
                       className="h-11 w-11"
                     />
                     <div className="break-words font-medium text-base md:text-lg">{s.name}</div>

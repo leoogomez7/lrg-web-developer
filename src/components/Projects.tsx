@@ -20,6 +20,7 @@ import ImageGallery from "./ImageGallery";
 type Project = {
   name: string;
   logo?: string;
+  logoFit?: "cover" | "contain";
   type: string;
   url: string;
   images: GalleryImages;
@@ -139,6 +140,7 @@ const projects: Project[] = [
   {
     name: "EA Arquitectura",
     logo: eaArquitecturaLogo,
+    logoFit: "contain",
     type: "Sitio institucional para un estudio de arquitectura.",
     url: "https://ea-arquitectura.vercel.app",
     images: getProjectImages("EA Arquitectura"),
@@ -171,6 +173,7 @@ const allSites = allSiteOrder.map((projectName) => {
     name: projectName === "Digital Commerce Hub" ? "Digital Commerce" : project.name,
     url: project.url,
     logo: project.logo,
+    logoFit: project.logoFit,
   };
 });
 
@@ -576,6 +579,7 @@ export function Projects() {
                 <BrandMark
                   name={p.name}
                   logo={p.logo}
+                  fit={p.logoFit}
                   className="absolute left-1/2 top-full z-20 h-18 w-18 -translate-x-1/2 -translate-y-1/2"
                 />
               </div>
@@ -697,6 +701,7 @@ export function Projects() {
                 <BrandMark
                   name={activeProject.name}
                   logo={activeProject.logo}
+                  fit={activeProject.logoFit}
                   className="h-14 w-14"
                 />
                 <h3
@@ -814,6 +819,7 @@ export function Projects() {
                       <BrandMark
                         name={s.name}
                         logo={s.logo}
+                        fit={s.logoFit}
                         className="h-11 w-11"
                       />
                       <div className="break-words font-medium">{s.name}</div>
