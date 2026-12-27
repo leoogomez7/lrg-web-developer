@@ -3,13 +3,20 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { preloadRoute } from "@/lib/preload-route";
 
-const homeLogos = Object.entries(
+const logoAssets = Object.entries(
   import.meta.glob<string>(
     "../assets/Logos home/*.{png,jpg,jpeg,webp,avif,svg}",
     { eager: true, import: "default" },
   ),
 )
-  .sort(([left], [right]) => left.localeCompare(right))
+  .sort(([left], [right]) => left.localeCompare(right));
+
+const homeLogos = logoAssets
+  .filter(
+    ([path], _, assets) =>
+      path.endsWith(".webp") ||
+      !assets.some(([candidate]) => candidate === path.replace(/\.[^.]+$/, ".webp")),
+  )
   .map(([, image]) => image);
 
 export function Hero() {
